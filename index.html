@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unclipped: Twitch clipping tool to find VOD moments with no clips yet</title>
+<title>Unclipped – Twitch clipping tool | Find VOD moments with no clips yet</title>
 <meta name="description" content="Twitch clipping tool for Windows. Find the VOD moments with no Twitch clips yet, from Just Chatting to GTA 6 streams, then export them to Premiere Pro, DaVinci Resolve or CapCut. Free version available.">
 <link rel="canonical" href="https://getunclipped.app/">
 <meta name="theme-color" content="#0E0F11">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Unclipped">
-<meta property="og:title" content="Unclipped: Twitch clipping tool to find VOD moments with no clips yet">
+<meta property="og:site_name" content="Unclipped – Twitch clipping tool">
+<meta property="og:title" content="Unclipped – Twitch clipping tool | Find VOD moments with no clips yet">
 <meta property="og:description" content="Twitch clipping tool for Windows. Find the VOD moments with no Twitch clips yet, from Just Chatting to GTA 6 streams, then export them to Premiere Pro, DaVinci Resolve or CapCut. Free version available.">
 <meta property="og:url" content="https://getunclipped.app/">
 <meta property="og:image" content="https://getunclipped.app/assets/img/og.png">
@@ -17,11 +17,14 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Unclipped home screen: Find the stream moments with no Twitch clips yet.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Unclipped: Twitch clipping tool to find VOD moments with no clips yet">
+<meta name="twitter:title" content="Unclipped – Twitch clipping tool | Find VOD moments with no clips yet">
 <meta name="twitter:description" content="Twitch clipping tool for Windows. Find the VOD moments with no Twitch clips yet, from Just Chatting to GTA 6 streams, then export them to Premiere Pro, DaVinci Resolve or CapCut. Free version available.">
 <meta name="twitter:image" content="https://getunclipped.app/assets/img/og.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/icon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="assets/img/icon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="assets/img/icon-512.png" sizes="512x512" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/BarlowCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -66,7 +69,62 @@
   "@type": "Person",
   "name": "Mohamed Jennane",
   "url": "https://getunclipped.app/about/"
- }
+ },
+ "sameAs": []
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "WebSite",
+ "name": "Unclipped",
+ "alternateName": "Unclipped – Twitch clipping tool",
+ "url": "https://getunclipped.app"
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Unclipped demo (40 seconds)",
+ "description": "A 40-second demo of Unclipped: paste a VOD link, see the voice and chat spikes, check which moments have Twitch clips, preview a moment and export it.",
+ "thumbnailUrl": "https://getunclipped.app/assets/img/unclipped-demo-poster.jpg",
+ "uploadDate": "2026-11-19",
+ "duration": "PT40S",
+ "contentUrl": "https://getunclipped.app/assets/video/demo-40s.mp4",
+ "hasPart": [
+  {
+   "@type": "Clip",
+   "name": "Paste a Twitch or YouTube VOD link",
+   "startOffset": 4,
+   "endOffset": 9,
+   "url": "https://getunclipped.app/assets/video/demo-40s.mp4#t=4"
+  },
+  {
+   "@type": "Clip",
+   "name": "Voice and chat spikes, each with its reason",
+   "startOffset": 9,
+   "endOffset": 19,
+   "url": "https://getunclipped.app/assets/video/demo-40s.mp4#t=9"
+  },
+  {
+   "@type": "Clip",
+   "name": "Moments with no Twitch clips yet",
+   "startOffset": 19,
+   "endOffset": 22,
+   "url": "https://getunclipped.app/assets/video/demo-40s.mp4#t=19"
+  },
+  {
+   "@type": "Clip",
+   "name": "Preview a moment in the app",
+   "startOffset": 25,
+   "endOffset": 30,
+   "url": "https://getunclipped.app/assets/video/demo-40s.mp4#t=25"
+  },
+  {
+   "@type": "Clip",
+   "name": "Export to Premiere Pro, DaVinci Resolve or a 9:16 MP4",
+   "startOffset": 30,
+   "endOffset": 36,
+   "url": "https://getunclipped.app/assets/video/demo-40s.mp4#t=30"
+  }
+ ]
 }</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -208,7 +266,7 @@
       </div>
       <figure class="hero-video">
         <video class="hero-loop" autoplay muted loop playsinline preload="metadata" width="1280" height="720"
-               poster="assets/img/hero-poster.jpg"
+               poster="assets/img/unclipped-hero-poster.jpg"
                aria-label="10-second loop of the Unclipped app: a VOD link is pasted, moments appear, one is marked No Twitch clips yet, then it is exported.">
           <source data-src="assets/video/hero-loop.webm" type="video/webm">
           <source data-src="assets/video/hero-loop.mp4" type="video/mp4">
@@ -239,8 +297,8 @@
         </div>
         <div class="shot proof-shot">
           <picture>
-            <source srcset="assets/img/results.webp" type="image/webp">
-            <img src="assets/img/results.png" width="2000" height="1225" loading="lazy" decoding="async"
+            <source srcset="assets/img/unclipped-results-screen.webp" type="image/webp">
+            <img src="assets/img/unclipped-results-screen.png" width="2000" height="1225" loading="lazy" decoding="async"
                  alt="The Unclipped results screen. On the right, a list of 30 moments, the default number; moment #3 at 4:07:14 is selected and marked No Twitch clips yet, the others show 7 and 2 Twitch clips. Each card shows why the moment came up, such as Chat exploded: DEAL, and tags like Chat in caps and Many chatters. On the left, the video preview, a trim bar from 4:07:14 to 4:07:46, and the hype curve of the whole stream.">
           </picture>
           <p class="proof-caption">The results screen on a 4 h 39 min public Twitch stream. The video, the stream title and the clip titles are blurred on this page.</p>
@@ -273,8 +331,8 @@
           </div>
           <figure class="shot">
             <picture>
-              <source srcset="assets/img/step-paste.webp" type="image/webp">
-              <img src="assets/img/step-paste.png" width="1400" height="338" loading="lazy" decoding="async"
+              <source srcset="assets/img/unclipped-paste-vod-link.webp" type="image/webp">
+              <img src="assets/img/unclipped-paste-vod-link.png" width="1400" height="338" loading="lazy" decoding="async"
                    alt="The Unclipped home screen: a VOD or Live switch, a field that says Paste a Twitch, Kick or YouTube VOD link, a Find moments button, and the line Runs on your PC. Nothing is uploaded.">
             </picture>
           </figure>
@@ -288,8 +346,8 @@
           </div>
           <figure class="shot">
             <picture>
-              <source srcset="assets/img/step-pick.webp" type="image/webp">
-              <img src="assets/img/step-pick.png" width="829" height="1100" loading="lazy" decoding="async"
+              <source srcset="assets/img/unclipped-moments-list.webp" type="image/webp">
+              <img src="assets/img/unclipped-moments-list.png" width="829" height="1100" loading="lazy" decoding="async"
                    alt="The list of moments: #1 at 1:52:52 with 7 Twitch clips, #2 at 1:55:47 with 2 Twitch clips, #3 at 4:07:14 with No Twitch clips yet. Each card has a checkbox, a thumbnail, the reason, signal tags and, when there are clips, a hook idea (blurred here).">
             </picture>
           </figure>
@@ -302,8 +360,8 @@
           </div>
           <figure class="shot">
             <picture>
-              <source srcset="assets/img/step-export.webp" type="image/webp">
-              <img src="assets/img/step-export.png" width="829" height="313" loading="lazy" decoding="async"
+              <source srcset="assets/img/unclipped-export-panel.webp" type="image/webp">
+              <img src="assets/img/unclipped-export-panel.png" width="829" height="313" loading="lazy" decoding="async"
                    alt="The export panel: Export to MP4 clips (CapCut, any editor), a Vertical 9:16 checkbox and an Export 2 moments button.">
             </picture>
           </figure>
@@ -363,8 +421,8 @@
       </div>
       <figure class="shot">
         <picture>
-          <source srcset="assets/img/live.webp" type="image/webp">
-          <img src="assets/img/live.png" width="1955" height="610" loading="lazy" decoding="async"
+          <source srcset="assets/img/unclipped-live-mode.webp" type="image/webp">
+          <img src="assets/img/unclipped-live-mode.png" width="1955" height="610" loading="lazy" decoding="async"
                alt="The Unclipped live screen following two channels. The status line reads LIVE, 10h 14m, 35,346 viewers, with a Stop button. On the right, 1 moment so far: #1 at 10:09:35, 40 seconds, 6 Twitch clips, Chat exploded: AURA, with Play and Open file buttons. The video below is blurred.">
         </picture>
         <figcaption>The real live screen, following two public Twitch channels. Channel names, stream title and video are blurred.</figcaption>
@@ -530,7 +588,7 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <nav class="footer-cols" aria-label="Footer"><div><h2 class="footer-title">Unclipped</h2><ul class="footer-list"><li><a href="/">Home</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/about/">About</a></li></ul></div><div><h2 class="footer-title">Guides</h2><ul class="footer-list"><li><a href="/guide/">Clipping guide</a></li><li><a href="/twitch-vod-highlight-finder/">Finding moments in a Twitch VOD</a></li><li><a href="/kick-clipping-tool/">Clipping Kick VODs</a></li><li><a href="/duplicate-clips/">Duplicate clips</a></li><li><a href="/whop-clipping-tool/">Whop and Content Rewards clipping</a></li><li><a href="/gta-6-clipping/">Clipping GTA 6 streams</a></li><li><a href="/vs/streamladder/">Unclipped vs StreamLadder</a></li><li><a href="/vs/eklipse/">Unclipped vs Eklipse</a></li><li><a href="/vs/opusclip/">Unclipped vs OpusClip</a></li></ul></div><div><h2 class="footer-title">Legal</h2><ul class="footer-list"><li><a href="/terms.html">Terms</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/refund.html">Refunds</a></li><li><a href="/legal.html">Legal notice</a></li></ul></div></nav>
+    <nav class="footer-cols" aria-label="Footer"><div><h2 class="footer-title">Unclipped</h2><ul class="footer-list"><li><a href="/">Home</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/about/">About</a></li><li><a href="/changelog/">Changelog</a></li></ul></div><div><h2 class="footer-title">Guides</h2><ul class="footer-list"><li><a href="/guide/">Clipping guide</a></li><li><a href="/twitch-vod-highlight-finder/">Finding moments in a Twitch VOD</a></li><li><a href="/kick-clipping-tool/">Clipping Kick VODs</a></li><li><a href="/duplicate-clips/">Duplicate clips</a></li><li><a href="/whop-clipping-tool/">Whop and Content Rewards clipping</a></li><li><a href="/gta-6-clipping/">Clipping GTA 6 streams</a></li><li><a href="/vs/streamladder/">Unclipped vs StreamLadder</a></li><li><a href="/vs/eklipse/">Unclipped vs Eklipse</a></li><li><a href="/vs/opusclip/">Unclipped vs OpusClip</a></li></ul></div><div><h2 class="footer-title">Legal</h2><ul class="footer-list"><li><a href="/terms.html">Terms</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/refund.html">Refunds</a></li><li><a href="/legal.html">Legal notice</a></li></ul></div></nav>
     <div class="footer-grid">
       <p><a href="mailto:unclippedsupport@gmail.com">Support: unclippedsupport@gmail.com</a></p>
       <p>© 2026 Unclipped</p>
@@ -545,7 +603,7 @@
 
 <dialog class="demo-dialog" id="demo-dialog" aria-label="Unclipped demo, 40 seconds">
   <button class="dialog-close" type="button" aria-label="Close the demo">×</button>
-  <video controls playsinline preload="metadata" width="1280" height="720" poster="assets/img/demo-poster.jpg" data-src="assets/video/demo-40s.mp4"></video>
+  <video controls playsinline preload="metadata" width="1280" height="720" poster="assets/img/unclipped-demo-poster.jpg" data-src="assets/video/demo-40s.mp4"></video>
 </dialog>
 
 <script src="assets/site.js" defer></script>

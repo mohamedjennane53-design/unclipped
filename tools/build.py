@@ -21,7 +21,7 @@ AUTHOR = "Mohamed Jennane"
 TODAY = "2026-12-02"
 UPDATED = "December 2026"
 PUBLISHED = "2026-12-02"
-PART = 2  # which parts of the SEO plan are live (1: base, 2: content pages, 3: extra structured data)
+PART = 3  # which parts of the SEO plan are live (1: base, 2: content pages, 3: extra structured data)
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -457,8 +457,9 @@ CHANGELOG = dict(
     h1="Changelog",
 )
 RELEASES = [  # newest first: (version, ISO date, readable date, [changes])
-    ("1.0.1", "2026-12-02", "2 December 2026", ["Fixes after the first release."]),
-    ("1.0.0", "2026-12-02", "2 December 2026", ["First public release for Windows 10 and 11."]),
+    ("1.0.1", "2026-12-02", "2 December 2026", ["Sharper MP4 exports: finer H.264 encode, and 9:16 clips are now 1080×1920.",
+                                                 "Windows 10/11, 64-bit. A SHA-256 checksum is published with the installer."]),
+    ("1.0.0", "2026-12-02", "2 December 2026", ["First release."]),
 ]
 
 
@@ -625,7 +626,13 @@ def footer() -> str:
 # ------------------------------------------------------------------------------------------------
 # Home page JSON-LD (FAQ copied from the visible FAQ).
 
-DEMO_CLIPS = []  # filled in part 3: (name, start_s, end_s)
+DEMO_CLIPS = [  # checked frame by frame in assets/video/demo-40s.mp4: (name, start s, end s)
+    ("Paste a Twitch or YouTube VOD link", 4, 9),
+    ("Voice and chat spikes, each with its reason", 9, 19),
+    ("Moments with no Twitch clips yet", 19, 22),
+    ("Preview a moment in the app", 25, 30),
+    ("Export to Premiere Pro, DaVinci Resolve or a 9:16 MP4", 30, 36),
+]
 
 
 def home_jsonld(index_html: str) -> list:
@@ -657,7 +664,7 @@ def home_jsonld(index_html: str) -> list:
                  "duration": "PT40S", "contentUrl": SITE_URL + "/assets/video/demo-40s.mp4"}
         if DEMO_CLIPS:
             video["hasPart"] = [{"@type": "Clip", "name": n, "startOffset": s, "endOffset": e,
-                                 "url": SITE_URL + "/#demo"} for n, s, e in DEMO_CLIPS]
+                                 "url": f"{SITE_URL}/assets/video/demo-40s.mp4#t={s}"} for n, s, e in DEMO_CLIPS]
         out.append(video)
     out.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})

@@ -33,6 +33,7 @@ Clippers (including clippers on paid clipping campaigns) and streamers who clip 
 - [Unclipped vs StreamLadder](https://getunclipped.app/vs/streamladder/)
 - [Unclipped vs Eklipse](https://getunclipped.app/vs/eklipse/)
 - [Unclipped vs OpusClip](https://getunclipped.app/vs/opusclip/)
+- [Changelog](https://getunclipped.app/changelog/)
 - [Terms](https://getunclipped.app/terms.html)
 - [Privacy](https://getunclipped.app/privacy.html)
 - [Refunds](https://getunclipped.app/refund.html)

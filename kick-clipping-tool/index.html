@@ -21,6 +21,9 @@
 <meta name="twitter:image" content="https://getunclipped.app/assets/img/og.png">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/icon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="/assets/img/icon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="/assets/img/icon-512.png" sizes="512x512" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/BarlowCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -55,6 +58,50 @@
   }
  ]
 }</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://getunclipped.app/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Clipping guide",
+   "item": "https://getunclipped.app/guide/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Clipping Kick VODs",
+   "item": "https://getunclipped.app/kick-clipping-tool/"
+  }
+ ]
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Kick clipping tool: clip Kick VODs on Windows",
+ "description": "Clip Kick VODs on Windows: Unclipped finds the voice and chat spikes in a Kick VOD and exports them to Premiere Pro, DaVinci Resolve or MP4.",
+ "author": {
+  "@type": "Person",
+  "name": "Mohamed Jennane",
+  "url": "https://getunclipped.app/about/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Unclipped",
+  "url": "https://getunclipped.app"
+ },
+ "datePublished": "2026-12-02",
+ "dateModified": "2026-12-02",
+ "mainEntityOfPage": "https://getunclipped.app/kick-clipping-tool/",
+ "image": "https://getunclipped.app/assets/img/og.png"
+}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -85,11 +132,11 @@
 </header>
 <main id="main" class="paper doc">
   <div class="wrap"><article class="doc-inner">
-    
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guide/">Clipping guide</a> / <span aria-current="page">Clipping Kick VODs</span></nav>
     <h1>Kick clipping tool: clip Kick VODs on Windows</h1>
     <p class="updated">Updated December 2026 · By <a href="/about/">Mohamed Jennane</a></p>
     <p class="lead-answer">Paste a Kick VOD link into Unclipped, a Windows 10/11 app. It finds the spikes in the streamer’s voice and in the chat across the whole VOD, and lists the moments with the reason each one came up. You preview them, trim them and export them to Premiere Pro, DaVinci Resolve or as MP4 files, also in vertical 9:16. Clip counts only cover Twitch clips, so they don’t apply to Kick clips.</p>
-    <figure class="doc-shot"><picture><source srcset="/assets/img/step-paste.webp" type="image/webp"><img src="/assets/img/step-paste.png" width="1400" height="338" loading="lazy" decoding="async" alt="The Unclipped home screen: a VOD or Live switch, a field to paste a VOD link and a Find moments button."></picture></figure>
+    <figure class="doc-shot"><picture><source srcset="/assets/img/unclipped-paste-vod-link.webp" type="image/webp"><img src="/assets/img/unclipped-paste-vod-link.png" width="1400" height="338" loading="lazy" decoding="async" alt="The Unclipped home screen: a VOD or Live switch, a field to paste a VOD link and a Find moments button."></picture></figure>
 <h2>How it works on Kick</h2>
 <ul><li>Copy the link of a Kick VOD and paste it in the same field as Twitch and YouTube links.</li><li>Unclipped measures the voice, separated from game noise, and the chat reactions: messages in caps, the same message spammed, how many people type at once.</li><li>You get up to 50 moments in Pro (30 by default), each with its timecode and signals.</li></ul>
 <h2>Exports</h2>
@@ -106,7 +153,7 @@
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <nav class="footer-cols" aria-label="Footer"><div><h2 class="footer-title">Unclipped</h2><ul class="footer-list"><li><a href="/">Home</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/about/">About</a></li></ul></div><div><h2 class="footer-title">Guides</h2><ul class="footer-list"><li><a href="/guide/">Clipping guide</a></li><li><a href="/twitch-vod-highlight-finder/">Finding moments in a Twitch VOD</a></li><li><a href="/kick-clipping-tool/">Clipping Kick VODs</a></li><li><a href="/duplicate-clips/">Duplicate clips</a></li><li><a href="/whop-clipping-tool/">Whop and Content Rewards clipping</a></li><li><a href="/gta-6-clipping/">Clipping GTA 6 streams</a></li><li><a href="/vs/streamladder/">Unclipped vs StreamLadder</a></li><li><a href="/vs/eklipse/">Unclipped vs Eklipse</a></li><li><a href="/vs/opusclip/">Unclipped vs OpusClip</a></li></ul></div><div><h2 class="footer-title">Legal</h2><ul class="footer-list"><li><a href="/terms.html">Terms</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/refund.html">Refunds</a></li><li><a href="/legal.html">Legal notice</a></li></ul></div></nav>
+    <nav class="footer-cols" aria-label="Footer"><div><h2 class="footer-title">Unclipped</h2><ul class="footer-list"><li><a href="/">Home</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/about/">About</a></li><li><a href="/changelog/">Changelog</a></li></ul></div><div><h2 class="footer-title">Guides</h2><ul class="footer-list"><li><a href="/guide/">Clipping guide</a></li><li><a href="/twitch-vod-highlight-finder/">Finding moments in a Twitch VOD</a></li><li><a href="/kick-clipping-tool/">Clipping Kick VODs</a></li><li><a href="/duplicate-clips/">Duplicate clips</a></li><li><a href="/whop-clipping-tool/">Whop and Content Rewards clipping</a></li><li><a href="/gta-6-clipping/">Clipping GTA 6 streams</a></li><li><a href="/vs/streamladder/">Unclipped vs StreamLadder</a></li><li><a href="/vs/eklipse/">Unclipped vs Eklipse</a></li><li><a href="/vs/opusclip/">Unclipped vs OpusClip</a></li></ul></div><div><h2 class="footer-title">Legal</h2><ul class="footer-list"><li><a href="/terms.html">Terms</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/refund.html">Refunds</a></li><li><a href="/legal.html">Legal notice</a></li></ul></div></nav>
     <div class="footer-grid">
       <p><a href="mailto:unclippedsupport@gmail.com">Support: unclippedsupport@gmail.com</a></p>
       <p>© 2026 Unclipped</p>
