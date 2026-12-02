@@ -21,7 +21,7 @@ AUTHOR = "Mohamed Jennane"
 TODAY = "2026-12-02"
 UPDATED = "December 2026"
 PUBLISHED = "2026-12-02"
-PART = 1  # which parts of the SEO plan are live (1: base, 2: content pages, 3: extra structured data)
+PART = 2  # which parts of the SEO plan are live (1: base, 2: content pages, 3: extra structured data)
 
 ROOT = Path(__file__).resolve().parent.parent
 

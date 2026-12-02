@@ -405,7 +405,7 @@ td { color: var(--muted); overflow-wrap: anywhere; }
     background: var(--ink); border-top: 1px solid var(--line-strong);
   }
   .sticky-cta .btn { width: 100%; }
-  body { padding-bottom: calc(69px + env(safe-area-inset-bottom)); }
+  body:has(.sticky-cta) { padding-bottom: calc(69px + env(safe-area-inset-bottom)); }
   html { scroll-padding-bottom: 80px; }
 }
 .cta-small { font-size: 0.8125rem; max-width: 22rem; }
