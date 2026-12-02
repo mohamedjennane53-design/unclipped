@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://mohamedjennane53-design.github.io/unclipped/sitemap.xml
+Sitemap: https://getunclipped.app/sitemap.xml

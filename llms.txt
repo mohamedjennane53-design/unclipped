@@ -1,0 +1,36 @@
+# Unclipped – Twitch clipping tool
+
+> Unclipped is a Windows 10/11 app that analyzes a Twitch, Kick or YouTube VOD (or a local video file) and finds the spikes in the streamer's voice and in the chat. For each moment, it shows how many Twitch clips already cover it, so clippers can see which moments have no Twitch clips yet.
+
+## Who it is for
+Clippers (including clippers on paid clipping campaigns) and streamers who clip their own streams.
+
+## What it does
+- Analyzes Twitch, Kick and YouTube VODs, or a video file on the PC.
+- Finds voice and chat spikes; up to 50 moments per analysis (30 by default).
+- Shows how many Twitch clips cover each moment (minimums, Twitch clips only).
+- Exports to Premiere Pro (.xml), DaVinci Resolve (.xml or .edl) and MP4 (vertical 9:16 possible); TikTok mode with clips of 61 seconds or more.
+- Live mode (Pro): follows up to 2 Twitch channels at once.
+
+## Pricing
+- Free: 1 analysis per week (the first one fully unlocked), 10 of 20 moments unlocked, 3 MP4 clips per VOD in 720p.
+- Pro: 39 EUR one-time, VAT added at checkout where applicable. Works on 2 PCs, all v1.x updates, 14-day refund. Payments by Freemius.
+
+## What it does not do
+- No Mac or Linux version (Windows 10/11 only).
+- Only counts Twitch clips: reposts on TikTok, YouTube Shorts or other platforms are not seen, and counts are minimums.
+- Does not upload anything: the analysis runs on the user's PC.
+
+## Main pages
+- [Home](https://getunclipped.app/)
+- [About](https://getunclipped.app/about/)
+- [Terms](https://getunclipped.app/terms.html)
+- [Privacy](https://getunclipped.app/privacy.html)
+- [Refunds](https://getunclipped.app/refund.html)
+
+## Links
+- Download: https://github.com/mohamedjennane53-design/unclipped/releases/latest/download/Unclipped-Setup.exe
+- Buy Pro: https://checkout.freemius.com/product/45672/plan/80470/?pricing_id=121643
+
+## Contact
+unclippedsupport@gmail.com (made by Mohamed Jennane)
