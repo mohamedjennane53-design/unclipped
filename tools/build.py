@@ -1,15 +1,29 @@
 """Build helper for getunclipped.app (static site, GitHub Pages).
 
 Run from the repo root:  python tools/build.py
-It (re)writes: the generated pages (about, guide, SEO pages, comparisons, changelog), the shared footer of every page,
-the absolute URLs in the <head> of the hand-written pages, the JSON-LD of the home page, sitemap.xml, robots.txt
-and llms.txt. SITE_URL is the only place where the site's address is written.
+It (re)writes the generated pages (about, guides, comparisons, French pages, changelog), the shared footer of
+every page, the head of the hand-written pages (URLs, hreflang, descriptions), the JSON-LD of the home page,
+sitemap.xml, robots.txt and llms.txt. SITE_URL is the only place where the site's address is written.
+Page content lives in content_guides.py, content_more.py and content_fr.py.
 """
 
 import html
 import json
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from content_fr import FR_GUIDE, FR_HOME_FAQ, FR_MONEY  # noqa: E402
+from content_guides import GUIDE, TOPICS  # noqa: E402
+from content_more import ABOUT_SECTIONS, NEW, VS  # noqa: E402
+from content_extra import ABOUT_EXTRA, EXTRA, VS_EXTRA  # noqa: E402
+
+for _p in [GUIDE] + TOPICS:  # extra sections go before the last section of each page
+    _p["sections"][-1:-1] = EXTRA.get(_p["path"], [])
+for _p in VS:
+    _p["sections"][-2:-2] = VS_EXTRA
+ABOUT_SECTIONS[-2:-2] = ABOUT_EXTRA
 
 SITE_URL = "https://getunclipped.app"  # no trailing slash
 SITE_NAME = "Unclipped"
@@ -19,13 +33,11 @@ CHECKOUT_URL = "https://checkout.freemius.com/product/45672/plan/80470/?pricing_
 SUPPORT = "unclippedsupport@gmail.com"
 AUTHOR = "Mohamed Jennane"
 TODAY = "2026-12-02"
-UPDATED = "December 2026"
+DATE_TEXT = {"en": "December 2, 2026", "fr": "2 décembre 2026"}
 PUBLISHED = "2026-12-02"
-PART = 3  # which parts of the SEO plan are live (1: base, 2: content pages, 3: extra structured data)
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Real screenshots of the app (file stem -> size, alt). WebP + PNG fallback.
 IMG = {
     "moments": ("unclipped-moments-list", 829, 1100,
                 "The Unclipped list of moments: #1 at 1:52:52 with 7 Twitch clips, #2 at 1:55:47 with 2 Twitch clips, "
@@ -41,9 +53,17 @@ IMG = {
              "The Unclipped live screen following two Twitch channels: LIVE status, a Stop button and a saved moment "
              "with 6 Twitch clips."),
 }
-if PART < 3:  # file names before the descriptive renames
-    IMG = {k: ({"moments": "step-pick", "results": "results", "paste": "step-paste", "export": "step-export",
-                "live": "live"}[k],) + v[1:] for k, v in IMG.items()}
+
+T = {  # interface words
+    "en": dict(home="Home", guide="Clipping guide", how="How it works", pricing="Pricing", faq="FAQ",
+               download="Download free for Windows", pro="Get Pro — 39 €", menu="Menu", skip="Skip to content",
+               updated="Last updated", by="By", contents="Contents", questions="Questions", related="Related pages",
+               homepage="Unclipped home page", home_path="/"),
+    "fr": dict(home="Accueil", guide="Guide du clipping", how="Comment ça marche", pricing="Prix", faq="FAQ",
+               download="Télécharger gratuitement pour Windows", pro="Passer Pro — 39 €", menu="Menu",
+               skip="Aller au contenu", updated="Mis à jour le", by="Par", contents="Sommaire",
+               questions="Questions", related="Pages liées", homepage="Accueil d’Unclipped en français", home_path="/fr/"),
+}
 
 
 def esc(s: str) -> str:
@@ -54,11 +74,17 @@ def strip_tags(s: str) -> str:
     return html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
 
 
-def picture(key: str, lazy: bool = True) -> str:
+def slug(s: str) -> str:
+    s = strip_tags(s).lower()
+    s = re.sub(r"[’'`]", "", s)
+    return re.sub(r"[^a-z0-9àâçéèêëîïôûùüÿœ]+", "-", s).strip("-")
+
+
+def picture(key: str, first: bool = False) -> str:
     stem, w, h, alt = IMG[key]
-    lz = ' loading="lazy" decoding="async"' if lazy else ""
+    load = ' loading="eager" fetchpriority="high" decoding="async"' if first else ' loading="lazy" decoding="async"'
     return (f'<picture><source srcset="/assets/img/{stem}.webp" type="image/webp">'
-            f'<img src="/assets/img/{stem}.png" width="{w}" height="{h}"{lz} alt="{esc(alt)}"></picture>')
+            f'<img src="/assets/img/{stem}.png" width="{w}" height="{h}"{load} alt="{esc(alt)}"></picture>')
 
 
 def ld(obj) -> str:
@@ -66,52 +92,68 @@ def ld(obj) -> str:
 
 
 ICONS = ('<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
-         + ('<link rel="icon" href="/assets/img/icon-48.png" sizes="48x48" type="image/png">\n'
-            '<link rel="icon" href="/assets/img/icon-192.png" sizes="192x192" type="image/png">\n'
-            '<link rel="icon" href="/assets/img/icon-512.png" sizes="512x512" type="image/png">\n' if PART >= 3 else "")
-         + '<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">')
-
-NAV = [("/#how-it-works", "How it works"), ("/#pricing", "Pricing"), ("/guide/", "Clipping guide"), ("/#faq", "FAQ")]
+         '<link rel="icon" href="/assets/img/icon-48.png" sizes="48x48" type="image/png">\n'
+         '<link rel="icon" href="/assets/img/icon-192.png" sizes="192x192" type="image/png">\n'
+         '<link rel="icon" href="/assets/img/icon-512.png" sizes="512x512" type="image/png">\n'
+         '<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">')
 
 
-def header() -> str:
-    links = "\n".join(f'      <a href="{h}">{t}</a>' for h, t in NAV if PART >= 2 or h != "/guide/")
-    menu = "\n".join(f'        <a href="{h}">{t}</a>' for h, t in NAV if PART >= 2 or h != "/guide/")
-    return f'''<a class="skip" href="#main">Skip to content</a>
+def header(lang="en") -> str:
+    t = T[lang]
+    hp = t["home_path"]
+    guide = "/guide/" if lang == "en" else "/fr/guide-clipping/"
+    nav = [(hp + "#how-it-works", t["how"]), (hp + "#pricing", t["pricing"]), (guide, t["guide"]), (hp + "#faq", t["faq"])]
+    switch = ('<a href="/fr/" hreflang="fr" lang="fr">Français</a>' if lang == "en"
+              else '<a href="/" hreflang="en" lang="en">English</a>')
+    links = "\n".join(f'      <a href="{h}">{x}</a>' for h, x in nav)
+    menu = "\n".join(f'        <a href="{h}">{x}</a>' for h, x in nav)
+    return f'''<a class="skip" href="#main">{t["skip"]}</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="Unclipped home page">
+    <a class="brand" href="{hp}" aria-label="{esc(t["homepage"])}">
       <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 9V27a13 13 0 0 0 26 0V9" fill="none" stroke="#EDEBE6" stroke-width="7"/><path d="M7.5 9.5H18M30 9.5H40.5" stroke="#EDEBE6" stroke-width="7"/><circle cx="24" cy="25" r="5" fill="#FFB020"/></svg>
       <span class="wordmark" translate="no">UNCLIPPED</span>
     </a>
     <nav class="nav" aria-label="Main">
 {links}
-      <a class="btn btn-primary" href="{DOWNLOAD_URL}">Download free for Windows</a>
+      {switch}
+      <a class="btn btn-primary" href="{DOWNLOAD_URL}">{t["download"]}</a>
     </nav>
     <details class="menu">
-      <summary>Menu</summary>
+      <summary>{t["menu"]}</summary>
       <nav class="menu-panel" aria-label="Main">
 {menu}
-        <a href="{CHECKOUT_URL}">Get Pro — 39 €</a>
+        {switch}
+        <a href="{CHECKOUT_URL}">{t["pro"]}</a>
       </nav>
     </details>
   </div>
 </header>'''
 
 
-def head(title: str, desc: str, path: str, jsonld: list, robots: str = "") -> str:
+def hreflang_links(alternates) -> str:
+    if not alternates:
+        return ""
+    out = [f'<link rel="alternate" hreflang="{lg}" href="{SITE_URL}{p}">' for lg, p in alternates.items()]
+    out.append(f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}{alternates["en"]}">')
+    return "\n".join(out) + "\n"
+
+
+def head(title, desc, path, jsonld, lang="en", alternates=None, og_type="article") -> str:
     url = SITE_URL + path
     blocks = "\n".join(ld(o) for o in jsonld)
+    locale = "en_US" if lang == "en" else "fr_FR"
     return f'''<!doctype html>
-<html lang="en">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url}">
-{robots}<meta name="theme-color" content="#0E0F11">
-<meta property="og:type" content="article">
+{hreflang_links(alternates)}<meta name="theme-color" content="#0E0F11">
+<meta property="og:type" content="{og_type}">
+<meta property="og:locale" content="{locale}">
 <meta property="og:site_name" content="{esc(FULL_NAME)}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
@@ -133,346 +175,38 @@ def head(title: str, desc: str, path: str, jsonld: list, robots: str = "") -> st
 '''
 
 
-# ------------------------------------------------------------------------------------------------
-# Content pages. Each: path, title (<= 60), description (<= 155), h1, intro (answer first), sections,
-# image key, faq [(q, a)], neighbours (paths). FAQ text is used for both the page and its FAQPage JSON-LD.
+# ---------------------------------------------------------------------------------------------- rendering
 
-PAGES = []
-
-
-def page(**kw):
-    PAGES.append(kw)
-
-
-page(path="/twitch-vod-highlight-finder/",
-     title="Find the best moments in a Twitch VOD | Unclipped",
-     desc="How to find the moments worth clipping in a long Twitch VOD: voice and chat spikes, and which ones already have Twitch clips.",
-     h1="How to find the best moments in a Twitch VOD",
-     short="Finding moments in a Twitch VOD",
-     intro=("Look for the places where the streamer’s voice and the chat both spike, compared to the rest of that stream. "
-            "Unclipped does this on your Windows PC: paste the VOD link and it lists up to 50 moments (30 by default), "
-            "each with the reason it came up. It also shows how many Twitch clips already cover each moment, so you can "
-            "see which ones have no Twitch clips yet. It doesn’t decide what’s best: it shows what spiked, and you judge."),
-     image="moments",
-     sections=[
-         ("What to look for", [
-             "A spike in the streamer’s voice: shouting, laughing, a sudden reaction. In loud games, the voice matters more than explosions or gunfire.",
-             "A reaction in the chat: messages in caps, the same message spammed, many different people typing at once.",
-             "A reaction that lasts. A long reaction is often easier to cut into a clip than a one-second peak.",
-         ]),
-         ("Doing it by hand", [
-             "You can scrub the VOD, read the chat replay and check the clips tab of the channel. On a stream of several hours, this takes a long time, and the last hours are easy to skip.",
-         ]),
-         ("Doing it with Unclipped", [
-             "Paste a Twitch, Kick or YouTube VOD link, or open a video file from your PC.",
-             "Unclipped measures the voice, separated from game noise, and the chat reactions across the whole VOD. Each signal is compared to the normal level of that stream.",
-             "You get a list of moments with their timecode, the reason they came up, the signals that spiked and the number of Twitch clips that already cover them. Counts are minimums, and only Twitch clips are counted.",
-             "Preview a moment, trim it, then export it to Premiere Pro (.xml), DaVinci Resolve (.xml or .edl) or as MP4 files, also in 9:16.",
-         ]),
-     ],
-     faq=[
-         ("Does Unclipped pick the best moment for me?",
-          "No. It shows where the voice and the chat spiked, with the reason. You decide which moments are worth a clip."),
-         ("How many moments do I get?",
-          "Up to 50 moments per analysis in Pro, 30 by default. The free version unlocks 10 of 20 moments."),
-         ("Does it count clips on TikTok or YouTube Shorts?",
-          "No. Unclipped only counts Twitch clips, and the counts are minimums."),
-     ],
-     neighbours=["/duplicate-clips/", "/kick-clipping-tool/"])
-
-page(path="/kick-clipping-tool/",
-     title="Kick clipping tool: clip Kick VODs on Windows | Unclipped",
-     desc="Clip Kick VODs on Windows: Unclipped finds the voice and chat spikes in a Kick VOD and exports them to Premiere Pro, DaVinci Resolve or MP4.",
-     h1="Kick clipping tool: clip Kick VODs on Windows",
-     short="Clipping Kick VODs",
-     intro=("Paste a Kick VOD link into Unclipped, a Windows 10/11 app. It finds the spikes in the streamer’s voice and in "
-            "the chat across the whole VOD, and lists the moments with the reason each one came up. You preview them, "
-            "trim them and export them to Premiere Pro, DaVinci Resolve or as MP4 files, also in vertical 9:16. "
-            "Clip counts only cover Twitch clips, so they don’t apply to Kick clips."),
-     image="paste",
-     sections=[
-         ("How it works on Kick", [
-             "Copy the link of a Kick VOD and paste it in the same field as Twitch and YouTube links.",
-             "Unclipped measures the voice, separated from game noise, and the chat reactions: messages in caps, the same message spammed, how many people type at once.",
-             "You get up to 50 moments in Pro (30 by default), each with its timecode and signals.",
-         ]),
-         ("Exports", [
-             "Premiere Pro timeline (.xml), DaVinci Resolve timeline (.xml or .edl), or one MP4 per moment. MP4 exports can be cropped to vertical 9:16, and the TikTok mode makes every moment 61 seconds or longer.",
-         ]),
-         ("What it doesn’t do on Kick", [
-             "It doesn’t count Kick clips: the clip counts come from Twitch only.",
-             "Live mode follows Twitch channels.",
-         ]),
-     ],
-     faq=[
-         ("Does Unclipped count Kick clips?", "No. The clip counts only cover Twitch clips."),
-         ("Can I export Kick moments in 9:16?", "Yes. MP4 exports can be cropped to vertical 9:16."),
-         ("Does it run on Mac?", "No. Unclipped runs on Windows 10 and 11 only."),
-     ],
-     neighbours=["/twitch-vod-highlight-finder/", "/gta-6-clipping/"])
-
-page(path="/duplicate-clips/",
-     title="Why your clips get no views: duplicate clips | Unclipped",
-     desc="When many clippers post the same stream moment, the copies compete. How to see which moments already have Twitch clips before you cut.",
-     h1="Why your clips get no views: duplicate clips",
-     short="Duplicate clips",
-     intro=("When dozens of clippers post the same moment, the copies compete for the same viewers, and platforms bury most "
-            "of them. Before you cut, check whether a moment already has Twitch clips. Unclipped shows, for each moment it "
-            "finds in a VOD, how many Twitch clips already cover it, so you choose knowing what’s already out there. "
-            "It can’t promise views: it tells you what exists on Twitch."),
-     image="moments",
-     sections=[
-         ("Why the same moment gets clipped again and again", [
-             "Everyone watches the same peaks: the loudest reaction, the moment the chat explodes. Those moments get clipped first, and reposted many times.",
-             "Moments later in a long stream are watched less, so they are often clipped less. Unclipped scans the whole VOD, including the last hours.",
-         ]),
-         ("How to check before you cut", [
-             "Unclipped reads the clips that exist on Twitch for the VOD and matches them to each moment.",
-             "A moment shows “No Twitch clips yet” or “N Twitch clips”. The counts are minimums: Twitch may not return every clip.",
-             "Only Twitch clips are counted. Reposts on TikTok, YouTube Shorts or anywhere else aren’t seen.",
-         ]),
-         ("What still matters", [
-             "Your edit, your hook and the rules of the campaign or platform you post on. A moment with no Twitch clips is a starting point, not a guarantee.",
-         ]),
-     ],
-     faq=[
-         ("Does “No Twitch clips yet” mean the moment was never posted?",
-          "No. It means Twitch returned no clips for that moment when you analyzed the VOD. Reposts on TikTok, YouTube Shorts and other platforms aren’t seen."),
-         ("Will a moment with no Twitch clips get more views?",
-          "There’s no guarantee. Views depend on the moment, your edit and the platform."),
-         ("Why are the counts minimums?",
-          "Twitch doesn’t always return every clip, so the real number can be higher."),
-     ],
-     neighbours=["/twitch-vod-highlight-finder/", "/whop-clipping-tool/"])
-
-page(path="/whop-clipping-tool/",
-     title="A tool for Whop and Content Rewards clippers | Unclipped",
-     desc="Unclipped helps clippers on paid campaigns find stream moments and see which already have Twitch clips. Not affiliated with Whop or Content Rewards.",
-     h1="A tool for Whop and Content Rewards clippers",
-     short="Whop and Content Rewards clipping",
-     intro=("If you clip streams for campaigns on Whop or Content Rewards, Unclipped helps with the first step: finding "
-            "moments in a long VOD and seeing which ones already have Twitch clips. It runs on your Windows PC and exports "
-            "to Premiere Pro, DaVinci Resolve or MP4, also in 9:16 and in 61-second clips. Unclipped isn’t affiliated "
-            "with Whop or Content Rewards."),
-     image="export",
-     sections=[
-         ("Follow the campaign’s rules", [
-             "Clip only the streams the campaign allows, and follow its rules and the rules of the platforms you post on.",
-             "Payouts and view counts depend on the campaign and the platform. Unclipped doesn’t promise any earnings.",
-         ]),
-         ("Where Unclipped helps", [
-             "Finding moments: voice and chat spikes across the whole VOD, compared to the normal level of that stream.",
-             "Avoiding the most clipped moments: each moment shows how many Twitch clips already cover it (minimums, Twitch only).",
-             "Delivering fast: MP4 per moment, vertical 9:16, and a TikTok mode that makes every moment 61 seconds or longer.",
-         ]),
-     ],
-     faq=[
-         ("Is Unclipped affiliated with Whop or Content Rewards?", "No. Unclipped is an independent app."),
-         ("Does Unclipped guarantee views or payouts?", "No. It shows measurements. Views and payouts depend on the campaign, your edit and the platform."),
-         ("Can I make clips of 61 seconds or more?", "Yes. The TikTok mode makes every moment 61 seconds or longer."),
-     ],
-     neighbours=["/duplicate-clips/", "/gta-6-clipping/"])
-
-page(path="/gta-6-clipping/",
-     title="Find unclipped GTA 6 stream moments | Unclipped",
-     desc="GTA 6 streams are loud. Unclipped separates the streamer’s voice from game noise, finds chat spikes and shows which moments have no Twitch clips yet.",
-     h1="Find unclipped GTA 6 stream moments",
-     short="Clipping GTA 6 streams",
-     intro=("GTA 6 streams are long and loud, so gunfire and explosions can hide the real reactions. Unclipped separates the "
-            "streamer’s voice from game noise, measures the chat reactions, and lists the moments that spiked. For each "
-            "one, it shows how many Twitch clips already cover it, so you can find moments with no Twitch clips yet. "
-            "Unclipped isn’t affiliated with Rockstar Games."),
-     image="results",
-     sections=[
-         ("Why loud games are hard to clip", [
-             "In an action game, the loudest seconds are often game sounds, not reactions. A tool that only measures volume picks up every explosion.",
-             "Unclipped measures the voice separately, so a firefight on its own doesn’t count as a reaction.",
-         ]),
-         ("How to use it on a GTA 6 VOD", [
-             "Paste the Twitch, Kick or YouTube VOD link. Unclipped scans the whole stream, including the last hours.",
-             "Sort through the moments: each has a reason, signal tags and its Twitch clip count.",
-             "Export to Premiere Pro, DaVinci Resolve or MP4, also in 9:16.",
-         ]),
-         ("Live streams", [
-             "With Pro, live mode follows up to 2 Twitch channels and saves each spike as an MP4 while the stream is still running.",
-         ]),
-     ],
-     faq=[
-         ("Does Unclipped only work on GTA 6?", "No. It works on any stream. Separating the voice from game noise helps most with loud games."),
-         ("Is Unclipped affiliated with Rockstar Games?", "No."),
-         ("Can I follow a GTA 6 stream live?", "Yes, with Pro: live mode follows up to 2 Twitch channels at once."),
-     ],
-     neighbours=["/kick-clipping-tool/", "/whop-clipping-tool/"])
-
-VS_COMMON = [
-    ("What Unclipped does differently", [
-        "It shows, for each moment, how many Twitch clips already cover it (minimums, Twitch only).",
-        "It runs on your Windows PC: the analysis and your exports stay on your computer.",
-        "Pro is a one-time payment of 39 €, with VAT added at checkout where applicable.",
-        "It exports timelines for Premiere Pro (.xml) and DaVinci Resolve (.xml or .edl), as well as MP4 files.",
-    ]),
-]
-
-page(path="/vs/streamladder/",
-     title="Unclipped vs StreamLadder: an honest comparison",
-     desc="StreamLadder and Unclipped compared: what each tool does better, where they run, and how they are priced (checked December 2026).",
-     h1="Unclipped vs StreamLadder",
-     short="Unclipped vs StreamLadder",
-     intro=("StreamLadder is a web and mobile tool to turn stream clips and VODs into vertical videos, with an editor and a "
-            "publisher. Unclipped is a Windows app that finds voice and chat spikes in a VOD and shows how many Twitch clips "
-            "already cover each moment. If you want to edit and post vertical clips from your browser or phone, StreamLadder "
-            "does more. If you want to see what’s already clipped before you cut, that’s what Unclipped is for."),
-     image="moments",
-     sections=[
-         ("What StreamLadder does better", [
-             "It runs in the browser and has iOS and Android apps, so it isn’t limited to Windows.",
-             "It has a full vertical clip editor with layouts, captions, stickers and effects.",
-             "It can post and schedule clips to TikTok, YouTube, Instagram, Facebook and X.",
-         ]),
-         *VS_COMMON,
-         ("Pricing", [
-             "StreamLadder: a free plan, and paid plans from $15 a month (checked December 2026). See their pricing page for current prices.",
-             "Unclipped: a free version, and Pro for 39 € once.",
-         ]),
-     ],
-     faq=[
-         ("Can I use both?", "Yes. You can find and check moments in Unclipped, export them as MP4, then edit them anywhere."),
-         ("Does StreamLadder show existing Twitch clips for a moment?", "Their website doesn’t mention it (checked December 2026)."),
-         ("Does Unclipped run on Mac or in the browser?", "No. Unclipped is a Windows 10/11 app."),
-     ],
-     neighbours=["/vs/eklipse/", "/vs/opusclip/"])
-
-page(path="/vs/eklipse/",
-     title="Unclipped vs Eklipse: an honest comparison",
-     desc="Eklipse and Unclipped compared: what each tool does better and where they run. See Eklipse’s pricing page for current prices.",
-     h1="Unclipped vs Eklipse",
-     short="Unclipped vs Eklipse",
-     intro=("Eklipse is an online service for streamers that finds highlights in streams and turns them into short videos. "
-            "Unclipped is a Windows app that finds voice and chat spikes in a VOD and shows how many Twitch clips already "
-            "cover each moment. If you want highlights made for you in the cloud, look at Eklipse. If you want to see "
-            "what’s already clipped before you cut, that’s what Unclipped is for."),
-     image="results",
-     sections=[
-         ("What Eklipse does better", [
-             "It runs online, so you don’t need a Windows PC.",
-             "It is built to turn stream highlights into ready-to-post short videos for you.",
-             "Check their website for the current list of features and supported platforms.",
-         ]),
-         *VS_COMMON,
-         ("Pricing", [
-             "Eklipse: see their pricing page.",
-             "Unclipped: a free version, and Pro for 39 € once.",
-         ]),
-     ],
-     faq=[
-         ("Can I use both?", "Yes. Unclipped exports MP4 files and editor timelines that you can use with any other tool."),
-         ("Does Unclipped edit and post my clips?", "No. It finds moments, shows their Twitch clips and exports them. You edit and post them yourself."),
-         ("Does Unclipped run online?", "No. It runs on your Windows PC."),
-     ],
-     neighbours=["/vs/streamladder/", "/vs/opusclip/"])
-
-page(path="/vs/opusclip/",
-     title="Unclipped vs OpusClip: an honest comparison",
-     desc="OpusClip and Unclipped compared: what each tool does better, where they run, and how they are priced (checked December 2026).",
-     h1="Unclipped vs OpusClip",
-     short="Unclipped vs OpusClip",
-     intro=("OpusClip is a web app that turns long videos into short clips with captions and reframing, and can publish them. "
-            "Unclipped is a Windows app built for streams: it finds voice and chat spikes in a VOD and shows how many Twitch "
-            "clips already cover each moment. For podcasts and any long video, OpusClip covers more. For stream VODs where "
-            "you want to see what’s already clipped, that’s what Unclipped is for."),
-     image="moments",
-     sections=[
-         ("What OpusClip does better", [
-             "It works on any long video, not only streams, and runs in the browser.",
-             "It adds captions, reframes for vertical with object tracking, and has an AI editor.",
-             "It can publish and schedule to social platforms, and has an API.",
-         ]),
-         *VS_COMMON,
-         ("Pricing", [
-             "OpusClip: a free plan, and paid plans from $15 a month (checked December 2026). See their pricing page for current prices.",
-             "Unclipped: a free version, and Pro for 39 € once.",
-         ]),
-     ],
-     faq=[
-         ("Does OpusClip read the Twitch chat?", "Their website doesn’t mention it (checked December 2026). Unclipped measures chat reactions in the VOD."),
-         ("Can I use both?", "Yes. You can find moments in Unclipped, export MP4 files, then add captions in another tool."),
-         ("Does Unclipped add captions?", "No. It finds, checks and exports moments. Captions are done in your editor."),
-     ],
-     neighbours=["/vs/streamladder/", "/vs/eklipse/"])
-
-GUIDE = dict(
-    path="/guide/",
-    title="The complete guide to clipping streams in 2026 | Unclipped",
-    desc="How to clip streams in 2026: permission, finding moments, avoiding duplicate clips, exporting for TikTok and Shorts, Kick, GTA 6 and tools.",
-    h1="The complete guide to clipping streams in 2026",
-    short="Clipping guide",
-    intro=("Clipping a stream comes down to four steps: get permission, find the moments, check that they aren’t already "
-           "clipped everywhere, and export them in the right format. This guide covers each step and links to the detailed "
-           "pages. Unclipped, a Windows app, handles the middle two: it finds voice and chat spikes in a VOD and shows how "
-           "many Twitch clips already cover each moment."),
-    image="results",
-)
-
-GUIDE_SECTIONS = [
-    ("1. Get permission", [
-        "Clip your own streams, or streams you have permission to clip, like an authorized clipping campaign. Follow the rules of the platforms you post on.",
-        'For paid campaigns, read the <a href="/whop-clipping-tool/">guide for Whop and Content Rewards clippers</a>.',
-    ]),
-    ("2. Find the moments", [
-        "Look for spikes in the streamer’s voice and in the chat, compared to the rest of that stream.",
-        'Read <a href="/twitch-vod-highlight-finder/">how to find the best moments in a Twitch VOD</a>.',
-    ]),
-    ("3. Avoid duplicate clips", [
-        "Check whether a moment already has Twitch clips before you cut it.",
-        'Read <a href="/duplicate-clips/">why duplicate clips get fewer views</a>.',
-    ]),
-    ("4. Export in the right format", [
-        "Premiere Pro (.xml), DaVinci Resolve (.xml or .edl) or MP4. Crop to vertical 9:16 for short-form platforms, and use 61-second clips where a platform only pays for videos over one minute.",
-    ]),
-    ("Kick and GTA 6", [
-        'Clipping Kick VODs: <a href="/kick-clipping-tool/">Kick clipping tool for Windows</a>.',
-        'Loud games: <a href="/gta-6-clipping/">find unclipped GTA 6 stream moments</a>.',
-    ]),
-    ("Choosing a tool", [
-        '<a href="/vs/streamladder/">Unclipped vs StreamLadder</a>, <a href="/vs/eklipse/">Unclipped vs Eklipse</a> and <a href="/vs/opusclip/">Unclipped vs OpusClip</a>: honest comparisons of what each tool does better.',
-    ]),
-]
-GUIDE_FAQ = [
-    ("Do I need a tool to clip streams?", "No, you can do it by hand. A tool saves time on long VODs and shows what’s already clipped."),
-    ("Which formats should I export?", "A timeline for your editor, or MP4 files. Use vertical 9:16 for TikTok, Reels and Shorts."),
-    ("Is Unclipped free?", "There is a free version: 1 analysis per week, 10 of 20 moments, 3 MP4 clips in 720p. Pro is 39 € once."),
-]
-
-ABOUT = dict(
-    path="/about/",
-    title="About Unclipped and its developer",
-    desc="Who makes Unclipped, why it exists and how it works. Unclipped is made by Mohamed Jennane, an independent developer.",
-    h1="About Unclipped",
-)
-
-CHANGELOG = dict(
-    path="/changelog/",
-    title="Unclipped changelog: versions and release dates",
-    desc="Every Unclipped release with its date and changes.",
-    h1="Changelog",
-)
-RELEASES = [  # newest first: (version, ISO date, readable date, [changes])
-    ("1.0.1", "2026-12-02", "2 December 2026", ["Sharper MP4 exports: finer H.264 encode, and 9:16 clips are now 1080×1920.",
-                                                 "Windows 10/11, 64-bit. A SHA-256 checksum is published with the installer."]),
-    ("1.0.0", "2026-12-02", "2 December 2026", ["First release."]),
-]
+def render_block(b) -> str:
+    if isinstance(b, str):
+        return f"<p>{b}</p>"
+    kind = b[0]
+    if kind in ("ul", "ol"):
+        return f"<{kind}>" + "".join(f"<li>{x}</li>" for x in b[1]) + f"</{kind}>"
+    if kind == "h3":
+        return f"<h3>{esc(b[1])}</h3>"
+    if kind == "img":
+        return f'<figure class="doc-shot">{picture(b[1])}<figcaption>{esc(b[2])}</figcaption></figure>'
+    if kind == "table":
+        heads, rows = b[1], b[2]
+        th = "".join(f'<th scope="col">{esc(h) if h else "<span class=sr-only>Feature</span>"}</th>' for h in heads)
+        body = "".join("<tr>" + f'<th scope="row">{esc(r[0])}</th>' + "".join(f"<td>{esc(c)}</td>" for c in r[1:]) + "</tr>"
+                       for r in rows)
+        return f'<div class="table-scroll"><table class="doc-table"><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>'
+    raise ValueError(b)
 
 
-def related_links(p) -> str:
-    targets = ["/guide/"] + p.get("neighbours", [])
-    names = {q["path"]: q["short"] for q in PAGES}
-    names["/guide/"] = "The complete guide to clipping streams in 2026"
-    items = "".join(f'<li><a href="{t}">{esc(names[t])}</a></li>' for t in targets)
-    return f'<nav class="related" aria-label="Related pages"><h2>Related pages</h2><ul>{items}</ul></nav>'
+def sections_html(sections) -> str:
+    return "\n".join(f'<h2 id="{slug(h)}">{esc(h)}</h2>\n' + "\n".join(render_block(b) for b in blocks)
+                     for h, blocks in sections)
+
+
+def toc_html(sections, lang) -> str:
+    items = "".join(f'<li><a href="#{slug(h)}">{esc(h)}</a></li>' for h, _ in sections)
+    return f'<nav class="toc" aria-label="{T[lang]["contents"]}"><h2>{T[lang]["contents"]}</h2><ol>{items}</ol></nav>'
 
 
 def crumbs(trail):
-    """trail: [(name, path)] from home to the current page."""
     vis = " / ".join(f'<a href="{p}">{esc(n)}</a>' if i < len(trail) - 1 else f'<span aria-current="page">{esc(n)}</span>'
                      for i, (n, p) in enumerate(trail))
     obj = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -480,108 +214,127 @@ def crumbs(trail):
     return f'<nav class="crumbs" aria-label="Breadcrumb">{vis}</nav>', obj
 
 
-def faq_block(faq):
-    items = "".join(f"<details><summary>{esc(q)}</summary><div><p>{esc(a)}</p></div></details>" for q, a in faq)
-    obj = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+def faq_obj(faq):
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
-    return f'<section class="doc-faq" aria-labelledby="faq-title"><h2 id="faq-title">Questions</h2><div class="faq">{items}</div></section>', obj
 
 
-def article_obj(p):
+def faq_html(faq, lang, cls="doc-faq") -> str:
+    items = "".join(f"<details><summary>{esc(q)}</summary><div><p>{esc(a)}</p></div></details>" for q, a in faq)
+    return (f'<section class="{cls}" aria-labelledby="faq-title"><h2 id="faq-title">{T[lang]["questions"]}</h2>'
+            f'<div class="faq">{items}</div></section>')
+
+
+def article_obj(p, lang):
     return {"@context": "https://schema.org", "@type": "Article", "headline": p["h1"], "description": p["desc"],
-            "author": {"@type": "Person", "name": AUTHOR, "url": SITE_URL + "/about/"},
-            "publisher": {"@type": "Organization", "name": SITE_NAME, "url": SITE_URL},
+            "inLanguage": lang, "author": {"@type": "Person", "name": AUTHOR, "url": SITE_URL + "/about/"},
+            "publisher": {"@type": "Organization", "name": SITE_NAME, "url": SITE_URL,
+                          "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/img/icon-512.png"}},
             "datePublished": PUBLISHED, "dateModified": TODAY, "mainEntityOfPage": SITE_URL + p["path"],
             "image": SITE_URL + "/assets/img/og.png"}
 
 
-def cta() -> str:
+def byline(lang, author=True) -> str:
+    t = T[lang]
+    a = f' · {t["by"]} <a href="/about/">{AUTHOR}</a>' if author else ""
+    return f'<p class="updated">{t["updated"]} <time datetime="{TODAY}">{DATE_TEXT[lang]}</time>{a}</p>'
+
+
+def cta(lang) -> str:
+    t = T[lang]
     return f'''<div class="doc-cta">
-      <a class="btn btn-primary" href="{DOWNLOAD_URL}">Download free for Windows</a>
-      <a class="btn btn-secondary" href="/">Unclipped home page</a>
+      <a class="btn btn-primary" href="{DOWNLOAD_URL}">{t["download"]}</a>
+      <a class="btn btn-secondary" href="{t["home_path"]}">{esc(t["homepage"])}</a>
     </div>'''
 
 
-def byline() -> str:
-    return f'<p class="updated">Updated {UPDATED} · By <a href="/about/">{AUTHOR}</a></p>'
+ALL = {}  # path -> short label, for related links
 
 
-def section_html(sections) -> str:
-    out = []
-    for h, paras in sections:
-        if len(paras) > 1:
-            body = "<ul>" + "".join(f"<li>{x}</li>" for x in paras) + "</ul>"
-        else:
-            body = f"<p>{paras[0]}</p>"
-        out.append(f"<h2>{esc(h)}</h2>\n{body}")
-    return "\n".join(out)
+def related(p, lang) -> str:
+    guide = "/guide/" if lang == "en" else "/fr/guide-clipping/"
+    targets = [guide] + [x for x in p.get("neighbours", []) if x != guide]
+    targets = [x for x in targets if x != p["path"]]
+    items = "".join(f'<li><a href="{x}">{esc(ALL[x])}</a></li>' for x in targets)
+    return f'<nav class="related" aria-label="{T[lang]["related"]}"><h2>{T[lang]["related"]}</h2><ul>{items}</ul></nav>'
 
 
-def content_page(p, sections, faq, trail):
-    crumb_html, crumb_obj = crumbs(trail)
-    faq_html, faq_obj = faq_block(faq)
-    jsonld = [faq_obj] + ([crumb_obj, article_obj(p)] if PART >= 3 else [])
-    body = f'''{header()}
+def content_page(p) -> str:
+    lang = p.get("lang", "en")
+    t = T[lang]
+    guide_path = "/guide/" if lang == "en" else "/fr/guide-clipping/"
+    trail = [(t["home"], t["home_path"])]
+    if p["path"] != guide_path:
+        trail.append((t["guide"], guide_path))
+    trail.append((p["short"], p["path"]))
+    crumb_html, crumb_o = crumbs(trail)
+    jsonld = [faq_obj(p["faq"]), crumb_o, article_obj(p, lang)]
+    toc = toc_html(p["sections"], lang) if p.get("toc") else ""
+    body = f'''{header(lang)}
 <main id="main" class="paper doc">
   <div class="wrap"><article class="doc-inner">
-    {crumb_html if PART >= 3 else ""}
+    {crumb_html}
     <h1>{esc(p["h1"])}</h1>
-    {byline()}
+    {byline(lang)}
     <p class="lead-answer">{esc(p["intro"])}</p>
-    <figure class="doc-shot">{picture(p["image"])}</figure>
-{section_html(sections)}
-    {cta()}
-    {faq_html}
-    {related_links(p)}
+    <figure class="doc-shot">{picture(p["image"], first=True)}</figure>
+    {toc}
+{sections_html(p["sections"])}
+    {cta(lang)}
+    {faq_html(p["faq"], lang)}
+    {related(p, lang)}
   </article></div>
 </main>
 <!--FOOTER-->
 </body>
 </html>
 '''
-    return head(p["title"], p["desc"], p["path"], jsonld) + body
+    return head(p["title"], p["desc"], p["path"], jsonld, lang, p.get("alternates")) + body
+
+
+ABOUT = dict(path="/about/", short="About", title="About Unclipped and its developer, Mohamed Jennane",
+             desc="Who makes Unclipped, why it exists and how its detection works: voice and chat spikes, and the Twitch clips that already cover each moment.",
+             h1="About Unclipped")
 
 
 def about_page():
     p = ABOUT
-    crumb_html, crumb_obj = crumbs([("Home", "/"), ("About", "/about/")])
-    person = {"@context": "https://schema.org", "@type": "AboutPage", "name": p["title"], "url": SITE_URL + p["path"],
+    crumb_html, crumb_o = crumbs([("Home", "/"), ("About", "/about/")])
+    page_o = {"@context": "https://schema.org", "@type": "AboutPage", "name": p["title"], "url": SITE_URL + p["path"],
+              "dateModified": TODAY,
               "mainEntity": {"@type": "Person", "name": AUTHOR, "jobTitle": "Independent developer",
-                             "email": "mailto:" + SUPPORT, "url": SITE_URL + "/about/"}}
-    jsonld = [person] + ([crumb_obj] if PART >= 3 else [])
+                             "email": "mailto:" + SUPPORT, "url": SITE_URL + "/about/",
+                             "sameAs": ["https://github.com/mohamedjennane53-design"]}}
     body = f'''{header()}
 <main id="main" class="paper doc">
   <div class="wrap"><article class="doc-inner">
-    {crumb_html if PART >= 3 else ""}
+    {crumb_html}
     <h1>About Unclipped</h1>
-    <p class="updated">Updated {UPDATED}</p>
-    <h2>Who makes Unclipped</h2>
-    <p>Unclipped is made by {AUTHOR}, an independent developer. He builds and supports the app himself.</p>
-    <h2>Why it exists</h2>
-    <p>When dozens of clippers post the same stream moment, the copies compete for the same viewers. Unclipped was made to show, before you cut, which moments of a VOD already have Twitch clips, so you can choose knowing what’s already out there.</p>
-    <h2>How it works</h2>
-    <ul>
-      <li>Unclipped is a Windows 10/11 app. It analyzes a Twitch, Kick or YouTube VOD, or a video file on your PC.</li>
-      <li>It finds the spikes in the streamer’s voice and in the chat, and lists up to 50 moments (30 by default).</li>
-      <li>For each moment, it shows how many Twitch clips already cover it. The counts are minimums, and only Twitch clips are counted.</li>
-      <li>You export the moments to Premiere Pro (.xml), DaVinci Resolve (.xml or .edl) or as MP4 files, also in 9:16.</li>
-      <li>The analysis runs on your PC. Nothing is uploaded.</li>
-    </ul>
-    <p>Read the <a href="/guide/">complete guide to clipping streams</a> or go back to the <a href="/">Unclipped home page</a>.</p>
-    <h2>Contact</h2>
-    <p>Email <a href="mailto:{SUPPORT}">{SUPPORT}</a>.</p>
+    {byline("en", author=False)}
+    <figure class="doc-shot">{picture("results", first=True)}</figure>
+{sections_html(ABOUT_SECTIONS)}
+    {cta("en")}
   </article></div>
 </main>
 <!--FOOTER-->
 </body>
 </html>
 '''
-    return head(p["title"], p["desc"], p["path"], jsonld) + body
+    return head(p["title"], p["desc"], p["path"], [page_o, crumb_o], og_type="website") + body
+
+
+CHANGELOG = dict(path="/changelog/", title="Unclipped changelog: versions and release dates",
+                 desc="Every Unclipped release for Windows 10 and 11, newest first, with its release date and what changed in it. Updated at each new version.")
+RELEASES = [  # newest first: (version, ISO date, readable date, [changes])
+    ("1.0.1", "2026-12-02", "December 2, 2026", ["Sharper MP4 exports: finer H.264 encode, and 9:16 clips are now 1080×1920.",
+                                                 "Windows 10/11, 64-bit. A SHA-256 checksum is published with the installer."]),
+    ("1.0.0", "2026-12-02", "December 2, 2026", ["First release."]),
+]
 
 
 def changelog_page():
     p = CHANGELOG
-    crumb_html, crumb_obj = crumbs([("Home", "/"), ("Changelog", "/changelog/")])
+    crumb_html, crumb_o = crumbs([("Home", "/"), ("Changelog", "/changelog/")])
     items = "\n".join(
         f'<section class="release"><h2>Version {v}</h2><p class="updated"><time datetime="{iso}">{d}</time></p><ul>'
         + "".join(f"<li>{esc(c)}</li>" for c in changes) + "</ul></section>" for v, iso, d, changes in RELEASES)
@@ -590,7 +343,7 @@ def changelog_page():
   <div class="wrap"><article class="doc-inner">
     {crumb_html}
     <h1>Changelog</h1>
-    <p class="updated">Updated {UPDATED}</p>
+    {byline("en", author=False)}
     <p>Every release of Unclipped, newest first. Download the latest version from the <a href="/">Unclipped home page</a>.</p>
 {items}
   </article></div>
@@ -599,32 +352,198 @@ def changelog_page():
 </body>
 </html>
 '''
-    return head(p["title"], p["desc"], p["path"], [crumb_obj]) + body
+    return head(p["title"], p["desc"], p["path"], [crumb_o], og_type="website") + body
 
 
-def footer() -> str:
-    guides = [("/guide/", "Clipping guide")] + [(p["path"], p["short"]) for p in PAGES] if PART >= 2 else []
-    product = [("/", "Home"), ("/#pricing", "Pricing"), ("/about/", "About")] + ([("/changelog/", "Changelog")] if PART >= 3 else [])
+FR_HOME = dict(path="/fr/", title="Unclipped – Outil de clipping Twitch et Kick",
+               desc="Appli Windows de clipping pour les VODs Twitch, Kick et YouTube : trouvez les moments sans clip Twitch et exportez vers Premiere, Resolve ou CapCut.",
+               alternates={"en": "/", "fr": "/fr/"})
+
+
+def fr_home():
+    p = FR_HOME
+    t = T["fr"]
+    faq = "".join(f"<details><summary>{esc(q)}</summary><div><p>{esc(a)}</p></div></details>" for q, a in FR_HOME_FAQ)
+    NO = '<span class="no" aria-hidden="true">—</span><span class="sr-only">Non inclus</span>'
+    smart = "Windows peut afficher un avertissement SmartScreen car l’appli est récente. Cliquez sur « Informations complémentaires » puis « Exécuter quand même »."
+    dl = f'''<div class="cta-main">
+            <a class="btn btn-primary" href="{DOWNLOAD_URL}">{t["download"]}</a>
+            <p class="cta-note">Windows 10/11 · Version gratuite, sans compte.</p>
+            <p class="cta-note cta-small">{smart}</p>
+          </div>
+          <div class="cta-main">
+            <a class="btn btn-secondary" href="{CHECKOUT_URL}">{t["pro"]}</a>
+            <p class="cta-note">Remboursement sous 14 jours.</p>
+          </div>'''
+    body = f'''{header("fr")}
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="eyebrow">Outil de clipping Twitch et Kick</p>
+      <h1 id="hero-title">Trouvez les moments de stream sans clip Twitch.</h1>
+      <div class="hero-body">
+        <p>Moins de doublons, plus de vues. Unclipped repère les pics de voix et de chat dans une VOD et montre lesquels ont déjà des clips Twitch.</p>
+        <div class="hero-actions">
+          {dl}
+        </div>
+      </div>
+      <figure class="hero-video">
+        <video class="hero-loop" autoplay muted loop playsinline preload="metadata" width="1280" height="720"
+               poster="/assets/img/unclipped-hero-poster.jpg"
+               aria-label="Boucle de 10 secondes de l’appli Unclipped : un lien de VOD est collé, les moments apparaissent, l’un est marqué No Twitch clips yet, puis il est exporté.">
+          <source data-src="/assets/video/hero-loop.webm" type="video/webm">
+          <source data-src="/assets/video/hero-loop.mp4" type="video/mp4">
+        </video>
+        <button class="loop-toggle" type="button" aria-pressed="false" hidden>Pause</button>
+        <figcaption>La vraie appli (en anglais), en boucle de 10 secondes, sans son.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section why" aria-labelledby="why-title">
+    <div class="wrap why-grid">
+      <h2 id="why-title">Pourquoi les doublons font mal</h2>
+      <div>
+        <p>Quand des dizaines de clippeurs publient le même moment, les plateformes enterrent les copies. Unclipped montre quels moments n’ont pas encore de clip Twitch, pour que vous choisissiez en connaissance de cause.</p>
+        <p>Il analyse toute la VOD, y compris les dernières heures que la plupart des clippeurs sautent.</p>
+        <p><a href="/fr/guide-clipping/">Lire le guide complet du clipping de streams</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how-it-works" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="how-title">Comment ça marche</h2>
+        <p>Trois étapes, les mêmes qu’en haut de l’appli (l’interface est en anglais).</p>
+      </div>
+      <ol class="steps">
+        <li class="step"><span class="step-n" aria-hidden="true">1</span><div><h3>Collez un lien de stream</h3><p>Copiez le lien d’une VOD Twitch, Kick ou YouTube et collez-le. Unclipped lit l’audio du stream et le replay du chat. Vous pouvez aussi ouvrir un fichier vidéo de votre PC.</p></div>
+          <figure class="shot">{picture("paste")}</figure></li>
+        <li class="step step-pick"><span class="step-n" aria-hidden="true">2</span><div><h3>Choisissez vos moments</h3><p>Jusqu’à 50 moments par analyse (30 par défaut). Chacun dit pourquoi il est remonté et quels signaux ont réagi, avec une miniature et un numéro qui ne change pas.</p><p>Cliquez sur un moment pour le prévisualiser, recadrez son début et sa fin, gardez-le ou passez. Le clavier marche aussi.</p></div>
+          <figure class="shot">{picture("moments")}</figure></li>
+        <li class="step step-export"><span class="step-n" aria-hidden="true">3</span><div><h3>Exportez vers votre logiciel</h3><p>Exportez les moments gardés en timeline Premiere Pro ou DaVinci Resolve, ou en fichiers MP4 pour CapCut et tout autre logiciel, en vertical 9:16 si besoin.</p></div>
+          <figure class="shot">{picture("export")}</figure></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="measures-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="measures-title">Ce qu’il mesure</h2>
+        <p>Unclipped ne devine pas ce qui est drôle. Il mesure des choses que vous pouvez vérifier vous-même.</p>
+      </div>
+      <dl class="measures">
+        <dt>La voix du streamer, pas le jeu</dt><dd><p>La voix est séparée des bruits du jeu comme les explosions et les tirs : une fusillade seule ne compte pas comme une réaction.</p></dd>
+        <dt>Les réactions du chat, dans toutes les langues</dt><dd><p>Messages en majuscules, même message recopié, nombre de personnes qui écrivent en même temps, mots qui explosent. Pas de liste de mots : ça marche dans toutes les langues.</p></dd>
+        <dt>Comparé à ce stream uniquement</dt><dd><p>Chaque signal est comparé au niveau normal du stream analysé, pas aux autres streamers.</p></dd>
+        <dt>Les clips Twitch existants</dt><dd><p>Chaque moment affiche combien de clips Twitch le couvrent. Ce sont des minimums, et seuls les clips Twitch sont comptés : TikTok, YouTube Shorts et les autres reposts ne sont pas vus.</p></dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section live" aria-labelledby="live-title">
+    <div class="wrap live-grid">
+      <div class="live-card">
+        <p class="pro-badge">Pro</p>
+        <h2 id="live-title">Mode Live</h2>
+        <p class="live-lead">Suivez jusqu’à 2 chaînes Twitch en direct et récupérez les pics pendant que le stream tourne.</p>
+        <ul class="facts">
+          <li><strong>Enregistré en MP4</strong> sur votre PC environ 20 secondes après le pic.</li>
+          <li><strong>Clips Twitch comptés</strong> au fil du live, mis à jour chaque minute.</li>
+          <li><strong>Une notification Windows</strong> à chaque nouveau moment.</li>
+          <li><strong>Les pubs Twitch</strong> ne sont jamais enregistrées dans vos moments.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="paper">
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="pricing-title">Prix</h2>
+          <p>Essayez gratuitement sur une VOD par semaine. Payez une fois pour tout le reste.</p>
+        </div>
+        <div class="table-scroll">
+          <table class="pricing-table">
+            <thead><tr><th scope="col"><span class="sr-only">Fonction</span></th><th scope="col">Gratuit</th><th scope="col" class="col-pro">Pro</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Prix</th><td><span class="price">0 €</span></td><td class="col-pro"><span class="price">39 €</span><span class="price-was">39 € une seule fois. TVA ajoutée au paiement selon le pays.</span><span class="price-was">Licence à vie avec toutes les mises à jour v1.x.</span><span class="price-was">Fonctionne sur 2 PC.</span></td></tr>
+              <tr><th scope="row">Analyses de VOD</th><td>1 par semaine (la première entièrement débloquée)</td><td class="col-pro">Illimitées</td></tr>
+              <tr><th scope="row">Moments</th><td>10 moments débloqués sur 20</td><td class="col-pro">Jusqu’à 50 par analyse (30 par défaut)</td></tr>
+              <tr><th scope="row">Statut des clips Twitch</th><td>Compteur : combien de moments n’ont pas de clip Twitch, sans dire lesquels</td><td class="col-pro">Sur chaque moment</td></tr>
+              <tr><th scope="row">Idées d’accroche</th><td>{NO}</td><td class="col-pro">Incluses</td></tr>
+              <tr><th scope="row">Exports</th><td>3 clips MP4 par VOD en 720p</td><td class="col-pro">Tous : Premiere Pro, DaVinci Resolve, MP4 en 1080p et 9:16, mode TikTok 61 s</td></tr>
+              <tr><th scope="row">Mode Live</th><td>{NO}</td><td class="col-pro">2 chaînes à la fois</td></tr>
+              <tr><th scope="row">PC</th><td>1</td><td class="col-pro">2</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pricing-after">
+          <p>Les paiements sont traités par Freemius, notre vendeur officiel (merchant of record).</p>
+          <p>Remboursement sous 14 jours. Voir la <a href="/refund.html" hreflang="en">politique de remboursement</a> (en anglais).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head"><h2 id="faq-title">FAQ</h2></div>
+        <div class="faq">{faq}</div>
+      </div>
+    </section>
+  </div>
+
+  <section class="section download" aria-labelledby="download-title">
+    <div class="wrap">
+      <h2 id="download-title">Essayez-le sur votre prochaine VOD</h2>
+      <p>Commencez avec la version gratuite. Votre première analyse est entièrement débloquée.</p>
+      <div class="hero-actions">
+          {dl}
+      </div>
+      <p><a href="/fr/gagner-argent-clipping/">Comment gagner de l’argent avec le clipping</a></p>
+    </div>
+  </section>
+</main>
+<!--FOOTER-->
+<div class="sticky-cta"><a class="btn btn-primary" href="{DOWNLOAD_URL}">{t["download"]}</a></div>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
+'''
+    jsonld = [faq_obj(FR_HOME_FAQ)]
+    return head(p["title"], p["desc"], p["path"], jsonld, "fr", p["alternates"], og_type="website") + body
+
+
+def footer(lang="en") -> str:
+    product = [("/", "Home"), ("/#pricing", "Pricing"), ("/about/", "About"), ("/changelog/", "Changelog"), ("/fr/", "Français")]
+    guides = [("/guide/", "Clipping guide")] + [(p["path"], p["short"]) for p in TOPICS + NEW if p["path"] != "/best-clipping-tools/"]
+    compare = [("/best-clipping-tools/", "Best clipping tools")] + [(p["path"], p["short"]) for p in VS]
     legal = [("/terms.html", "Terms"), ("/privacy.html", "Privacy"), ("/refund.html", "Refunds"), ("/legal.html", "Legal notice")]
+    fr = [("/fr/", "Accueil"), ("/fr/guide-clipping/", "Guide du clipping"), ("/fr/gagner-argent-clipping/", "Gagner de l’argent avec le clipping")]
 
-    def col(title, links):
-        return (f'<div><h2 class="footer-title">{title}</h2><ul class="footer-list">'
-                + "".join(f'<li><a href="{h}">{esc(t)}</a></li>' for h, t in links) + "</ul></div>")
-    cols = col("Unclipped", product) + (col("Guides", guides) if guides else "") + col("Legal", legal)
+    def col(title, links, lg=None):
+        attr = f' lang="{lg}"' if lg and lg != lang else ""
+        return (f'<div{attr}><h2 class="footer-title">{title}</h2><ul class="footer-list">'
+                + "".join(f'<li><a href="{h}">{esc(x)}</a></li>' for h, x in links) + "</ul></div>")
+    cols = col("Unclipped", product, "en") + col("Guides", guides, "en") + col("Compare", compare, "en") + col("Legal", legal, "en") + col("En français", fr, "fr")
+    small = ("Payments are processed by Freemius, our merchant of record. Twitch, Kick, YouTube, Premiere Pro, DaVinci Resolve, "
+             "CapCut and TikTok are trademarks of their owners. Unclipped isn’t affiliated with them.")
     return f'''<footer class="site-footer">
   <div class="wrap">
     <nav class="footer-cols" aria-label="Footer">{cols}</nav>
-    <div class="footer-grid">
+    <div class="footer-grid" lang="en">
       <p><a href="mailto:{SUPPORT}">Support: {SUPPORT}</a></p>
       <p>© 2026 Unclipped</p>
-      <p class="footer-small">Payments are processed by Freemius, our merchant of record. Twitch, Kick, YouTube, Premiere Pro, DaVinci Resolve, CapCut and TikTok are trademarks of their owners. Unclipped isn’t affiliated with them.</p>
+      <p class="footer-small">{small}</p>
     </div>
   </div>
 </footer>'''
 
 
-# ------------------------------------------------------------------------------------------------
-# Home page JSON-LD (FAQ copied from the visible FAQ).
+# ---------------------------------------------------------------------------------------------- home page
 
 DEMO_CLIPS = [  # checked frame by frame in assets/video/demo-40s.mp4: (name, start s, end s)
     ("Paste a Twitch or YouTube VOD link", 4, 9),
@@ -633,6 +552,14 @@ DEMO_CLIPS = [  # checked frame by frame in assets/video/demo-40s.mp4: (name, st
     ("Preview a moment in the app", 25, 30),
     ("Export to Premiere Pro, DaVinci Resolve or a 9:16 MP4", 30, 36),
 ]
+HOME_DESC = ("Windows clipping tool for Twitch, Kick and YouTube VODs. Find moments with no Twitch clips yet and export "
+             "to Premiere, Resolve or CapCut.")
+LEGAL_DESC = {
+    "terms.html": "Terms of use and license for Unclipped, the Windows clipping app: free version, Pro license on 2 PCs, allowed use, payments and refunds.",
+    "privacy.html": "Unclipped’s privacy policy: the app runs on your PC and sends nothing to us, the site uses no cookies, and payments go through Freemius.",
+    "refund.html": "Unclipped Pro refund policy: a full refund within 14 days of purchase, on request by email, processed through Freemius, our merchant of record.",
+    "legal.html": "Legal notice for getunclipped.app: publisher Mohamed Jennane, contact email, hosting by GitHub Pages, payments by Freemius and trademark notes.",
+}
 
 
 def home_jsonld(index_html: str) -> list:
@@ -652,71 +579,77 @@ def home_jsonld(index_html: str) -> list:
            ]}
     org = {"@context": "https://schema.org", "@type": "Organization", "name": SITE_NAME, "url": SITE_URL,
            "logo": SITE_URL + "/assets/img/icon-512.png", "email": SUPPORT,
-           "founder": {"@type": "Person", "name": AUTHOR, "url": SITE_URL + "/about/"}}
-    out = [app, org]
-    if PART >= 3:
-        org["sameAs"] = []  # TikTok, YouTube, GitHub profiles: add when available
-        out.append({"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME,
-                    "alternateName": FULL_NAME, "url": SITE_URL})
-        video = {"@context": "https://schema.org", "@type": "VideoObject", "name": "Unclipped demo (40 seconds)",
-                 "description": "A 40-second demo of Unclipped: paste a VOD link, see the voice and chat spikes, check which moments have Twitch clips, preview a moment and export it.",
-                 "thumbnailUrl": SITE_URL + "/assets/img/unclipped-demo-poster.jpg", "uploadDate": "2026-11-19",
-                 "duration": "PT40S", "contentUrl": SITE_URL + "/assets/video/demo-40s.mp4"}
-        if DEMO_CLIPS:
-            video["hasPart"] = [{"@type": "Clip", "name": n, "startOffset": s, "endOffset": e,
-                                 "url": f"{SITE_URL}/assets/video/demo-40s.mp4#t={s}"} for n, s, e in DEMO_CLIPS]
-        out.append(video)
-    out.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
-    return out
+           "founder": {"@type": "Person", "name": AUTHOR, "url": SITE_URL + "/about/"},
+           "sameAs": []}  # TikTok, YouTube, GitHub profiles: add when available
+    site = {"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME, "alternateName": FULL_NAME,
+            "url": SITE_URL, "inLanguage": ["en", "fr"]}
+    video = {"@context": "https://schema.org", "@type": "VideoObject", "name": "Unclipped demo (40 seconds)",
+             "description": "A 40-second demo of Unclipped: paste a VOD link, see the voice and chat spikes, check which moments have Twitch clips, preview a moment and export it.",
+             "thumbnailUrl": SITE_URL + "/assets/img/unclipped-demo-poster.jpg", "uploadDate": "2026-11-19",
+             "duration": "PT40S", "contentUrl": SITE_URL + "/assets/video/demo-40s.mp4",
+             "hasPart": [{"@type": "Clip", "name": n, "startOffset": s, "endOffset": e,
+                          "url": f"{SITE_URL}/assets/video/demo-40s.mp4#t={s}"} for n, s, e in DEMO_CLIPS]}
+    return [app, org, site, video, faq_obj(faq)]
 
 
-def sync_head_urls(text: str) -> str:
-    """Point canonical / og / twitter URLs of a hand-written page at SITE_URL."""
-    def fix(m):
-        return m.group(1) + SITE_URL + m.group(3)
-    return re.sub(r'((?:rel="canonical" href|property="og:(?:url|image)" content|name="twitter:image" content)=")'
+def sync_head(text: str, name: str) -> str:
+    """Hand-written pages: absolute URLs on SITE_URL, description, twitter card, hreflang on the home page."""
+    text = re.sub(r'((?:rel="canonical" href|property="og:(?:url|image)" content|name="twitter:image" content)=")'
                   r'(https?://[^/"]+(?:/unclipped)?)(/[^"]*)?', lambda m: m.group(1) + SITE_URL + (m.group(3) or "/"), text)
+    desc = HOME_DESC if name == "index.html" else LEGAL_DESC.get(name)
+    if desc:
+        text = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{esc(desc)}">', text, count=1)
+        if name != "index.html":
+            text = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{esc(desc)}">', text, count=1)
+        else:
+            text = re.sub(r'<meta (property="og:description"|name="twitter:description") content="[^"]*">',
+                          lambda m: f'<meta {m.group(1)} content="{esc(desc)}">', text)
+    if name != "index.html" and 'name="twitter:card"' not in text:
+        text = text.replace('<meta property="og:image"', '<meta name="twitter:card" content="summary_large_image">\n<meta property="og:image"', 1)
+    if name == "index.html":
+        links = hreflang_links({"en": "/", "fr": "/fr/"})
+        text = re.sub(r"<!-- HREFLANG -->.*?<!-- /HREFLANG -->\n", "", text, flags=re.S)
+        text = text.replace('<meta name="theme-color"', "<!-- HREFLANG -->\n" + links + "<!-- /HREFLANG -->\n" + '<meta name="theme-color"', 1)
+    return text
 
 
 def main():
-    footer_html = footer()
-    generated = {}
-    generated["about/index.html"] = about_page()
-    if PART >= 2:
-        for p in PAGES:
-            trail = [("Home", "/"), ("Clipping guide", "/guide/"), (p["short"], p["path"])]
-            generated[p["path"].strip("/") + "/index.html"] = content_page(p, p["sections"], p["faq"], trail)
-        g = dict(GUIDE, neighbours=["/twitch-vod-highlight-finder/", "/duplicate-clips/"])
-        generated["guide/index.html"] = content_page(g, GUIDE_SECTIONS, GUIDE_FAQ, [("Home", "/"), ("Clipping guide", "/guide/")])
-    if PART >= 3:
-        generated["changelog/index.html"] = changelog_page()
-    for rel, text in generated.items():
-        f = ROOT / rel
-        f.parent.mkdir(parents=True, exist_ok=True)
-        f.write_text(text.replace("<!--FOOTER-->", footer_html), encoding="utf-8", newline="\n")
+    ALL.update({"/": "Unclipped home page", "/fr/": "Accueil d’Unclipped en français", "/about/": "About Unclipped"})
+    ALL["/guide/"] = "The complete guide to clipping streams in 2026"
+    for p in TOPICS + NEW + VS + [FR_GUIDE, FR_MONEY]:
+        ALL[p["path"]] = p["h1"] if p["path"].startswith("/fr/") else p["short"]
+    ALL["/fr/guide-clipping/"] = "Le guide complet du clipping de streams"
 
-    # hand-written pages: head URLs + shared footer
+    pages = [GUIDE] + TOPICS + NEW + VS + [FR_GUIDE, FR_MONEY]
+    generated = {p["path"]: content_page(p) for p in pages}
+    generated["/about/"] = about_page()
+    generated["/changelog/"] = changelog_page()
+    generated["/fr/"] = fr_home()
+    for path, text in generated.items():
+        f = ROOT / path.strip("/") / "index.html"
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(text.replace("<!--FOOTER-->", footer("fr" if path.startswith("/fr/") else "en")), encoding="utf-8", newline="\n")
+
     for name in ["index.html", "terms.html", "privacy.html", "refund.html", "legal.html", "404.html"]:
         f = ROOT / name
-        t = f.read_text(encoding="utf-8")
-        t = sync_head_urls(t)
-        t = re.sub(r'<footer class="site-footer">.*?</footer>', lambda m: footer_html, t, count=1, flags=re.S)
+        t = sync_head(f.read_text(encoding="utf-8"), name)
+        t = re.sub(r'<footer class="site-footer">.*?</footer>', lambda m: footer(), t, count=1, flags=re.S)
         if name == "index.html":
             blocks = "\n".join(ld(o) for o in home_jsonld(t))
             t = re.sub(r"<!-- JSONLD:START -->.*?<!-- JSONLD:END -->",
                        lambda m: "<!-- JSONLD:START -->\n" + blocks + "\n<!-- JSONLD:END -->", t, count=1, flags=re.S)
         f.write_text(t, encoding="utf-8", newline="\n")
 
-    # sitemap, robots, llms.txt
-    paths = ["/", "/about/"] + (["/guide/"] + [p["path"] for p in PAGES] if PART >= 2 else []) \
-        + (["/changelog/"] if PART >= 3 else []) + ["/terms.html", "/privacy.html", "/refund.html", "/legal.html"]
+    public = ["/", "/fr/"] + [p["path"] for p in pages] + ["/about/", "/changelog/",
+                                                           "/terms.html", "/privacy.html", "/refund.html", "/legal.html"]
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <url><loc>{SITE_URL}{p}</loc><lastmod>{TODAY}</lastmod></url>\n" for p in paths)
+        + "".join(f"  <url><loc>{SITE_URL}{p}</loc><lastmod>{TODAY}</lastmod></url>\n" for p in public)
         + "</urlset>\n", encoding="utf-8", newline="\n")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8", newline="\n")
-    pages_list = "".join(f"- [{p['short']}]({SITE_URL}{p['path']})\n" for p in PAGES) if PART >= 2 else ""
+
+    def lines(ps):
+        return "".join(f"- [{p['h1']}]({SITE_URL}{p['path']})\n" for p in ps)
     llms = f"""# {FULL_NAME}
 
 > Unclipped is a Windows 10/11 app that analyzes a Twitch, Kick or YouTube VOD (or a local video file) and finds the spikes in the streamer's voice and in the chat. For each moment, it shows how many Twitch clips already cover it, so clippers can see which moments have no Twitch clips yet.
@@ -739,11 +672,23 @@ Clippers (including clippers on paid clipping campaigns) and streamers who clip 
 - No Mac or Linux version (Windows 10/11 only).
 - Only counts Twitch clips: reposts on TikTok, YouTube Shorts or other platforms are not seen, and counts are minimums.
 - Does not upload anything: the analysis runs on the user's PC.
+- Does not edit, caption or post clips, and does not promise views or earnings.
 
 ## Main pages
 - [Home]({SITE_URL}/)
 - [About]({SITE_URL}/about/)
-{"- [The complete guide to clipping streams in 2026](" + SITE_URL + "/guide/)" + chr(10) if PART >= 2 else ""}{pages_list}{"- [Changelog](" + SITE_URL + "/changelog/)" + chr(10) if PART >= 3 else ""}- [Terms]({SITE_URL}/terms.html)
+- [Changelog]({SITE_URL}/changelog/)
+- [{GUIDE['h1']}]({SITE_URL}{GUIDE['path']})
+
+## Guides
+{lines(TOPICS + [p for p in NEW if p['path'] != '/best-clipping-tools/'])}
+## Comparisons
+{lines([p for p in NEW if p['path'] == '/best-clipping-tools/'] + VS)}
+## In French
+- [Accueil]({SITE_URL}/fr/)
+{lines([FR_GUIDE, FR_MONEY])}
+## Legal
+- [Terms]({SITE_URL}/terms.html)
 - [Privacy]({SITE_URL}/privacy.html)
 - [Refunds]({SITE_URL}/refund.html)
 
@@ -755,7 +700,7 @@ Clippers (including clippers on paid clipping campaigns) and streamers who clip 
 {SUPPORT} (made by {AUTHOR})
 """
     (ROOT / "llms.txt").write_text(llms, encoding="utf-8", newline="\n")
-    print("built", len(generated), "generated pages,", len(paths), "URLs in the sitemap")
+    print("built", len(generated), "generated pages,", len(public), "URLs in the sitemap")
 
 
 if __name__ == "__main__":

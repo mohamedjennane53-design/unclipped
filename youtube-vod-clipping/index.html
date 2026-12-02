@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clip YouTube VODs and live replays on Windows | Unclipped</title>
+<meta name="description" content="How to clip YouTube VODs and live replays: find the voice and chat spikes, preview them and export to Premiere Pro, DaVinci Resolve or vertical MP4.">
+<link rel="canonical" href="https://getunclipped.app/youtube-vod-clipping/">
+<meta name="theme-color" content="#0E0F11">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Unclipped – Twitch clipping tool">
+<meta property="og:title" content="Clip YouTube VODs and live replays on Windows | Unclipped">
+<meta property="og:description" content="How to clip YouTube VODs and live replays: find the voice and chat spikes, preview them and export to Premiere Pro, DaVinci Resolve or vertical MP4.">
+<meta property="og:url" content="https://getunclipped.app/youtube-vod-clipping/">
+<meta property="og:image" content="https://getunclipped.app/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Clip YouTube VODs and live replays on Windows | Unclipped">
+<meta name="twitter:description" content="How to clip YouTube VODs and live replays: find the voice and chat spikes, preview them and export to Premiere Pro, DaVinci Resolve or vertical MP4.">
+<meta name="twitter:image" content="https://getunclipped.app/assets/img/og.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/icon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="/assets/img/icon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="/assets/img/icon-512.png" sizes="512x512" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/BarlowCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does Unclipped read the YouTube live chat?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, when the video has a live chat replay. Otherwise it works on the audio only."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it count YouTube clips or Shorts?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The clip counts only cover Twitch clips."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I analyze a video file from my PC?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Open a video file and Unclipped analyzes its audio."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which formats can I export?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Premiere Pro (.xml), DaVinci Resolve (.xml or .edl) and MP4, also in vertical 9:16."
+   }
+  }
+ ]
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://getunclipped.app/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Clipping guide",
+   "item": "https://getunclipped.app/guide/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Clipping YouTube VODs",
+   "item": "https://getunclipped.app/youtube-vod-clipping/"
+  }
+ ]
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to clip YouTube VODs and live replays",
+ "description": "How to clip YouTube VODs and live replays: find the voice and chat spikes, preview them and export to Premiere Pro, DaVinci Resolve or vertical MP4.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "name": "Mohamed Jennane",
+  "url": "https://getunclipped.app/about/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Unclipped",
+  "url": "https://getunclipped.app",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://getunclipped.app/assets/img/icon-512.png"
+  }
+ },
+ "datePublished": "2026-12-02",
+ "dateModified": "2026-12-02",
+ "mainEntityOfPage": "https://getunclipped.app/youtube-vod-clipping/",
+ "image": "https://getunclipped.app/assets/img/og.png"
+}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Unclipped home page">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 9V27a13 13 0 0 0 26 0V9" fill="none" stroke="#EDEBE6" stroke-width="7"/><path d="M7.5 9.5H18M30 9.5H40.5" stroke="#EDEBE6" stroke-width="7"/><circle cx="24" cy="25" r="5" fill="#FFB020"/></svg>
+      <span class="wordmark" translate="no">UNCLIPPED</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#how-it-works">How it works</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/guide/">Clipping guide</a>
+      <a href="/#faq">FAQ</a>
+      <a href="/fr/" hreflang="fr" lang="fr">Français</a>
+      <a class="btn btn-primary" href="https://github.com/mohamedjennane53-design/unclipped/releases/latest/download/Unclipped-Setup.exe">Download free for Windows</a>
+    </nav>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav class="menu-panel" aria-label="Main">
+        <a href="/#how-it-works">How it works</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/guide/">Clipping guide</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/fr/" hreflang="fr" lang="fr">Français</a>
+        <a href="https://checkout.freemius.com/product/45672/plan/80470/?pricing_id=121643">Get Pro — 39 €</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main" class="paper doc">
+  <div class="wrap"><article class="doc-inner">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guide/">Clipping guide</a> / <span aria-current="page">Clipping YouTube VODs</span></nav>
+    <h1>How to clip YouTube VODs and live replays</h1>
+    <p class="updated">Last updated <time datetime="2026-12-02">December 2, 2026</time> · By <a href="/about/">Mohamed Jennane</a></p>
+    <p class="lead-answer">Paste the link of a YouTube video or a finished live stream into Unclipped. It reads the audio and, when the video has one, the live chat replay, then lists the moments where the voice and the chat spiked. You preview them, trim them and export them to Premiere Pro, DaVinci Resolve or MP4, also in 9:16. The clip counts only cover Twitch clips, so they don’t apply to YouTube.</p>
+    <figure class="doc-shot"><picture><source srcset="/assets/img/unclipped-moments-list.webp" type="image/webp"><img src="/assets/img/unclipped-moments-list.png" width="829" height="1100" loading="eager" fetchpriority="high" decoding="async" alt="The Unclipped list of moments: #1 at 1:52:52 with 7 Twitch clips, #2 at 1:55:47 with 2 Twitch clips, #3 at 4:07:14 marked No Twitch clips yet, each with the reason it came up and signal tags."></picture></figure>
+    
+<h2 id="step-by-step">Step by step</h2>
+<ol><li>Copy the link of the YouTube video or live replay.</li><li>Paste it in Unclipped and click Find moments.</li><li>Unclipped reads the audio and the live chat replay if there is one. Without chat, it works on the audio only and tells you.</li><li>Go through the moments: timecode, reason and signals.</li><li>Preview a moment, trim it, keep it or skip it.</li><li>Export to Premiere Pro (.xml), DaVinci Resolve (.xml or .edl) or MP4, also in 9:16.</li></ol>
+<figure class="doc-shot"><picture><source srcset="/assets/img/unclipped-moments-list.webp" type="image/webp"><img src="/assets/img/unclipped-moments-list.png" width="829" height="1100" loading="lazy" decoding="async" alt="The Unclipped list of moments: #1 at 1:52:52 with 7 Twitch clips, #2 at 1:55:47 with 2 Twitch clips, #3 at 4:07:14 marked No Twitch clips yet, each with the reason it came up and signal tags."></picture><figcaption>Moments found in a VOD, each with its reason and signals.</figcaption></figure>
+<h2 id="live-replays-vs-regular-videos">Live replays vs regular videos</h2>
+<p>A finished YouTube live stream keeps its chat replay, so Unclipped can measure both the voice and the chat. A regular video has no live chat: Unclipped then uses the audio only. The voice is still separated from background noise and music.</p>
+<h2 id="twitch-streamers-who-also-stream-on-youtube">Twitch streamers who also stream on YouTube</h2>
+<p>If a creator streams on Twitch and YouTube, analyzing the Twitch VOD gives you the Twitch clip counts for each moment. That helps you <a href="/duplicate-clips/">avoid moments that are already clipped everywhere</a>. See also <a href="/twitch-vod-highlight-finder/">finding moments in a Twitch VOD</a>.</p>
+<h2 id="local-video-files">Local video files</h2>
+<p>You can also open a video file from your PC, for example a recording of your own stream. Unclipped analyzes the audio; there is no chat for local files.</p>
+<h2 id="exports">Exports</h2>
+<p>Each moment can become an MP4 for CapCut or any editor, or part of a timeline with one marker per moment. Read <a href="/twitch-clips-to-premiere-davinci/">exporting moments to Premiere Pro and DaVinci Resolve</a> and <a href="/vertical-clips-9-16/">vertical clips in 9:16</a>, or go back to the <a href="/guide/">complete clipping guide</a>.</p>
+    <div class="doc-cta">
+      <a class="btn btn-primary" href="https://github.com/mohamedjennane53-design/unclipped/releases/latest/download/Unclipped-Setup.exe">Download free for Windows</a>
+      <a class="btn btn-secondary" href="/">Unclipped home page</a>
+    </div>
+    <section class="doc-faq" aria-labelledby="faq-title"><h2 id="faq-title">Questions</h2><div class="faq"><details><summary>Does Unclipped read the YouTube live chat?</summary><div><p>Yes, when the video has a live chat replay. Otherwise it works on the audio only.</p></div></details><details><summary>Does it count YouTube clips or Shorts?</summary><div><p>No. The clip counts only cover Twitch clips.</p></div></details><details><summary>Can I analyze a video file from my PC?</summary><div><p>Yes. Open a video file and Unclipped analyzes its audio.</p></div></details><details><summary>Which formats can I export?</summary><div><p>Premiere Pro (.xml), DaVinci Resolve (.xml or .edl) and MP4, also in vertical 9:16.</p></div></details></div></section>
+    <nav class="related" aria-label="Related pages"><h2>Related pages</h2><ul><li><a href="/guide/">The complete guide to clipping streams in 2026</a></li><li><a href="/kick-clipping-tool/">Clipping Kick VODs</a></li><li><a href="/twitch-clips-to-premiere-davinci/">Export to Premiere Pro and DaVinci Resolve</a></li></ul></nav>
+  </article></div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="footer-cols" aria-label="Footer"><div><h2 class="footer-title">Unclipped</h2><ul class="footer-list"><li><a href="/">Home</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/about/">About</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/fr/">Français</a></li></ul></div><div><h2 class="footer-title">Guides</h2><ul class="footer-list"><li><a href="/guide/">Clipping guide</a></li><li><a href="/twitch-vod-highlight-finder/">Finding moments in a Twitch VOD</a></li><li><a href="/kick-clipping-tool/">Clipping Kick VODs</a></li><li><a href="/duplicate-clips/">Duplicate clips</a></li><li><a href="/whop-clipping-tool/">Whop and Content Rewards clipping</a></li><li><a href="/gta-6-clipping/">Clipping GTA 6 streams</a></li><li><a href="/clipping-for-beginners/">Clipping for beginners</a></li><li><a href="/make-money-clipping/">Making money clipping</a></li><li><a href="/youtube-vod-clipping/">Clipping YouTube VODs</a></li><li><a href="/twitch-clips-to-premiere-davinci/">Export to Premiere Pro and DaVinci Resolve</a></li><li><a href="/vertical-clips-9-16/">Vertical clips in 9:16</a></li></ul></div><div><h2 class="footer-title">Compare</h2><ul class="footer-list"><li><a href="/best-clipping-tools/">Best clipping tools</a></li><li><a href="/vs/streamladder/">Unclipped vs StreamLadder</a></li><li><a href="/vs/eklipse/">Unclipped vs Eklipse</a></li><li><a href="/vs/opusclip/">Unclipped vs OpusClip</a></li></ul></div><div><h2 class="footer-title">Legal</h2><ul class="footer-list"><li><a href="/terms.html">Terms</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/refund.html">Refunds</a></li><li><a href="/legal.html">Legal notice</a></li></ul></div><div lang="fr"><h2 class="footer-title">En français</h2><ul class="footer-list"><li><a href="/fr/">Accueil</a></li><li><a href="/fr/guide-clipping/">Guide du clipping</a></li><li><a href="/fr/gagner-argent-clipping/">Gagner de l’argent avec le clipping</a></li></ul></div></nav>
+    <div class="footer-grid" lang="en">
+      <p><a href="mailto:unclippedsupport@gmail.com">Support: unclippedsupport@gmail.com</a></p>
+      <p>© 2026 Unclipped</p>
+      <p class="footer-small">Payments are processed by Freemius, our merchant of record. Twitch, Kick, YouTube, Premiere Pro, DaVinci Resolve, CapCut and TikTok are trademarks of their owners. Unclipped isn’t affiliated with them.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

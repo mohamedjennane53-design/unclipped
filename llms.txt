@@ -20,20 +20,38 @@ Clippers (including clippers on paid clipping campaigns) and streamers who clip 
 - No Mac or Linux version (Windows 10/11 only).
 - Only counts Twitch clips: reposts on TikTok, YouTube Shorts or other platforms are not seen, and counts are minimums.
 - Does not upload anything: the analysis runs on the user's PC.
+- Does not edit, caption or post clips, and does not promise views or earnings.
 
 ## Main pages
 - [Home](https://getunclipped.app/)
 - [About](https://getunclipped.app/about/)
+- [Changelog](https://getunclipped.app/changelog/)
 - [The complete guide to clipping streams in 2026](https://getunclipped.app/guide/)
-- [Finding moments in a Twitch VOD](https://getunclipped.app/twitch-vod-highlight-finder/)
-- [Clipping Kick VODs](https://getunclipped.app/kick-clipping-tool/)
-- [Duplicate clips](https://getunclipped.app/duplicate-clips/)
-- [Whop and Content Rewards clipping](https://getunclipped.app/whop-clipping-tool/)
-- [Clipping GTA 6 streams](https://getunclipped.app/gta-6-clipping/)
+
+## Guides
+- [How to find the best moments in a Twitch VOD](https://getunclipped.app/twitch-vod-highlight-finder/)
+- [Kick clipping tool: clip Kick VODs on Windows](https://getunclipped.app/kick-clipping-tool/)
+- [Why your clips get no views: duplicate clips](https://getunclipped.app/duplicate-clips/)
+- [A tool for Whop and Content Rewards clippers](https://getunclipped.app/whop-clipping-tool/)
+- [Find unclipped GTA 6 stream moments](https://getunclipped.app/gta-6-clipping/)
+- [How to start clipping streams in 2026](https://getunclipped.app/clipping-for-beginners/)
+- [How to make money clipping (Whop, Content Rewards, Kick)](https://getunclipped.app/make-money-clipping/)
+- [How to clip YouTube VODs and live replays](https://getunclipped.app/youtube-vod-clipping/)
+- [Export stream moments to Premiere Pro and DaVinci Resolve](https://getunclipped.app/twitch-clips-to-premiere-davinci/)
+- [Vertical clips in 9:16 for TikTok, Shorts and Reels](https://getunclipped.app/vertical-clips-9-16/)
+
+## Comparisons
+- [Best clipping tools for stream clippers (2026)](https://getunclipped.app/best-clipping-tools/)
 - [Unclipped vs StreamLadder](https://getunclipped.app/vs/streamladder/)
 - [Unclipped vs Eklipse](https://getunclipped.app/vs/eklipse/)
 - [Unclipped vs OpusClip](https://getunclipped.app/vs/opusclip/)
-- [Changelog](https://getunclipped.app/changelog/)
+
+## In French
+- [Accueil](https://getunclipped.app/fr/)
+- [Le guide complet du clipping de streams en 2026](https://getunclipped.app/fr/guide-clipping/)
+- [Gagner de l’argent avec le clipping (Whop, Content Rewards, Kick)](https://getunclipped.app/fr/gagner-argent-clipping/)
+
+## Legal
 - [Terms](https://getunclipped.app/terms.html)
 - [Privacy](https://getunclipped.app/privacy.html)
 - [Refunds](https://getunclipped.app/refund.html)

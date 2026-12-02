@@ -431,3 +431,24 @@ td { color: var(--muted); overflow-wrap: anywhere; }
 .related ul { padding-left: 1.2em; }
 .release { border-top: 1px solid var(--paper-line); margin-top: 32px; }
 .release .updated { margin-bottom: 12px; }
+
+/* ---------- long guides: contents, tables, captions; home guides list ---------- */
+.toc { border: 1px solid var(--paper-line); border-radius: 6px; padding: 20px 24px; margin: 32px 0 8px; }
+.toc h2 { font-size: var(--t-1); margin: 0 0 10px; }
+.toc ol { margin: 0; padding-left: 1.2em; }
+.toc li { margin-bottom: 4px; }
+.doc h3 { font-size: var(--t-1); margin: 28px 0 10px; }
+.doc ol { padding-left: 1.4em; margin: 0 0 1em; }
+.doc-shot figcaption { color: var(--paper-muted); font-size: 0.9375rem; margin-top: 8px; }
+.doc-table { min-width: 560px; font-size: 0.9375rem; }
+.doc-table th, .doc-table td { border-top: 1px solid var(--paper-line); color: #24272C; padding: 12px 16px 12px 0; }
+.doc-table thead th { color: var(--paper-ink); font-weight: 600; border-top: 0; }
+.doc .table-scroll { margin: 16px 0 24px; }
+.guide-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; max-width: 64rem; }
+.guide-list li { border-top: 1px solid var(--line); }
+.guide-list a { display: block; padding: 16px 0; text-decoration: none; font-weight: 500; }
+.guide-list a:hover { text-decoration: underline; }
+@media (max-width: 767px) { .guide-list { grid-template-columns: 1fr; } }
+.footer-cols { grid-template-columns: repeat(5, minmax(0, max-content)); gap: 24px 48px; }
+@media (max-width: 1100px) { .footer-cols { grid-template-columns: repeat(3, minmax(0, max-content)); } }
+@media (max-width: 767px) { .footer-cols { grid-template-columns: 1fr 1fr; } }

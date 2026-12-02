@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Export stream moments to Premiere Pro and DaVinci Resolve</title>
+<meta name="description" content="Send the moments of a Twitch, Kick or YouTube VOD to Premiere Pro or DaVinci Resolve as a timeline (.xml or .edl) with one marker per moment.">
+<link rel="canonical" href="https://getunclipped.app/twitch-clips-to-premiere-davinci/">
+<meta name="theme-color" content="#0E0F11">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Unclipped – Twitch clipping tool">
+<meta property="og:title" content="Export stream moments to Premiere Pro and DaVinci Resolve">
+<meta property="og:description" content="Send the moments of a Twitch, Kick or YouTube VOD to Premiere Pro or DaVinci Resolve as a timeline (.xml or .edl) with one marker per moment.">
+<meta property="og:url" content="https://getunclipped.app/twitch-clips-to-premiere-davinci/">
+<meta property="og:image" content="https://getunclipped.app/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Export stream moments to Premiere Pro and DaVinci Resolve">
+<meta name="twitter:description" content="Send the moments of a Twitch, Kick or YouTube VOD to Premiere Pro or DaVinci Resolve as a timeline (.xml or .edl) with one marker per moment.">
+<meta name="twitter:image" content="https://getunclipped.app/assets/img/og.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/icon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="/assets/img/icon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="/assets/img/icon-512.png" sizes="512x512" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/BarlowCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Which file do I import in DaVinci Resolve?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The .xml or the .edl timeline. Both contain your moments end to end."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are the full VODs downloaded?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Only the segments you keep are downloaded."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is the Premiere Pro export free?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Premiere Pro and DaVinci Resolve exports are part of Pro. The free version exports 3 MP4 clips per VOD in 720p."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do the exports keep my trims?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Every export uses the start and end you set."
+   }
+  }
+ ]
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://getunclipped.app/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Clipping guide",
+   "item": "https://getunclipped.app/guide/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Export to Premiere Pro and DaVinci Resolve",
+   "item": "https://getunclipped.app/twitch-clips-to-premiere-davinci/"
+  }
+ ]
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Export stream moments to Premiere Pro and DaVinci Resolve",
+ "description": "Send the moments of a Twitch, Kick or YouTube VOD to Premiere Pro or DaVinci Resolve as a timeline (.xml or .edl) with one marker per moment.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "name": "Mohamed Jennane",
+  "url": "https://getunclipped.app/about/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Unclipped",
+  "url": "https://getunclipped.app",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://getunclipped.app/assets/img/icon-512.png"
+  }
+ },
+ "datePublished": "2026-12-02",
+ "dateModified": "2026-12-02",
+ "mainEntityOfPage": "https://getunclipped.app/twitch-clips-to-premiere-davinci/",
+ "image": "https://getunclipped.app/assets/img/og.png"
+}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Unclipped home page">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 9V27a13 13 0 0 0 26 0V9" fill="none" stroke="#EDEBE6" stroke-width="7"/><path d="M7.5 9.5H18M30 9.5H40.5" stroke="#EDEBE6" stroke-width="7"/><circle cx="24" cy="25" r="5" fill="#FFB020"/></svg>
+      <span class="wordmark" translate="no">UNCLIPPED</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#how-it-works">How it works</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/guide/">Clipping guide</a>
+      <a href="/#faq">FAQ</a>
+      <a href="/fr/" hreflang="fr" lang="fr">Français</a>
+      <a class="btn btn-primary" href="https://github.com/mohamedjennane53-design/unclipped/releases/latest/download/Unclipped-Setup.exe">Download free for Windows</a>
+    </nav>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav class="menu-panel" aria-label="Main">
+        <a href="/#how-it-works">How it works</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/guide/">Clipping guide</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/fr/" hreflang="fr" lang="fr">Français</a>
+        <a href="https://checkout.freemius.com/product/45672/plan/80470/?pricing_id=121643">Get Pro — 39 €</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main" class="paper doc">
+  <div class="wrap"><article class="doc-inner">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guide/">Clipping guide</a> / <span aria-current="page">Export to Premiere Pro and DaVinci Resolve</span></nav>
+    <h1>Export stream moments to Premiere Pro and DaVinci Resolve</h1>
+    <p class="updated">Last updated <time datetime="2026-12-02">December 2, 2026</time> · By <a href="/about/">Mohamed Jennane</a></p>
+    <p class="lead-answer">Unclipped exports the moments you keep as a timeline: an .xml file for Premiere Pro, and an .xml or .edl file for DaVinci Resolve. The moments are placed end to end, with one marker per moment that carries its number and the reason it came up. Only the segments you keep are downloaded, with the start and end you set. You can also export one MP4 per moment.</p>
+    <figure class="doc-shot"><picture><source srcset="/assets/img/unclipped-export-panel.webp" type="image/webp"><img src="/assets/img/unclipped-export-panel.png" width="829" height="313" loading="eager" fetchpriority="high" decoding="async" alt="The Unclipped export panel: MP4 clips for CapCut or any editor, a Vertical 9:16 checkbox and an Export button."></picture></figure>
+    
+<h2 id="what-you-get">What you get</h2>
+<div class="table-scroll"><table class="doc-table"><thead><tr><th scope="col">Editor</th><th scope="col">File</th><th scope="col">Content</th></tr></thead><tbody><tr><th scope="row">Premiere Pro</th><td>.xml timeline</td><td>Moments end to end, one marker per moment</td></tr><tr><th scope="row">DaVinci Resolve</th><td>.xml or .edl timeline</td><td>The same timeline, as .xml or as an .edl</td></tr><tr><th scope="row">CapCut or any editor</th><td>MP4 files</td><td>One MP4 per moment, named by number, time and chat word</td></tr></tbody></table></div>
+<p>The numbers stay the same everywhere: moment #3 in the app is #3 in the marker and in the file names.</p>
+<h2 id="step-by-step">Step by step</h2>
+<ol><li>Analyze a VOD in Unclipped and keep the moments you want (checkbox or the X key).</li><li>Trim them if needed: the exports use the start and end you set.</li><li>Choose Premiere Pro, DaVinci Resolve or MP4 clips in the export panel.</li><li>Click Export. Unclipped downloads only the segments you kept and writes the timeline.</li><li>Import the .xml in Premiere Pro, or the .xml or .edl in DaVinci Resolve.</li></ol>
+<figure class="doc-shot"><picture><source srcset="/assets/img/unclipped-export-panel.webp" type="image/webp"><img src="/assets/img/unclipped-export-panel.png" width="829" height="313" loading="lazy" decoding="async" alt="The Unclipped export panel: MP4 clips for CapCut or any editor, a Vertical 9:16 checkbox and an Export button."></picture><figcaption>The export panel with the list of editors and the Vertical 9:16 option.</figcaption></figure>
+<h2 id="editing-tips">Editing tips</h2>
+<ul><li>Use the markers to jump from moment to moment in your timeline.</li><li>Build a vertical sequence in your editor if you want a facecam-on-top layout.</li><li>Add captions in your editor: Unclipped doesn’t add them.</li></ul>
+<p>For vertical layouts, read <a href="/vertical-clips-9-16/">vertical clips in 9:16</a>.</p>
+<h2 id="free-version-and-pro">Free version and Pro</h2>
+<p>Timeline exports to Premiere Pro and DaVinci Resolve are part of Pro, in 1080p. The free version exports 3 MP4 clips per VOD in 720p. See <a href="/#pricing">pricing</a>, <a href="/twitch-vod-highlight-finder/">how to find moments in a Twitch VOD</a> and the <a href="/guide/">complete clipping guide</a>.</p>
+    <div class="doc-cta">
+      <a class="btn btn-primary" href="https://github.com/mohamedjennane53-design/unclipped/releases/latest/download/Unclipped-Setup.exe">Download free for Windows</a>
+      <a class="btn btn-secondary" href="/">Unclipped home page</a>
+    </div>
+    <section class="doc-faq" aria-labelledby="faq-title"><h2 id="faq-title">Questions</h2><div class="faq"><details><summary>Which file do I import in DaVinci Resolve?</summary><div><p>The .xml or the .edl timeline. Both contain your moments end to end.</p></div></details><details><summary>Are the full VODs downloaded?</summary><div><p>No. Only the segments you keep are downloaded.</p></div></details><details><summary>Is the Premiere Pro export free?</summary><div><p>No. Premiere Pro and DaVinci Resolve exports are part of Pro. The free version exports 3 MP4 clips per VOD in 720p.</p></div></details><details><summary>Do the exports keep my trims?</summary><div><p>Yes. Every export uses the start and end you set.</p></div></details></div></section>
+    <nav class="related" aria-label="Related pages"><h2>Related pages</h2><ul><li><a href="/guide/">The complete guide to clipping streams in 2026</a></li><li><a href="/vertical-clips-9-16/">Vertical clips in 9:16</a></li><li><a href="/youtube-vod-clipping/">Clipping YouTube VODs</a></li></ul></nav>
+  </article></div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="footer-cols" aria-label="Footer"><div><h2 class="footer-title">Unclipped</h2><ul class="footer-list"><li><a href="/">Home</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/about/">About</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/fr/">Français</a></li></ul></div><div><h2 class="footer-title">Guides</h2><ul class="footer-list"><li><a href="/guide/">Clipping guide</a></li><li><a href="/twitch-vod-highlight-finder/">Finding moments in a Twitch VOD</a></li><li><a href="/kick-clipping-tool/">Clipping Kick VODs</a></li><li><a href="/duplicate-clips/">Duplicate clips</a></li><li><a href="/whop-clipping-tool/">Whop and Content Rewards clipping</a></li><li><a href="/gta-6-clipping/">Clipping GTA 6 streams</a></li><li><a href="/clipping-for-beginners/">Clipping for beginners</a></li><li><a href="/make-money-clipping/">Making money clipping</a></li><li><a href="/youtube-vod-clipping/">Clipping YouTube VODs</a></li><li><a href="/twitch-clips-to-premiere-davinci/">Export to Premiere Pro and DaVinci Resolve</a></li><li><a href="/vertical-clips-9-16/">Vertical clips in 9:16</a></li></ul></div><div><h2 class="footer-title">Compare</h2><ul class="footer-list"><li><a href="/best-clipping-tools/">Best clipping tools</a></li><li><a href="/vs/streamladder/">Unclipped vs StreamLadder</a></li><li><a href="/vs/eklipse/">Unclipped vs Eklipse</a></li><li><a href="/vs/opusclip/">Unclipped vs OpusClip</a></li></ul></div><div><h2 class="footer-title">Legal</h2><ul class="footer-list"><li><a href="/terms.html">Terms</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/refund.html">Refunds</a></li><li><a href="/legal.html">Legal notice</a></li></ul></div><div lang="fr"><h2 class="footer-title">En français</h2><ul class="footer-list"><li><a href="/fr/">Accueil</a></li><li><a href="/fr/guide-clipping/">Guide du clipping</a></li><li><a href="/fr/gagner-argent-clipping/">Gagner de l’argent avec le clipping</a></li></ul></div></nav>
+    <div class="footer-grid" lang="en">
+      <p><a href="mailto:unclippedsupport@gmail.com">Support: unclippedsupport@gmail.com</a></p>
+      <p>© 2026 Unclipped</p>
+      <p class="footer-small">Payments are processed by Freemius, our merchant of record. Twitch, Kick, YouTube, Premiere Pro, DaVinci Resolve, CapCut and TikTok are trademarks of their owners. Unclipped isn’t affiliated with them.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

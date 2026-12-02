@@ -4,20 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Find the best moments in a Twitch VOD | Unclipped</title>
-<meta name="description" content="How to find the moments worth clipping in a long Twitch VOD: voice and chat spikes, and which ones already have Twitch clips.">
+<meta name="description" content="How to find the moments worth clipping in a long Twitch VOD: voice and chat spikes, and which ones already have Twitch clips. Step by step.">
 <link rel="canonical" href="https://getunclipped.app/twitch-vod-highlight-finder/">
 <meta name="theme-color" content="#0E0F11">
 <meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="Unclipped – Twitch clipping tool">
 <meta property="og:title" content="Find the best moments in a Twitch VOD | Unclipped">
-<meta property="og:description" content="How to find the moments worth clipping in a long Twitch VOD: voice and chat spikes, and which ones already have Twitch clips.">
+<meta property="og:description" content="How to find the moments worth clipping in a long Twitch VOD: voice and chat spikes, and which ones already have Twitch clips. Step by step.">
 <meta property="og:url" content="https://getunclipped.app/twitch-vod-highlight-finder/">
 <meta property="og:image" content="https://getunclipped.app/assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Find the best moments in a Twitch VOD | Unclipped">
-<meta name="twitter:description" content="How to find the moments worth clipping in a long Twitch VOD: voice and chat spikes, and which ones already have Twitch clips.">
+<meta name="twitter:description" content="How to find the moments worth clipping in a long Twitch VOD: voice and chat spikes, and which ones already have Twitch clips. Step by step.">
 <meta name="twitter:image" content="https://getunclipped.app/assets/img/og.png">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -55,6 +56,22 @@
     "@type": "Answer",
     "text": "No. Unclipped only counts Twitch clips, and the counts are minimums."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need a Twitch account?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "To see the Twitch clip counts, you connect your own Twitch account in the app. Unclipped uses it to read the clips that exist for the VOD."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it work on long streams?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. It reads the whole VOD, including the last hours."
+   }
   }
  ]
 }</script>
@@ -86,7 +103,8 @@
  "@context": "https://schema.org",
  "@type": "Article",
  "headline": "How to find the best moments in a Twitch VOD",
- "description": "How to find the moments worth clipping in a long Twitch VOD: voice and chat spikes, and which ones already have Twitch clips.",
+ "description": "How to find the moments worth clipping in a long Twitch VOD: voice and chat spikes, and which ones already have Twitch clips. Step by step.",
+ "inLanguage": "en",
  "author": {
   "@type": "Person",
   "name": "Mohamed Jennane",
@@ -95,7 +113,11 @@
  "publisher": {
   "@type": "Organization",
   "name": "Unclipped",
-  "url": "https://getunclipped.app"
+  "url": "https://getunclipped.app",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://getunclipped.app/assets/img/icon-512.png"
+  }
  },
  "datePublished": "2026-12-02",
  "dateModified": "2026-12-02",
@@ -116,6 +138,7 @@
       <a href="/#pricing">Pricing</a>
       <a href="/guide/">Clipping guide</a>
       <a href="/#faq">FAQ</a>
+      <a href="/fr/" hreflang="fr" lang="fr">Français</a>
       <a class="btn btn-primary" href="https://github.com/mohamedjennane53-design/unclipped/releases/latest/download/Unclipped-Setup.exe">Download free for Windows</a>
     </nav>
     <details class="menu">
@@ -125,6 +148,7 @@
         <a href="/#pricing">Pricing</a>
         <a href="/guide/">Clipping guide</a>
         <a href="/#faq">FAQ</a>
+        <a href="/fr/" hreflang="fr" lang="fr">Français</a>
         <a href="https://checkout.freemius.com/product/45672/plan/80470/?pricing_id=121643">Get Pro — 39 €</a>
       </nav>
     </details>
@@ -134,27 +158,54 @@
   <div class="wrap"><article class="doc-inner">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guide/">Clipping guide</a> / <span aria-current="page">Finding moments in a Twitch VOD</span></nav>
     <h1>How to find the best moments in a Twitch VOD</h1>
-    <p class="updated">Updated December 2026 · By <a href="/about/">Mohamed Jennane</a></p>
+    <p class="updated">Last updated <time datetime="2026-12-02">December 2, 2026</time> · By <a href="/about/">Mohamed Jennane</a></p>
     <p class="lead-answer">Look for the places where the streamer’s voice and the chat both spike, compared to the rest of that stream. Unclipped does this on your Windows PC: paste the VOD link and it lists up to 50 moments (30 by default), each with the reason it came up. It also shows how many Twitch clips already cover each moment, so you can see which ones have no Twitch clips yet. It doesn’t decide what’s best: it shows what spiked, and you judge.</p>
-    <figure class="doc-shot"><picture><source srcset="/assets/img/unclipped-moments-list.webp" type="image/webp"><img src="/assets/img/unclipped-moments-list.png" width="829" height="1100" loading="lazy" decoding="async" alt="The Unclipped list of moments: #1 at 1:52:52 with 7 Twitch clips, #2 at 1:55:47 with 2 Twitch clips, #3 at 4:07:14 marked No Twitch clips yet, each with the reason it came up and signal tags."></picture></figure>
-<h2>What to look for</h2>
-<ul><li>A spike in the streamer’s voice: shouting, laughing, a sudden reaction. In loud games, the voice matters more than explosions or gunfire.</li><li>A reaction in the chat: messages in caps, the same message spammed, many different people typing at once.</li><li>A reaction that lasts. A long reaction is often easier to cut into a clip than a one-second peak.</li></ul>
-<h2>Doing it by hand</h2>
-<p>You can scrub the VOD, read the chat replay and check the clips tab of the channel. On a stream of several hours, this takes a long time, and the last hours are easy to skip.</p>
-<h2>Doing it with Unclipped</h2>
-<ul><li>Paste a Twitch, Kick or YouTube VOD link, or open a video file from your PC.</li><li>Unclipped measures the voice, separated from game noise, and the chat reactions across the whole VOD. Each signal is compared to the normal level of that stream.</li><li>You get a list of moments with their timecode, the reason they came up, the signals that spiked and the number of Twitch clips that already cover them. Counts are minimums, and only Twitch clips are counted.</li><li>Preview a moment, trim it, then export it to Premiere Pro (.xml), DaVinci Resolve (.xml or .edl) or as MP4 files, also in 9:16.</li></ul>
+    <figure class="doc-shot"><picture><source srcset="/assets/img/unclipped-moments-list.webp" type="image/webp"><img src="/assets/img/unclipped-moments-list.png" width="829" height="1100" loading="eager" fetchpriority="high" decoding="async" alt="The Unclipped list of moments: #1 at 1:52:52 with 7 Twitch clips, #2 at 1:55:47 with 2 Twitch clips, #3 at 4:07:14 marked No Twitch clips yet, each with the reason it came up and signal tags."></picture></figure>
+    
+<h2 id="what-makes-a-moment-worth-clipping">What makes a moment worth clipping</h2>
+<p>A clip works when something happens and people react. On a stream, both leave traces. The streamer shouts, laughs, or suddenly goes quiet. The chat changes too: more messages in caps, the same message repeated, and many different viewers typing at the same time.</p>
+<p>Those signals don’t tell you whether a moment is funny. They tell you where to look. A spike can be a great reaction, a technical problem or a donation alert. You still decide, but you decide on a short list instead of a five-hour VOD.</p>
+<ul><li><strong>Voice spike</strong>: the streamer’s voice gets much louder than usual for that stream.</li><li><strong>Chat in caps</strong>: a burst of messages written in capitals or with repeated letters.</li><li><strong>Same message spammed</strong>: viewers copy the same message, a sign that everyone reacts to the same thing.</li><li><strong>Many chatters</strong>: a lot of different people type at once, not just one person spamming.</li><li><strong>Long reaction</strong>: the reaction lasts, which often makes a clip easier to cut.</li></ul>
+<h2 id="why-loud-doesnt-always-mean-good">Why loud doesn’t always mean good</h2>
+<p>In games, the loudest seconds are often explosions, gunfire or music. A tool that only measures volume picks up every firefight. Unclipped separates the streamer’s voice from game noise, so a loud scene on its own doesn’t count as a reaction.</p>
+<p>Each signal is also compared to the normal level of the stream you are looking at, not to other streamers. A calm streamer’s small laugh can be a spike; a loud streamer’s normal shouting isn’t.</p>
+<h2 id="doing-it-by-hand">Doing it by hand</h2>
+<ol><li>Open the VOD and the chat replay side by side.</li><li>Scrub the timeline and watch for bursts in the chat.</li><li>Note the timecode of each burst, then watch a minute around it.</li><li>Search the channel’s clips to see if the moment was already clipped.</li><li>Repeat until the end of the stream, including the last hours.</li></ol>
+<p>This works, and it teaches you a lot about a streamer. It is also slow, and the end of long streams is easy to skip when you are tired.</p>
+<h2 id="doing-it-with-unclipped-step-by-step">Doing it with Unclipped, step by step</h2>
+<ol><li>Install Unclipped on Windows 10 or 11 and open it.</li><li>Paste the link of a Twitch VOD. Kick and YouTube VOD links work too, and so does a video file from your PC.</li><li>Click Find moments. Unclipped reads the audio and the chat replay of the whole VOD.</li><li>Connect your Twitch account if you want the clip counts. Unclipped uses it to read the clips that exist on Twitch for that VOD.</li><li>Go through the list. Each moment has a number, a thumbnail, its timecode, the reason it came up, its signals and its Twitch clip count.</li><li>Click a moment to preview it from the stream, trim its start and end, and keep it or skip it. The keyboard works too.</li><li>Export the moments you kept to Premiere Pro, DaVinci Resolve or as MP4 files.</li></ol>
+<figure class="doc-shot"><picture><source srcset="/assets/img/unclipped-results-screen.webp" type="image/webp"><img src="/assets/img/unclipped-results-screen.png" width="2000" height="1225" loading="lazy" decoding="async" alt="The Unclipped results screen on a 4 h 39 min Twitch VOD: the video preview (blurred), a trim bar, the hype curve of the whole stream and the list of moments with their Twitch clip counts."></picture><figcaption>The results screen: video preview (blurred here), trim bar, hype curve of the whole stream and list of moments.</figcaption></figure>
+<h2 id="check-whats-already-clipped">Check what’s already clipped</h2>
+<p>A big moment is often clipped many times on Twitch, then reposted everywhere. Before you spend time on it, look at its Twitch clip count. “No Twitch clips yet” means Twitch returned no clips for that moment when you analyzed the VOD.</p>
+<p>The counts are minimums: Twitch doesn’t always return every clip. And only Twitch clips are counted, so reposts on TikTok or Shorts aren’t seen. Use the count as a signal, not as proof.</p>
+<p>This is the core idea behind Unclipped. Read <a href="/duplicate-clips/">why duplicate clips get fewer views</a> to see why it matters.</p>
+<h2 id="use-the-hype-curve">Use the hype curve</h2>
+<p>The results screen shows a curve of voice and chat activity across the whole stream. Moments are marked on it. It shows at a glance whether a stream had one big peak or many smaller ones, and where they are. Click the curve to jump to the closest moment.</p>
+<p>The curve also shows the end of the stream. Long streams often have strong moments late, when fewer people are watching and fewer clips are made.</p>
+<h2 id="reading-a-moment-card">Reading a moment card</h2>
+<p>Each moment in the list is a card with the same layout:</p>
+<ul><li>A checkbox to keep or skip it, and a number such as #3. The number is the rank found by the analysis and never changes, even when you filter the list.</li><li>A thumbnail taken at the peak of the moment.</li><li>The timecode in the VOD and the duration, for example 4:07:14 and 32s.</li><li>The Twitch status: No Twitch clips yet, or N Twitch clips.</li><li>The reason, for example Chat exploded: "DEAL" or Loudest moment of the stream, and the signal tags.</li><li>When there are Twitch clips, a hook idea: the title of the most viewed clip.</li></ul>
+<h2 id="trimming-a-moment">Trimming a moment</h2>
+<p>The detected start and end are a starting point. Under the preview, a trim bar shows a few minutes of the VOD around the moment. Drag the handles, move the start or the end by one second, or set them at the playback position. A moment can be between 5 seconds and 3 minutes long. Reset brings back the detected bounds.</p>
+<p>Your trims are kept for the VOD and used by every export, whether you export MP4 files or a timeline.</p>
+<h2 id="keyboard-shortcuts">Keyboard shortcuts</h2>
+<ul><li>Up and down arrows: previous and next moment.</li><li>Space: play or pause the preview.</li><li>X: keep or skip the moment.</li><li>I and O: set the start or the end at the playback position.</li><li>E: export.</li></ul>
+<p>With the keyboard, going through 30 moments takes a few minutes. Then read <a href="/twitch-clips-to-premiere-davinci/">how to export the moments to Premiere Pro or DaVinci Resolve</a>.</p>
+<h2 id="how-many-moments-you-get">How many moments you get</h2>
+<p>Pro lists up to 50 moments per analysis: you can choose 10, 20, 30 or 50, and 30 is the default. The free version lists 20 moments and unlocks 10 of them; your very first analysis is fully unlocked.</p>
+<p>See the <a href="/#pricing">free and Pro versions</a>, or start from the <a href="/guide/">complete guide to clipping streams</a>.</p>
     <div class="doc-cta">
       <a class="btn btn-primary" href="https://github.com/mohamedjennane53-design/unclipped/releases/latest/download/Unclipped-Setup.exe">Download free for Windows</a>
       <a class="btn btn-secondary" href="/">Unclipped home page</a>
     </div>
-    <section class="doc-faq" aria-labelledby="faq-title"><h2 id="faq-title">Questions</h2><div class="faq"><details><summary>Does Unclipped pick the best moment for me?</summary><div><p>No. It shows where the voice and the chat spiked, with the reason. You decide which moments are worth a clip.</p></div></details><details><summary>How many moments do I get?</summary><div><p>Up to 50 moments per analysis in Pro, 30 by default. The free version unlocks 10 of 20 moments.</p></div></details><details><summary>Does it count clips on TikTok or YouTube Shorts?</summary><div><p>No. Unclipped only counts Twitch clips, and the counts are minimums.</p></div></details></div></section>
+    <section class="doc-faq" aria-labelledby="faq-title"><h2 id="faq-title">Questions</h2><div class="faq"><details><summary>Does Unclipped pick the best moment for me?</summary><div><p>No. It shows where the voice and the chat spiked, with the reason. You decide which moments are worth a clip.</p></div></details><details><summary>How many moments do I get?</summary><div><p>Up to 50 moments per analysis in Pro, 30 by default. The free version unlocks 10 of 20 moments.</p></div></details><details><summary>Does it count clips on TikTok or YouTube Shorts?</summary><div><p>No. Unclipped only counts Twitch clips, and the counts are minimums.</p></div></details><details><summary>Do I need a Twitch account?</summary><div><p>To see the Twitch clip counts, you connect your own Twitch account in the app. Unclipped uses it to read the clips that exist for the VOD.</p></div></details><details><summary>Does it work on long streams?</summary><div><p>Yes. It reads the whole VOD, including the last hours.</p></div></details></div></section>
     <nav class="related" aria-label="Related pages"><h2>Related pages</h2><ul><li><a href="/guide/">The complete guide to clipping streams in 2026</a></li><li><a href="/duplicate-clips/">Duplicate clips</a></li><li><a href="/kick-clipping-tool/">Clipping Kick VODs</a></li></ul></nav>
   </article></div>
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <nav class="footer-cols" aria-label="Footer"><div><h2 class="footer-title">Unclipped</h2><ul class="footer-list"><li><a href="/">Home</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/about/">About</a></li><li><a href="/changelog/">Changelog</a></li></ul></div><div><h2 class="footer-title">Guides</h2><ul class="footer-list"><li><a href="/guide/">Clipping guide</a></li><li><a href="/twitch-vod-highlight-finder/">Finding moments in a Twitch VOD</a></li><li><a href="/kick-clipping-tool/">Clipping Kick VODs</a></li><li><a href="/duplicate-clips/">Duplicate clips</a></li><li><a href="/whop-clipping-tool/">Whop and Content Rewards clipping</a></li><li><a href="/gta-6-clipping/">Clipping GTA 6 streams</a></li><li><a href="/vs/streamladder/">Unclipped vs StreamLadder</a></li><li><a href="/vs/eklipse/">Unclipped vs Eklipse</a></li><li><a href="/vs/opusclip/">Unclipped vs OpusClip</a></li></ul></div><div><h2 class="footer-title">Legal</h2><ul class="footer-list"><li><a href="/terms.html">Terms</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/refund.html">Refunds</a></li><li><a href="/legal.html">Legal notice</a></li></ul></div></nav>
-    <div class="footer-grid">
+    <nav class="footer-cols" aria-label="Footer"><div><h2 class="footer-title">Unclipped</h2><ul class="footer-list"><li><a href="/">Home</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/about/">About</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/fr/">Français</a></li></ul></div><div><h2 class="footer-title">Guides</h2><ul class="footer-list"><li><a href="/guide/">Clipping guide</a></li><li><a href="/twitch-vod-highlight-finder/">Finding moments in a Twitch VOD</a></li><li><a href="/kick-clipping-tool/">Clipping Kick VODs</a></li><li><a href="/duplicate-clips/">Duplicate clips</a></li><li><a href="/whop-clipping-tool/">Whop and Content Rewards clipping</a></li><li><a href="/gta-6-clipping/">Clipping GTA 6 streams</a></li><li><a href="/clipping-for-beginners/">Clipping for beginners</a></li><li><a href="/make-money-clipping/">Making money clipping</a></li><li><a href="/youtube-vod-clipping/">Clipping YouTube VODs</a></li><li><a href="/twitch-clips-to-premiere-davinci/">Export to Premiere Pro and DaVinci Resolve</a></li><li><a href="/vertical-clips-9-16/">Vertical clips in 9:16</a></li></ul></div><div><h2 class="footer-title">Compare</h2><ul class="footer-list"><li><a href="/best-clipping-tools/">Best clipping tools</a></li><li><a href="/vs/streamladder/">Unclipped vs StreamLadder</a></li><li><a href="/vs/eklipse/">Unclipped vs Eklipse</a></li><li><a href="/vs/opusclip/">Unclipped vs OpusClip</a></li></ul></div><div><h2 class="footer-title">Legal</h2><ul class="footer-list"><li><a href="/terms.html">Terms</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/refund.html">Refunds</a></li><li><a href="/legal.html">Legal notice</a></li></ul></div><div lang="fr"><h2 class="footer-title">En français</h2><ul class="footer-list"><li><a href="/fr/">Accueil</a></li><li><a href="/fr/guide-clipping/">Guide du clipping</a></li><li><a href="/fr/gagner-argent-clipping/">Gagner de l’argent avec le clipping</a></li></ul></div></nav>
+    <div class="footer-grid" lang="en">
       <p><a href="mailto:unclippedsupport@gmail.com">Support: unclippedsupport@gmail.com</a></p>
       <p>© 2026 Unclipped</p>
       <p class="footer-small">Payments are processed by Freemius, our merchant of record. Twitch, Kick, YouTube, Premiere Pro, DaVinci Resolve, CapCut and TikTok are trademarks of their owners. Unclipped isn’t affiliated with them.</p>
