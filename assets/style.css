@@ -408,3 +408,4 @@ td { color: var(--muted); overflow-wrap: anywhere; }
   body { padding-bottom: calc(69px + env(safe-area-inset-bottom)); }
   html { scroll-padding-bottom: 80px; }
 }
+.cta-small { font-size: 0.8125rem; max-width: 22rem; }
