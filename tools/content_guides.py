@@ -369,7 +369,7 @@ TOPICS.append(dict(
             ("img", "results", "The results screen on a long stream: preview (blurred), trim bar, hype curve and moments."),
         ]),
         ("Follow GTA streams live", [
-            "With Pro, live mode follows up to 2 Twitch or Kick channels at once. It measures the same signals while the stream runs, saves each spike as an MP4 on your PC about 20 seconds after the peak, and counts the Twitch clips as viewers make them. Twitch ads are never recorded into your moments.",
+            "With Pro, live mode follows up to 2 Twitch or Kick channels at once. It measures the same signals while the stream runs, saves each spike as an MP4 on your PC about 15 seconds after the peak, and counts the Twitch clips as viewers make them. Twitch ads are never recorded into your moments.",
             ("img", "live", "Live mode following two Twitch channels, with a saved moment and its Twitch clip count."),
         ]),
         ("Editing GTA clips", [

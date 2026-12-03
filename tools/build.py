@@ -497,7 +497,7 @@ def fr_home():
         <h2 id="live-title">Mode Live</h2>
         <p class="live-lead">Suivez jusqu’à 2 chaînes Twitch ou Kick en direct et récupérez les pics pendant que le stream tourne.</p>
         <ul class="facts">
-          <li><strong>Enregistré en MP4</strong> sur votre PC environ 20 secondes après le pic.</li>
+          <li><strong>Enregistré en MP4</strong> sur votre PC environ 15 secondes après le pic.</li>
           <li><strong>Clips Twitch comptés</strong> au fil du live, mis à jour chaque minute.</li>
           <li><strong>Une notification Windows</strong> à chaque nouveau moment.</li>
           <li><strong>Les pubs Twitch</strong> ne sont jamais enregistrées dans vos moments.</li>

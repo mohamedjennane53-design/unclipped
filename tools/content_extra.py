@@ -14,7 +14,7 @@ EXTRA["/guide/"] = [
         "This makes it easy to answer a campaign that asks for your links, and to avoid posting the same moment twice yourself.",
     ]),
     ("Clip live streams", [
-        "Some moments are worth posting while the stream is still running. Unclipped Pro has a live mode that follows up to 2 Twitch or Kick channels at once. It measures the same voice and chat signals in real time, saves each spike as an MP4 on your PC about 20 seconds after the peak, and counts the Twitch clips as viewers make them, updated every minute.",
+        "Some moments are worth posting while the stream is still running. Unclipped Pro has a live mode that follows up to 2 Twitch or Kick channels at once. It measures the same voice and chat signals in real time, saves each spike as an MP4 on your PC about 15 seconds after the peak, and counts the Twitch clips as viewers make them, updated every minute.",
         "A Windows notification tells you when a new moment is saved, and Twitch ads are never recorded into your moments. When the stream ends, you can analyze the full VOD to catch what you missed.",
         ("img", "live", "Live mode following two Twitch channels, with a saved moment and its Twitch clip count."),
     ]),
@@ -144,7 +144,7 @@ EXTRA["/whop-clipping-tool/"] = [
         "Keep one folder per campaign and per VOD, and a log of the links you submitted. Campaigns may ask for proof, and a log saves time.",
     ]),
     ("Using live mode on campaigns", [
-        "If a campaign covers a creator who streams on Twitch, live mode (Pro) can follow their channel while they stream, save each spike as an MP4 about 20 seconds after the peak and count the Twitch clips every minute. You can start editing before the stream ends. Follow the campaign’s rules on what you may post and when.",
+        "If a campaign covers a creator who streams on Twitch, live mode (Pro) can follow their channel while they stream, save each spike as an MP4 about 15 seconds after the peak and count the Twitch clips every minute. You can start editing before the stream ends. Follow the campaign’s rules on what you may post and when.",
     ]),
 ]
 

@@ -123,7 +123,7 @@ FEATURES = [
     dict(id="live", block="live", name="Live mode, 2 channels", plan="pro", image="live",
          short="Follow up to 2 Twitch or Kick channels at once.",
          detail=("The same voice and chat signals are measured while the stream runs. Each spike is saved as an MP4 on your "
-                 "PC about 20 seconds after the peak, the clips made by viewers are counted every minute, and a Windows "
+                 "PC about 15 seconds after the peak, the clips made by viewers are counted every minute, and a Windows "
                  "notification tells you when a moment is saved. Ads are never recorded into your moments."),
          why="Post a moment while the stream is still live, before the VOD is out."),
     dict(id="discord", block="live", name="Discord notifications", plan="pro", image="discord",
