@@ -31,9 +31,9 @@ def cta_mini(b, lang="en") -> str:
     t, s = b.T[lang], STR[lang]
     return f'''<div class="cta cta-compact">
       <div class="cta-buttons">
-        <a class="btn btn-primary cta-win" href="{b.DOWNLOAD_URL}" data-track="download">{t["download"]}</a>
+        <a class="btn btn-primary cta-win" href="{b.GO_DOWNLOAD}" data-track="download">{t["download"]}</a>
         <button class="btn btn-primary copy-link cta-other-inline" type="button" data-link="{SITE_LINK}" data-done="{esc(s["copied"])}">{s["copy"]} for your PC</button>
-        <a class="btn btn-secondary" href="{b.CHECKOUT_URL}" data-track="get-pro">{t["pro"]}</a>
+        <a class="btn btn-secondary" href="{b.GO_PRO}" data-track="get-pro">{t["pro"]}</a>
       </div>
       <p class="copy-status" role="status" aria-live="polite"></p>
     </div>'''
@@ -47,7 +47,7 @@ def cta_block(b, lang="en", center=False) -> str:
              if lang == "en" else "Premier lancement : si Windows affiche SmartScreen, cliquez sur Informations complémentaires, puis Exécuter quand même.")
     return f'''<div class="cta{' cta-center' if center else ''}">
       <div class="cta-buttons">
-        <a class="btn btn-primary cta-win" href="{b.DOWNLOAD_URL}" data-track="download">{t["download"]}</a>
+        <a class="btn btn-primary cta-win" href="{b.GO_DOWNLOAD}" data-track="download">{t["download"]}</a>
         <div class="cta-other">
           <p class="cta-other-text">{s["other"]}</p>
           <div class="cta-other-buttons">
@@ -56,7 +56,7 @@ def cta_block(b, lang="en", center=False) -> str:
           </div>
           <p class="copy-status" role="status" aria-live="polite"></p>
         </div>
-        <a class="btn btn-secondary" href="{b.CHECKOUT_URL}" data-track="get-pro">{t["pro"]}</a>
+        <a class="btn btn-secondary" href="{b.GO_PRO}" data-track="get-pro">{t["pro"]}</a>
       </div>
       <p class="cta-note">{reassure}</p>
       <p class="cta-note cta-small cta-win-note">{smart}</p>
@@ -252,7 +252,7 @@ def home(b) -> str:
 </main>
 <!--FOOTER-->
 <div class="sticky-cta" aria-hidden="true">
-  <a class="btn btn-primary cta-win" href="{b.DOWNLOAD_URL}" tabindex="-1" data-track="download">{t["download"]}</a>
+  <a class="btn btn-primary cta-win" href="{b.GO_DOWNLOAD}" tabindex="-1" data-track="download">{t["download"]}</a>
   <button class="btn btn-primary copy-link cta-other-inline" type="button" tabindex="-1" data-link="{SITE_LINK}" data-done="Link copied">Copy the link for your PC</button>
 </div>
 <dialog class="demo-dialog" id="demo-dialog" aria-label="Unclipped demo, 40 seconds">

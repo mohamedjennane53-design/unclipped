@@ -5,7 +5,7 @@ from urllib.parse import urlparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
-files = sorted(f for f in glob.glob("**/*.html", recursive=True) if not f.startswith(("tools", ".github")))
+files = sorted(f for f in glob.glob("**/*.html", recursive=True) if not f.replace(chr(92), "/").startswith(("tools", ".github", "go/")))
 problems = []
 def bad(*a): problems.append(" ".join(str(x) for x in a))
 

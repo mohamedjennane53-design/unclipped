@@ -36,6 +36,45 @@ FULL_NAME = "Unclipped – Twitch clipping tool"
 DOWNLOAD_URL = "https://github.com/mohamedjennane53-design/unclipped/releases/latest/download/Unclipped-Setup.exe"
 CHECKOUT_URL = "https://checkout.freemius.com/product/45672/plan/80470/?pricing_id=121643"
 SUPPORT = "unclippedsupport@gmail.com"
+GO_DOWNLOAD = "/go/download/"  # relay pages: counted by Cloudflare Web Analytics, then redirect (not in the sitemap)
+GO_PRO = "/go/pro/"
+CF_SNIPPET = ("<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
+              "data-cf-beacon='{\"token\": \"f1c380667f5f4ac7aafe33cccbca62d8\"}'></script><!-- End Cloudflare Web Analytics -->")
+
+
+def with_analytics(text: str) -> str:
+    """Cloudflare Web Analytics (no cookies) just before </body>, once."""
+    if "static.cloudflareinsights.com" in text:
+        return text
+    return text.replace("</body>", CF_SNIPPET + chr(10) + "</body>", 1)
+
+
+def go_page(target: str, title: str, heading: str) -> str:
+    """Relay page: the analytics beacon loads, then (load + 400 ms) the browser goes to the real link."""
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0E0F11">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<main id="main" class="notfound">
+  <div class="wrap">
+    <h1>{heading}</h1>
+    <p><a href="{target}">Click here if nothing happens</a></p>
+  </div>
+</main>
+{CF_SNIPPET}
+<script>window.addEventListener("load", function () {{ setTimeout(function () {{ location.replace("{target}"); }}, 400); }});</script>
+</body>
+</html>
+'''
+
 AUTHOR = "Mohamed Jennane"
 TODAY = "2026-12-02"
 DATE_TEXT = {"en": "December 2, 2026", "fr": "2 décembre 2026"}
@@ -131,7 +170,7 @@ def header(lang="en") -> str:
       <nav class="menu-panel" aria-label="Main">
 {menu}
         {switch}
-        <a href="{CHECKOUT_URL}">{t["pro"]}</a>
+        <a href="{GO_PRO}" data-track="get-pro">{t["pro"]}</a>
       </nav>
     </details>
   </div>
@@ -517,7 +556,7 @@ def fr_home():
   </section>
 </main>
 <!--FOOTER-->
-<div class="sticky-cta"><a class="btn btn-primary" href="{DOWNLOAD_URL}">{t["download"]}</a></div>
+<div class="sticky-cta"><a class="btn btn-primary" href="{GO_DOWNLOAD}" data-track="download">{t["download"]}</a></div>
 <script src="/assets/site.js" defer></script>
 </body>
 </html>
@@ -565,7 +604,7 @@ HOME_DESC = ("Windows clipping tool for Twitch, Kick and YouTube VODs. Find mome
              "to Premiere, Resolve or CapCut.")
 LEGAL_DESC = {
     "terms.html": "Terms of use and license for Unclipped, the Windows clipping app: free version, Pro license on 2 PCs, allowed use, payments and refunds.",
-    "privacy.html": "Unclipped’s privacy policy: the app runs on your PC and sends nothing to us, the site uses no cookies, and payments go through Freemius.",
+    "privacy.html": "Unclipped’s privacy policy: the app runs on your PC and sends nothing to us; the site uses cookieless Cloudflare Web Analytics; Freemius takes payments.",
     "refund.html": "Unclipped Pro refund policy: a full refund within 14 days of purchase, on request by email, processed through Freemius, our merchant of record.",
     "legal.html": "Legal notice for getunclipped.app: publisher Mohamed Jennane, contact email, hosting by GitHub Pages, payments by Freemius and trademark notes.",
 }
@@ -643,7 +682,13 @@ def main():
     for path, text in generated.items():
         f = ROOT / path.strip("/") / "index.html"
         f.parent.mkdir(parents=True, exist_ok=True)
-        f.write_text(text.replace("<!--FOOTER-->", footer("fr" if path.startswith("/fr/") else "en")), encoding="utf-8", newline="\n")
+        f.write_text(with_analytics(text.replace("<!--FOOTER-->", footer("fr" if path.startswith("/fr/") else "en"))),
+                     encoding="utf-8", newline="\n")
+    for rel, target, title, heading in (("go/download", DOWNLOAD_URL, "Downloading Unclipped", "Starting your download…"),
+                                        ("go/pro", CHECKOUT_URL, "Opening checkout", "Opening the secure checkout…")):
+        f = ROOT / rel / "index.html"
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(go_page(target, title, heading), encoding="utf-8", newline="\n")
 
     for name in ["terms.html", "privacy.html", "refund.html", "legal.html", "404.html"]:
         f = ROOT / name
@@ -654,7 +699,7 @@ def main():
             blocks = "\n".join(ld(o) for o in home_jsonld(t))
             t = re.sub(r"<!-- JSONLD:START -->.*?<!-- JSONLD:END -->",
                        lambda m: "<!-- JSONLD:START -->\n" + blocks + "\n<!-- JSONLD:END -->", t, count=1, flags=re.S)
-        f.write_text(t, encoding="utf-8", newline="\n")
+        f.write_text(with_analytics(t), encoding="utf-8", newline="\n")
 
     public = ["/", "/features/", "/pricing/", "/fr/"] + [p["path"] for p in pages] + ["/about/", "/changelog/",
                                                            "/terms.html", "/privacy.html", "/refund.html", "/legal.html"]
