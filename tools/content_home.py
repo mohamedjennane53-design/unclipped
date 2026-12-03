@@ -145,6 +145,7 @@ def plan_label(plan, side=None) -> str:
 
 COMPARE_ROWS = [  # pricing table: (label, free, pro) — True = check, False = no, str = text
     ("VOD analyses", "1 per week (your first one fully unlocked)", "Unlimited"),
+    ("First analysis fully unlocked (everything Pro for that VOD, not counted)", True, True),
     ("Moments per analysis", "10 of 20 unlocked", "Up to 50 (30 by default)"),
     ("Voice and chat detection", True, True),
     ("Chat search", True, True),
@@ -168,7 +169,7 @@ COMPARE_ROWS = [  # pricing table: (label, free, pro) — True = check, False = 
     ("VOD queue", False, True),
     ("Live mode, 2 Twitch or Kick channels", False, True),
     ("Discord notifications", False, True),
-    ("PCs", "1", "2"),
+    ("PCs", "Unlimited", "2"),
 ]
 
 HOME_FAQ = [
