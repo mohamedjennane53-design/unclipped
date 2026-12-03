@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var u=navigator.userAgent||"",d=navigator.userAgentData,p=(d&&d.platform)||navigator.platform||"";if(/Android|iPhone|iPad|iPod|Mobile/i.test(u)||(d&&d.mobile)||!(/Win/i.test(p)||/Windows/i.test(u)))document.documentElement.classList.add("not-windows")})()</script>
+<title>Discord notifications from Unclipped: set up a webhook</title>
+<meta name="description" content="Get a Discord message when Unclipped saves a live moment or finishes an analysis: create a webhook in your own server and paste it in Unclipped.">
+<link rel="canonical" href="https://getunclipped.app/guide/discord-notifications/">
+<meta name="theme-color" content="#0E0F11">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Unclipped – Twitch clipping tool">
+<meta property="og:title" content="Discord notifications from Unclipped: set up a webhook">
+<meta property="og:description" content="Get a Discord message when Unclipped saves a live moment or finishes an analysis: create a webhook in your own server and paste it in Unclipped.">
+<meta property="og:url" content="https://getunclipped.app/guide/discord-notifications/">
+<meta property="og:image" content="https://getunclipped.app/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Discord notifications from Unclipped: set up a webhook">
+<meta name="twitter:description" content="Get a Discord message when Unclipped saves a live moment or finishes an analysis: create a webhook in your own server and paste it in Unclipped.">
+<meta name="twitter:image" content="https://getunclipped.app/assets/img/og.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/icon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="/assets/img/icon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="/assets/img/icon-512.png" sizes="512x512" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/BarlowCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does the message go through Unclipped’s servers?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The message goes from your PC straight to your Discord webhook. Nothing goes through us."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where is my webhook kept?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In the Windows vault on your PC, never in a file."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is it free?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Discord notifications are part of Pro."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many messages can it send?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "At most one message every 2 seconds. When several moments come at once, they are grouped."
+   }
+  }
+ ]
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://getunclipped.app/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Clipping guide",
+   "item": "https://getunclipped.app/guide/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Discord notifications",
+   "item": "https://getunclipped.app/guide/discord-notifications/"
+  }
+ ]
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Set up Discord notifications in Unclipped",
+ "description": "Get a Discord message when Unclipped saves a live moment or finishes an analysis: create a webhook in your own server and paste it in Unclipped.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "name": "Mohamed Jennane",
+  "url": "https://getunclipped.app/about/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Unclipped",
+  "url": "https://getunclipped.app",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://getunclipped.app/assets/img/icon-512.png"
+  }
+ },
+ "datePublished": "2026-12-02",
+ "dateModified": "2026-12-02",
+ "mainEntityOfPage": "https://getunclipped.app/guide/discord-notifications/",
+ "image": "https://getunclipped.app/assets/img/og.png"
+}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Unclipped home page">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 9V27a13 13 0 0 0 26 0V9" fill="none" stroke="#EDEBE6" stroke-width="7"/><path d="M7.5 9.5H18M30 9.5H40.5" stroke="#EDEBE6" stroke-width="7"/><circle cx="24" cy="25" r="5" fill="#FFB020"/></svg>
+      <span class="wordmark" translate="no">UNCLIPPED</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/features/">Features</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/guide/">Guides</a>
+      <a href="/#faq">FAQ</a>
+      
+      <a class="btn btn-primary nav-download" href="/#download" data-track="nav-download">Download</a>
+    </nav>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav class="menu-panel" aria-label="Main">
+        <a href="/features/">Features</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/guide/">Guides</a>
+        <a href="/#faq">FAQ</a>
+        
+        <a href="https://checkout.freemius.com/product/45672/plan/80470/?pricing_id=121643">Get Pro — 39 € once</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main" class="paper doc">
+  <div class="wrap"><article class="doc-inner">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guide/">Clipping guide</a> / <span aria-current="page">Discord notifications</span></nav>
+    <h1>Set up Discord notifications in Unclipped</h1>
+    <p class="updated">Last updated <time datetime="2026-12-02">December 2, 2026</time> · By <a href="/about/">Mohamed Jennane</a></p>
+    <p class="lead-answer">Unclipped Pro can post a message on your own Discord when the live mode saves a moment, or when a VOD analysis or the queue is done. You create a webhook in your Discord server and paste it in Unclipped. The message goes from your PC to your Discord: nothing goes through us.</p>
+    <figure class="doc-shot"><picture><source srcset="/assets/img/unclipped-discord-settings.webp" type="image/webp"><img src="/assets/img/unclipped-discord-settings.png" width="1126" height="778" loading="eager" fetchpriority="high" decoding="async" alt="The Discord notifications window: a field for the webhook URL, a Send test message button, and options for live moments and finished analyses."></picture></figure>
+    
+<h2 id="create-the-webhook-and-paste-it">Create the webhook and paste it</h2>
+<ol><li>Open Discord and go to the server where you want the messages. You need the Manage Webhooks permission, which you have on your own server.</li><li>Right-click the text channel, or hover it and click the gear icon, then choose Edit Channel.</li><li>Open Integrations, then Webhooks, and click New Webhook. You can give it a name, such as Unclipped.</li><li>Click Copy Webhook URL. It starts with https://discord.com/api/webhooks/.</li><li>In Unclipped, open Settings › Discord notifications…, paste the URL and click Send test message. The test arrives in your channel.</li><li>Tick when to send a message: when the live mode saves a moment, and/or when a VOD analysis (or the queue) is done. Click Save.</li></ol>
+<figure class="doc-shot"><picture><source srcset="/assets/img/unclipped-discord-settings.webp" type="image/webp"><img src="/assets/img/unclipped-discord-settings.png" width="1126" height="778" loading="lazy" decoding="async" alt="The Discord notifications window: a field for the webhook URL, a Send test message button, and options for live moments and finished analyses."></picture><figcaption>Unclipped’s Discord notifications window, with the webhook field, Send test message and the two options.</figcaption></figure>
+<h2 id="what-a-message-contains">What a message contains</h2>
+<p>Each message gives the channel, the time in the stream, the score, the signals, the clips that already exist and a link that opens the VOD at the moment. When a VOD analysis is done, the message lists the top moments.</p>
+<figure class="doc-shot"><picture><source srcset="/assets/img/unclipped-live-mode.webp" type="image/webp"><img src="/assets/img/unclipped-live-mode.png" width="1955" height="610" loading="lazy" decoding="async" alt="The Unclipped live screen following two Twitch channels: LIVE status, a Stop button and a saved moment with 6 Twitch clips."></picture><figcaption>Live mode following two channels: each saved moment can send a Discord message.</figcaption></figure>
+<h2 id="privacy">Privacy</h2>
+<p>The webhook URL is kept in the Windows vault on your PC, never in a file, and messages never include your files or your license key. Anyone with the webhook URL can post in that channel, so keep it to yourself. To stop the messages, click Remove webhook in Unclipped, or delete the webhook in Discord.</p>
+<p>Read more about <a href="/features/#live">live mode</a>, the <a href="/features/#queue">VOD queue</a> and the <a href="/guide/">complete clipping guide</a>.</p>
+    <div class="cta">
+      <div class="cta-buttons">
+        <a class="btn btn-primary cta-win" href="https://github.com/mohamedjennane53-design/unclipped/releases/latest/download/Unclipped-Setup.exe" data-track="download">Download free for Windows</a>
+        <div class="cta-other">
+          <p class="cta-other-text">Unclipped runs on Windows. Get the link on your PC:</p>
+          <div class="cta-other-buttons">
+            <button class="btn btn-primary copy-link" type="button" data-link="https://getunclipped.app" data-done="Link copied">Copy link</button>
+            <a class="btn btn-secondary" href="mailto:?subject=Unclipped%20%E2%80%93%20download%20on%20my%20PC&body=Unclipped%20for%20Windows%3A%20https%3A%2F%2Fgetunclipped.app">Email it to me</a>
+          </div>
+          <p class="copy-status" role="status" aria-live="polite"></p>
+        </div>
+        <a class="btn btn-secondary" href="https://checkout.freemius.com/product/45672/plan/80470/?pricing_id=121643" data-track="get-pro">Get Pro — 39 € once</a>
+      </div>
+      <p class="cta-note">Windows 10/11 · 100 % local · no account · ~130 MB · free version</p>
+      <p class="cta-note cta-small cta-win-note">First launch: if Windows shows a SmartScreen warning, click More info, then Run anyway.</p>
+      <p class="cta-note cta-small cta-other-note">You can buy on your phone and install later on your PC.</p>
+    </div>
+    <section class="doc-faq" aria-labelledby="faq-title"><h2 id="faq-title">Questions</h2><div class="faq"><details><summary>Does the message go through Unclipped’s servers?</summary><div><p>No. The message goes from your PC straight to your Discord webhook. Nothing goes through us.</p></div></details><details><summary>Where is my webhook kept?</summary><div><p>In the Windows vault on your PC, never in a file.</p></div></details><details><summary>Is it free?</summary><div><p>Discord notifications are part of Pro.</p></div></details><details><summary>How many messages can it send?</summary><div><p>At most one message every 2 seconds. When several moments come at once, they are grouped.</p></div></details></div></section>
+    <nav class="related" aria-label="Related pages"><h2>Related pages</h2><ul><li><a href="/guide/">The complete guide to clipping streams in 2026</a></li><li><a href="/features/">All Unclipped features</a></li><li><a href="/pricing/">Unclipped pricing</a></li></ul></nav>
+  </article></div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="footer-cols" aria-label="Footer"><div><h2 class="footer-title">Unclipped</h2><ul class="footer-list"><li><a href="/">Home</a></li><li><a href="/features/">Features</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/about/">About</a></li><li><a href="/changelog/">Changelog</a></li></ul></div><div><h2 class="footer-title">Guides</h2><ul class="footer-list"><li><a href="/guide/">Clipping guide</a></li><li><a href="/twitch-vod-highlight-finder/">Finding moments in a Twitch VOD</a></li><li><a href="/kick-clipping-tool/">Clipping Kick VODs</a></li><li><a href="/duplicate-clips/">Duplicate clips</a></li><li><a href="/whop-clipping-tool/">Whop and Content Rewards clipping</a></li><li><a href="/gta-6-clipping/">Clipping GTA 6 streams</a></li><li><a href="/clipping-for-beginners/">Clipping for beginners</a></li><li><a href="/make-money-clipping/">Making money clipping</a></li><li><a href="/youtube-vod-clipping/">Clipping YouTube VODs</a></li><li><a href="/twitch-clips-to-premiere-davinci/">Export to Premiere Pro and DaVinci Resolve</a></li><li><a href="/vertical-clips-9-16/">Vertical clips in 9:16</a></li><li><a href="/guide/discord-notifications/">Discord notifications</a></li></ul></div><div><h2 class="footer-title">Compare</h2><ul class="footer-list"><li><a href="/best-clipping-tools/">Best clipping tools</a></li><li><a href="/vs/streamladder/">Unclipped vs StreamLadder</a></li><li><a href="/vs/eklipse/">Unclipped vs Eklipse</a></li><li><a href="/vs/opusclip/">Unclipped vs OpusClip</a></li><li><a href="/vs/clips-kitty/">Unclipped vs Clips Kitty</a></li></ul></div><div><h2 class="footer-title">Legal</h2><ul class="footer-list"><li><a href="/terms.html">Terms</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/refund.html">Refunds</a></li><li><a href="/legal.html">Legal notice</a></li></ul></div><div lang="fr"><h2 class="footer-title">En français</h2><ul class="footer-list"><li><a href="/fr/">Accueil</a></li><li><a href="/fr/guide-clipping/">Guide du clipping</a></li><li><a href="/fr/gagner-argent-clipping/">Gagner de l’argent avec le clipping</a></li></ul></div></nav>
+    <div class="footer-grid" lang="en">
+      <p><a href="mailto:unclippedsupport@gmail.com">Support: unclippedsupport@gmail.com</a></p>
+      <p>© 2026 Unclipped</p>
+      <p class="footer-small">Payments are processed by Freemius, our merchant of record. Twitch, Kick, YouTube, Premiere Pro, DaVinci Resolve, CapCut and TikTok are trademarks of their owners. Unclipped isn’t affiliated with them.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

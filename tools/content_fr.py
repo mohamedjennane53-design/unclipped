@@ -29,7 +29,7 @@ FR_GUIDE = dict(
         ]),
         ("Éviter les doublons", [
             "Les plus gros moments d’un stream sont clippés par beaucoup de monde. Quand des dizaines de clippeurs publient le même moment, les copies se disputent les mêmes spectateurs, et les plateformes enterrent la plupart d’entre elles. Un moment un peu moins fort, sans clip Twitch, peut valoir plus que la dixième copie du plus gros.",
-            "Avant de couper, regardez ce qui existe déjà. Unclipped lit les clips créés sur Twitch pour la VOD et affiche, pour chaque moment, « No Twitch clips yet » ou « N Twitch clips ». Les comptes sont des minimums, car Twitch ne renvoie pas toujours tous les clips, et seuls les clips Twitch sont comptés : les reposts sur TikTok, Shorts ou Reels ne sont pas vus.",
+            "Avant de couper, regardez ce qui existe déjà. Unclipped lit les clips créés sur Twitch pour la VOD et affiche, pour chaque moment, « No Twitch clips yet » ou « N Twitch clips ». Les comptes sont des minimums, car les plateformes ne renvoient pas toujours tous les clips, et seuls les clips Twitch et Kick sont comptés : les reposts sur TikTok, Shorts ou Reels ne sont pas vus.",
             'Plus de détails (en anglais) : <a href="/duplicate-clips/" hreflang="en">pourquoi les clips en double font peu de vues</a>.',
         ]),
         ("Monter en 9:16", [
@@ -41,7 +41,7 @@ FR_GUIDE = dict(
         ]),
         ("Ajouter des sous-titres", [
             "Beaucoup de gens regardent sans le son, et les streamers parlent vite. La plupart des logiciels génèrent des sous-titres automatiquement : relisez-les, car les noms et l’argot sont souvent mal transcrits. Gardez-les gros, et loin du bas et du côté droit de l’écran, où les plateformes affichent leurs boutons.",
-            "Unclipped n’ajoute pas de sous-titres : vous les ajoutez dans CapCut, Premiere Pro, DaVinci Resolve ou un autre logiciel.",
+            "Unclipped peut les ajouter lui-même : la parole est reconnue sur votre PC, avec 7 styles incrustés dans le MP4, et les exports en timeline ont un fichier .srt modifiable.",
         ]),
         ("Choisir la bonne durée", [
             "Il n’y a pas de durée idéale unique : un clip doit durer ce que dure le moment, avec la mise en place, la réaction et une courte fin. Deux limites pratiques comptent. Les campagnes fixent souvent une durée minimale ou maximale : lisez le brief. Et TikTok ne rémunère, via son programme de récompenses, que les vidéos de plus d’une minute. Le mode TikTok d’Unclipped rend chaque moment long de 61 secondes ou plus, avec un début plus proche du pic.",
@@ -73,7 +73,7 @@ FR_GUIDE = dict(
         ("Faut-il un outil pour clipper des streams ?", "Non, on peut tout faire à la main. Un outil fait gagner du temps sur les longues VODs et montre ce qui est déjà clippé."),
         ("Quels formats exporter ?", "Une timeline pour votre logiciel de montage, ou des fichiers MP4. Utilisez le vertical 9:16 pour TikTok, Reels et Shorts."),
         ("Unclipped est-il gratuit ?", "Il existe une version gratuite : 1 analyse par semaine, 10 moments sur 20, 3 clips MP4 en 720p. Pro coûte 39 € une seule fois."),
-        ("Unclipped ajoute-t-il des sous-titres ?", "Non. Il trouve, vérifie et exporte les moments. Les sous-titres se font dans votre logiciel."),
+        ("Unclipped ajoute-t-il des sous-titres ?", "Oui. Les sous-titres automatiques sont faits sur votre PC et incrustés dans le MP4, en 7 styles."),
     ],
     neighbours=["/fr/gagner-argent-clipping/", "/fr/"],
 )

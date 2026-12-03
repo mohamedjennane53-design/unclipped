@@ -35,12 +35,12 @@ GUIDE = dict(
         ]),
         ("Avoid duplicate clips", [
             "The biggest moments of a stream get clipped by many people. When dozens of clippers post the same moment, the copies compete for the same viewers, and platforms bury most of them. A slightly smaller moment with no Twitch clips yet can be worth more of your time than the tenth copy of the biggest one.",
-            "Before you cut, check what already exists. Unclipped reads the clips created on Twitch for the VOD and shows, for each moment, “No Twitch clips yet” or “N Twitch clips”. The counts are minimums, because Twitch doesn’t always return every clip, and only Twitch clips are counted: reposts on TikTok, YouTube Shorts or Reels aren’t seen.",
+            "Before you cut, check what already exists. Unclipped reads the clips created on Twitch or Kick for the VOD and shows, for each moment, how many already exist and how many views they have. The counts are minimums, because the platforms don’t always return every clip, and only Twitch and Kick clips are counted: reposts on TikTok, YouTube Shorts or Reels aren’t seen.",
             'Read more in <a href="/duplicate-clips/">why your clips get no views: duplicate clips</a>.',
         ]),
         ("Edit in 9:16", [
-            "Short-form platforms show vertical video. A stream is horizontal, so you have to choose what stays in the frame. The simplest option is a centered crop. For gameplay with a facecam, many clippers stack the facecam above the game, or zoom on the part of the screen where the action happens.",
-            "Unclipped can export each moment as an MP4 already cropped to vertical 9:16, centered. For layouts with a facecam on top, export the horizontal MP4 or a timeline and build the layout in your editor.",
+            "Short-form platforms show vertical video. A stream is horizontal, so you have to choose what stays in the frame. The simplest option is a centered crop. For gameplay with a facecam, many clippers stack the facecam above the game, or follow the streamer’s face.",
+            "Unclipped exports each moment as a vertical MP4 with TikTok, Shorts or Reels presets. Its speaker zoom can follow the face, punch in when the voice gets loud, or put the facecam on top, and it can add a background video in split screen.",
             ("ul", [
                 "Keep the important action inside the vertical frame for the whole clip.",
                 "Check the start: the first second decides if people keep watching.",
@@ -51,7 +51,7 @@ GUIDE = dict(
         ("Add captions", [
             "Many people watch short videos with the sound off, and streamers often talk fast. Captions make a clip easier to follow. Most editors can generate them automatically; read them again, because stream speech, names and slang are often transcribed wrong.",
             "Keep captions short, large and inside the safe area of the platform, away from the buttons and the description that cover the bottom and the right side of the screen.",
-            "Unclipped doesn’t add captions. It exports the moments, and you add captions in CapCut, Premiere Pro, DaVinci Resolve or any other editor.",
+            "Unclipped can add captions itself: speech is recognized on your PC, with 7 caption styles burnt into the MP4, and timeline exports get an .srt file you can edit. You can also add them in CapCut, Premiere Pro or DaVinci Resolve.",
         ]),
         ("Choose the right length", [
             "There is no single ideal length. A clip should be as long as the moment needs: the setup, the reaction, and a short ending. Cutting too early loses the context; cutting too late loses viewers.",
@@ -93,7 +93,7 @@ GUIDE = dict(
         ("Which formats should I export?", "A timeline for your editor, or MP4 files. Use vertical 9:16 for TikTok, Reels and Shorts."),
         ("Is Unclipped free?", "There is a free version: 1 analysis per week, 10 of 20 moments, 3 MP4 clips in 720p. Pro is 39 € once."),
         ("How much do clipping campaigns pay?", "It varies by campaign. Content Rewards reported a median listed rate of about $1 per 1,000 views in November 2026. That is a listed rate, not what clippers earned."),
-        ("Does Unclipped add captions?", "No. It finds, checks and exports moments. You add captions in your editor."),
+        ("Does Unclipped add captions?", "Yes. Auto captions are made on your PC and burnt into the MP4, in 7 styles. Timeline exports get an .srt file."),
     ],
     neighbours=["/clipping-for-beginners/", "/make-money-clipping/"],
 )
@@ -149,7 +149,7 @@ TOPICS.append(dict(
         ]),
         ("Check what’s already clipped", [
             "A big moment is often clipped many times on Twitch, then reposted everywhere. Before you spend time on it, look at its Twitch clip count. “No Twitch clips yet” means Twitch returned no clips for that moment when you analyzed the VOD.",
-            "The counts are minimums: Twitch doesn’t always return every clip. And only Twitch clips are counted, so reposts on TikTok or Shorts aren’t seen. Use the count as a signal, not as proof.",
+            "The counts are minimums: Twitch doesn’t always return every clip. And only Twitch and Kick clips are counted, so reposts on TikTok or Shorts aren’t seen. Hover a count to see the views of those clips. Use the count as a signal, not as proof.",
             'This is the core idea behind Unclipped. Read <a href="/duplicate-clips/">why duplicate clips get fewer views</a> to see why it matters.',
         ]),
         ("Use the hype curve", [
@@ -164,7 +164,7 @@ TOPICS.append(dict(
     faq=[
         ("Does Unclipped pick the best moment for me?", "No. It shows where the voice and the chat spiked, with the reason. You decide which moments are worth a clip."),
         ("How many moments do I get?", "Up to 50 moments per analysis in Pro, 30 by default. The free version unlocks 10 of 20 moments."),
-        ("Does it count clips on TikTok or YouTube Shorts?", "No. Unclipped only counts Twitch clips, and the counts are minimums."),
+        ("Does it count clips on TikTok or YouTube Shorts?", "No. Unclipped only counts Twitch and Kick clips, and the counts are minimums."),
         ("Do I need a Twitch account?", "To see the Twitch clip counts, you connect your own Twitch account in the app. Unclipped uses it to read the clips that exist for the VOD."),
         ("Does it work on long streams?", "Yes. It reads the whole VOD, including the last hours."),
     ],
@@ -179,7 +179,7 @@ TOPICS.append(dict(
     intro=("Paste a Kick VOD link into Unclipped, a Windows 10/11 app. It finds the spikes in the streamer’s voice and in "
            "the chat across the whole VOD, and lists the moments with the reason each one came up. You preview them, "
            "trim them and export them to Premiere Pro, DaVinci Resolve or as MP4 files, also in vertical 9:16. "
-           "Clip counts only cover Twitch clips, so they don’t apply to Kick clips."),
+           "In Pro, it also shows how many Kick clips already cover each moment, with their views."),
     sections=[
         ("Why clip Kick streams", [
             "Kick streams are long, and the chat reacts a lot, which makes them good material for clips. Like any other platform, only clip creators who allow it, or creators that are part of a campaign you joined.",
@@ -206,8 +206,8 @@ TOPICS.append(dict(
         ]),
         ("What it doesn’t do on Kick", [
             ("ul", [
-                "It doesn’t count Kick clips. The clip counts come from Twitch only.",
-                "Live mode follows Twitch channels, not Kick channels.",
+                "It doesn’t see reposts of Kick moments on TikTok, Shorts or Reels: only Kick clips are counted.",
+                "When Kick doesn’t answer, the results say “Kick clips: unavailable” instead of a count.",
                 "It doesn’t post to Kick or to any platform. You post the clips yourself.",
             ]),
             'If you clip for campaigns, read <a href="/make-money-clipping/">how to make money clipping</a>. If the creator also streams on Twitch, see <a href="/duplicate-clips/">why checking Twitch clips first helps you avoid duplicates</a>.',
@@ -217,10 +217,10 @@ TOPICS.append(dict(
         ]),
     ],
     faq=[
-        ("Does Unclipped count Kick clips?", "No. The clip counts only cover Twitch clips."),
+        ("Does Unclipped count Kick clips?", "Yes, in Pro: each moment shows how many Kick clips already cover it, with their views."),
         ("Can I export Kick moments in 9:16?", "Yes. MP4 exports can be cropped to vertical 9:16."),
         ("Does it run on Mac?", "No. Unclipped runs on Windows 10 and 11 only."),
-        ("Can I follow a Kick stream live?", "No. Live mode follows Twitch channels."),
+        ("Can I follow a Kick stream live?", "Yes, with Pro: live mode follows up to 2 Twitch or Kick channels at once."),
         ("Does it read Kick chat in other languages?", "Yes. The chat signals don’t rely on a word list, so they work in any language."),
     ],
     neighbours=["/twitch-vod-highlight-finder/", "/gta-6-clipping/"],
@@ -257,7 +257,7 @@ TOPICS.append(dict(
         ("What the counts mean, and their limits", [
             ("ul", [
                 "The counts are minimums. Twitch doesn’t always return every clip, so the real number can be higher.",
-                "Only Twitch clips are counted. Reposts on TikTok, YouTube Shorts, Reels or anywhere else aren’t seen.",
+                "Only Twitch and Kick clips are counted. Reposts on TikTok, YouTube Shorts, Reels or anywhere else aren’t seen.",
                 "The counts reflect the moment of the analysis. New clips can be made later.",
             ]),
             "Use the count as a filter, not as proof that a moment was never posted. A moment with no Twitch clips is a good starting point; a moment with many is likely to be everywhere.",
@@ -278,7 +278,7 @@ TOPICS.append(dict(
         ("Will a moment with no Twitch clips get more views?", "There’s no guarantee. Views depend on the moment, your edit and the platform."),
         ("Why are the counts minimums?", "Twitch doesn’t always return every clip, so the real number can be higher."),
         ("Can I hide the moments that already have clips?", "Yes. The Only unclipped filter hides them and keeps the numbers of the other moments."),
-        ("Does it work on Kick or YouTube VODs?", "Unclipped analyzes them, but the clip counts only cover Twitch clips."),
+        ("Does it work on Kick or YouTube VODs?", "Yes. On Kick VODs, Pro shows the Kick clips of each moment. YouTube clips aren’t counted."),
     ],
     neighbours=["/twitch-vod-highlight-finder/", "/whop-clipping-tool/"],
 ))
@@ -369,11 +369,11 @@ TOPICS.append(dict(
             ("img", "results", "The results screen on a long stream: preview (blurred), trim bar, hype curve and moments."),
         ]),
         ("Follow GTA streams live", [
-            "With Pro, live mode follows up to 2 Twitch channels at once. It measures the same signals while the stream runs, saves each spike as an MP4 on your PC about 20 seconds after the peak, and counts the Twitch clips as viewers make them. Twitch ads are never recorded into your moments.",
+            "With Pro, live mode follows up to 2 Twitch or Kick channels at once. It measures the same signals while the stream runs, saves each spike as an MP4 on your PC about 20 seconds after the peak, and counts the Twitch clips as viewers make them. Twitch ads are never recorded into your moments.",
             ("img", "live", "Live mode following two Twitch channels, with a saved moment and its Twitch clip count."),
         ]),
         ("Editing GTA clips", [
-            'Gameplay with a facecam often works best in vertical with the facecam on top, but the simplest export is a centered 9:16 crop. Read <a href="/vertical-clips-9-16/">vertical clips in 9:16</a> for layouts, and <a href="/twitch-clips-to-premiere-davinci/">exporting to Premiere Pro and DaVinci Resolve</a> for timelines.',
+            'Gameplay with a facecam often works best in vertical with the facecam on top, which Unclipped’s speaker zoom can do for you. Read <a href="/vertical-clips-9-16/">vertical clips in 9:16</a> for layouts, and <a href="/twitch-clips-to-premiere-davinci/">exporting to Premiere Pro and DaVinci Resolve</a> for timelines.',
         ]),
         ("Rules and trademarks", [
             'Clip only streamers who allow it or who are part of your campaign. Unclipped isn’t affiliated with Rockstar Games or Take-Two Interactive, and this page uses no image of the game. For the full method, see the <a href="/guide/">complete clipping guide</a> and <a href="/duplicate-clips/">why duplicate clips get fewer views</a>.',
@@ -382,7 +382,7 @@ TOPICS.append(dict(
     faq=[
         ("Does Unclipped only work on GTA 6?", "No. It works on any stream. Separating the voice from game noise helps most with loud games."),
         ("Is Unclipped affiliated with Rockstar Games?", "No."),
-        ("Can I follow a GTA 6 stream live?", "Yes, with Pro: live mode follows up to 2 Twitch channels at once."),
+        ("Can I follow a GTA 6 stream live?", "Yes, with Pro: live mode follows up to 2 Twitch or Kick channels at once."),
         ("Are explosions counted as reactions?", "No. The streamer’s voice is measured separately from game noise."),
         ("Can I clip several streamers from the same role-play scene?", "Yes, if you are allowed to clip each of them. Analyze each streamer’s own VOD: the voice, the chat and the Twitch clips are those of that stream."),
         ("Does it work on streams in other languages?", "Yes. The chat signals don’t rely on a word list, so they work in any language."),

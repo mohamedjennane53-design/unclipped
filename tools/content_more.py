@@ -1,15 +1,15 @@
 """English content: comparisons, new topic pages and the about page. Competitor facts come from their own websites,
-read on December 2, 2026 (see the URLs cited on each page)."""
+read on December 3, 2026 (see the URLs cited on each page)."""
 
-CHECKED = "checked December 2, 2026"
+CHECKED = "checked December 3, 2026"
 CR_SOURCE = '<a href="https://contentrewards.com/articles/clipping-data">Content Rewards clipping data</a>'
 
 UNCLIPPED_ROW = {
     "what": "Windows app that finds voice and chat spikes in a VOD and shows how many Twitch clips already cover each moment",
     "runs": "On your Windows 10/11 PC",
     "sources": "Twitch, Kick and YouTube VODs, video files",
-    "twitch": "Yes, on every moment (minimums, Twitch only)",
-    "editor": "No: exports to Premiere Pro, DaVinci Resolve or MP4 (9:16)",
+    "twitch": "Yes, Twitch and Kick clips with their views (minimums)",
+    "editor": "Finishing options on MP4: captions, speaker zoom, chat on clip, handle, covers; timelines for Premiere Pro and DaVinci Resolve",
     "posting": "No",
     "price": "Free version; Pro 39 € once",
 }
@@ -75,7 +75,7 @@ ROWS = [("what", "What it is"), ("runs", "Where it runs"), ("sources", "Sources"
         ("posting", "Posts to social platforms"), ("price", "Price")]
 
 UNCLIPPED_DIFF = [
-    "It shows, for each moment, how many Twitch clips already cover it. The counts are minimums and only Twitch clips are counted, but it tells you which moments have no Twitch clips yet before you cut.",
+    "It shows, for each moment, how many Twitch clips already cover it. The counts are minimums and only Twitch and Kick clips are counted, but it tells you which moments have no clips yet before you cut.",
     "It measures the streamer’s voice separately from game noise, and the chat reactions (caps, the same message spammed, many chatters), compared to the normal level of that stream.",
     "It runs on your Windows PC. The analysis, your moments and your exports stay on your computer.",
     "It exports timelines for Premiere Pro (.xml) and DaVinci Resolve (.xml or .edl), as well as MP4 files, so you keep editing in your own tools.",
@@ -84,8 +84,8 @@ UNCLIPPED_DIFF = [
 
 UNCLIPPED_LIMITS = [
     "Windows 10/11 only: no Mac, Linux, browser or phone version.",
-    "No built-in editor, captions or posting: you edit in your own editor.",
-    "It only counts Twitch clips, not reposts on TikTok, Shorts or Reels.",
+    "No timeline editor and no posting: it finishes MP4 clips (captions, zoom, chat on clip, handle) but you post them yourself.",
+    "It only counts Twitch and Kick clips, not reposts on TikTok, Shorts or Reels.",
 ]
 
 
@@ -156,18 +156,18 @@ NEW.append(dict(
     intro=("There is no single best clipping tool: it depends on what you need. StreamLadder, Eklipse and OpusClip edit "
            "and post clips for you in the cloud. Unclipped, made by us, is a Windows app that finds voice and chat "
            "spikes in a VOD and shows how many Twitch clips already cover each moment, then exports to your editor. "
-           "Below is an honest comparison, with prices checked on December 2, 2026."),
+           "Below is an honest comparison, with prices checked on December 3, 2026."),
     sections=[
         ("How we compared", [
-            "We are the makers of Unclipped, so read this with that in mind. We only used facts from each tool’s own website and pricing page, read on December 2, 2026, and we list Unclipped’s limits too. We didn’t test hidden features or invent numbers. Prices and features change; check each tool before you pay.",
+            "We are the makers of Unclipped, so read this with that in mind. We only used facts from each tool’s own website and pricing page, read on December 3, 2026, and we list Unclipped’s limits too. We didn’t test hidden features or invent numbers. Prices and features change; check each tool before you pay.",
         ]),
         ("Comparison table", [TOOLS_TABLE]),
         ("Unclipped", [
             "Best for: clippers who go through long VODs and want to see which moments already have Twitch clips before they cut, then edit in Premiere Pro, DaVinci Resolve or CapCut on a Windows PC.",
-            ("ul", ["Shows how many Twitch clips cover each moment (minimums, Twitch only).",
+            ("ul", ["Shows how many Twitch and Kick clips cover each moment, with their views (minimums).",
                     "Voice measured separately from game noise, chat reactions in any language.",
                     "Runs locally on Windows 10/11; exports .xml, .edl and MP4 (9:16).",
-                    "Limits: Windows only, no built-in editor, captions or posting."]),
+                    "Limits: Windows only, no timeline editor, no posting."]),
             'Pricing: free version, Pro 39 € once. <a href="/#pricing">See Unclipped pricing</a>.',
         ]),
         ("StreamLadder", [
@@ -199,7 +199,7 @@ NEW.append(dict(
     faq=[
         ("Which clipping tool is the best?", "It depends on what you need. Cloud tools edit and post for you; Unclipped helps you choose moments and avoid the ones already clipped on Twitch."),
         ("Is there a free clipping tool?", "StreamLadder, Eklipse and OpusClip have free plans or a free sign-up, and Unclipped has a free version. Limits differ, so check each one."),
-        ("Which tool shows existing Twitch clips?", "Unclipped shows how many Twitch clips cover each moment. The other tools’ websites don’t mention it (checked December 2, 2026)."),
+        ("Which tool shows existing Twitch clips?", "Unclipped shows how many Twitch clips cover each moment. The other tools’ websites don’t mention it (checked December 3, 2026)."),
         ("Can I use several tools together?", "Yes. You can pick moments in Unclipped, export MP4 files, then edit or post them with another tool."),
     ],
     neighbours=["/vs/streamladder/", "/guide/"],
@@ -366,7 +366,7 @@ NEW.append(dict(
     ],
     faq=[
         ("Does Unclipped read the YouTube live chat?", "Yes, when the video has a live chat replay. Otherwise it works on the audio only."),
-        ("Does it count YouTube clips or Shorts?", "No. The clip counts only cover Twitch clips."),
+        ("Does it count YouTube clips or Shorts?", "No. Only Twitch and Kick clips are counted."),
         ("Can I analyze a video file from my PC?", "Yes. Open a video file and Unclipped analyzes its audio."),
         ("Which formats can I export?", "Premiere Pro (.xml), DaVinci Resolve (.xml or .edl) and MP4, also in vertical 9:16."),
     ],
@@ -405,7 +405,7 @@ NEW.append(dict(
             ("ul", [
                 "Use the markers to jump from moment to moment in your timeline.",
                 "Build a vertical sequence in your editor if you want a facecam-on-top layout.",
-                "Add captions in your editor: Unclipped doesn’t add them.",
+                "Captions: burn them into the MP4 with Unclipped, or edit the .srt that comes with timeline exports.",
             ]),
             'For vertical layouts, read <a href="/vertical-clips-9-16/">vertical clips in 9:16</a>.',
         ]),
@@ -428,9 +428,9 @@ NEW.append(dict(
     desc="How to turn horizontal stream moments into vertical 9:16 clips for TikTok, YouTube Shorts and Instagram Reels, from crop to captions and length.",
     h1="Vertical clips in 9:16 for TikTok, Shorts and Reels",
     intro=("Streams are horizontal (16:9) and short-form platforms are vertical (9:16), so you have to choose what stays "
-           "in the frame. The quickest way is a centered crop: Unclipped can export each moment as a vertical MP4, "
-           "centered, ready to post or to finish in your editor. For facecam layouts and captions, finish the clip in "
-           "CapCut, Premiere Pro or DaVinci Resolve."),
+           "in the frame. The quickest way is a preset: Unclipped exports each moment as a vertical MP4 for TikTok, "
+           "Shorts or Reels, and its speaker zoom can follow the face or put the facecam on top. Captions can be "
+           "burnt in too, all on your PC."),
     sections=[
         ("Three common layouts", [
             ("ul", [
@@ -461,8 +461,8 @@ NEW.append(dict(
     ],
     faq=[
         ("Does Unclipped make vertical clips?", "Yes. MP4 exports can be cropped to vertical 9:16, centered."),
-        ("Can Unclipped put the facecam on top?", "No. It exports a centered vertical crop. Build facecam layouts in your editor."),
-        ("Does Unclipped add captions?", "No. Add captions in your editor."),
+        ("Can Unclipped put the facecam on top?", "Yes. The speaker zoom has a facecam-on-top mode, with a frame you place on the facecam."),
+        ("Does Unclipped add captions?", "Yes. Auto captions are made on your PC and burnt into the MP4, in 7 styles."),
         ("How long should a vertical clip be?", "As long as the moment needs. For TikTok’s rewards program, clips must be over one minute, which the TikTok mode handles."),
     ],
     neighbours=["/twitch-clips-to-premiere-davinci/", "/clipping-for-beginners/"],
@@ -484,7 +484,7 @@ ABOUT_SECTIONS = [
             "Each signal is compared to the normal level of that stream, not to other streamers.",
         ]),
         "The moments are the places where these signals spike, and the tags show which ones did. It’s a measurement, not a verdict: you decide what makes a good clip.",
-        "Then Unclipped reads the clips created on Twitch for that VOD and matches them to each moment. The counts are minimums, because Twitch doesn’t always return every clip, and only Twitch clips are counted.",
+        "Then Unclipped reads the clips created on Twitch for that VOD and matches them to each moment. The counts are minimums, because the platforms don’t always return every clip, and only Twitch and Kick clips are counted.",
     ]),
     ("What runs where", [
         "Unclipped is a Windows 10/11 app. The analysis runs on your PC and nothing is uploaded to us. The app connects to Twitch (with your own account), Kick, YouTube, GitHub for tool updates and Freemius for the license.",
@@ -493,7 +493,7 @@ ABOUT_SECTIONS = [
         ("ul", [
             "It doesn’t run on Mac or Linux.",
             "It doesn’t see reposts on TikTok, YouTube Shorts or Reels.",
-            "It doesn’t edit, caption or post your clips.",
+            "It doesn’t post your clips, and it isn’t a timeline editor.",
             "It doesn’t promise views or earnings.",
         ]),
     ]),

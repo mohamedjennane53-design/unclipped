@@ -14,7 +14,7 @@ EXTRA["/guide/"] = [
         "This makes it easy to answer a campaign that asks for your links, and to avoid posting the same moment twice yourself.",
     ]),
     ("Clip live streams", [
-        "Some moments are worth posting while the stream is still running. Unclipped Pro has a live mode that follows up to 2 Twitch channels at once. It measures the same voice and chat signals in real time, saves each spike as an MP4 on your PC about 20 seconds after the peak, and counts the Twitch clips as viewers make them, updated every minute.",
+        "Some moments are worth posting while the stream is still running. Unclipped Pro has a live mode that follows up to 2 Twitch or Kick channels at once. It measures the same voice and chat signals in real time, saves each spike as an MP4 on your PC about 20 seconds after the peak, and counts the Twitch clips as viewers make them, updated every minute.",
         "A Windows notification tells you when a new moment is saved, and Twitch ads are never recorded into your moments. When the stream ends, you can analyze the full VOD to catch what you missed.",
         ("img", "live", "Live mode following two Twitch channels, with a saved moment and its Twitch clip count."),
     ]),
@@ -80,10 +80,10 @@ EXTRA["/kick-clipping-tool/"] = [
         ("table", ["", "Kick VOD", "Twitch VOD"], [
             ["Voice and chat signals", "Yes", "Yes"],
             ["Up to 50 moments (30 by default)", "Yes", "Yes"],
-            ["Twitch clip count per moment", "No", "Yes (minimums)"],
-            ["Hook ideas from clip titles", "No", "Yes"],
+            ["Clip count per moment", "Kick clips (Pro)", "Twitch clips (Pro, minimums)"],
+            ["Hook ideas from clip titles", "Yes", "Yes"],
             ["Exports: Premiere Pro, DaVinci Resolve, MP4, 9:16", "Yes", "Yes"],
-            ["Live mode", "No", "Yes, up to 2 channels (Pro)"],
+            ["Live mode (Pro)", "Yes", "Yes (2 channels at once, Twitch or Kick)"],
         ]),
     ]),
     ("Tips for clipping Kick streams", [
@@ -91,13 +91,13 @@ EXTRA["/kick-clipping-tool/"] = [
             "Read the streamer’s rules about clipping, and the campaign brief if you work on one.",
             "Kick chats can be fast and multilingual. Unclipped’s chat signals don’t rely on a word list, so caps, spam and the number of chatters are measured the same way in any language.",
             "Long Kick streams often have strong moments late. Look at the end of the list and the hype curve, not only the first hour.",
-            "If the streamer also streams on Twitch, compare with the Twitch VOD to see which moments already have Twitch clips.",
+            "If the streamer also streams on Twitch, analyze the Twitch VOD too: Twitch clips and Kick clips are counted separately on each platform’s VOD.",
         ]),
     ]),
     ("A workflow for multi-platform streamers", [
         ("ol", [
             "Analyze the Kick VOD to find the moments of that stream.",
-            "If the same creator streams on Twitch, analyze their Twitch VODs too: the clip counts show which of their moments are already clipped on Twitch.",
+            "If the same creator streams on Twitch, analyze their Twitch VODs too: each VOD shows the clips made on its own platform.",
             "Keep the moments that fit your campaign, trim them and export them in 9:16.",
             "Post on the platforms your campaign accepts, and keep a log of your links.",
         ]),
@@ -111,7 +111,7 @@ EXTRA["/duplicate-clips/"] = [
             ["1 to 9 Twitch clips", "A few clips exist on Twitch", "Check whether your angle or edit can be different"],
             ["10 Twitch clips or more", "The moment is clipped a lot on Twitch", "Expect it to be reposted widely; skip it or find a new angle"],
         ]),
-        "Remember that the counts are minimums and only cover Twitch.",
+        "Remember that the counts are minimums and only cover Twitch and Kick clips.",
     ]),
     ("A routine to avoid duplicates", [
         ("ol", [
@@ -200,7 +200,7 @@ ABOUT_EXTRA = [
     ("Principles", [
         ("ul", [
             "Measure, don’t promise. Unclipped shows what spiked and what’s already clipped on Twitch; it never promises views or earnings.",
-            "Say what we don’t see. Clip counts are minimums, and only Twitch clips are counted.",
+            "Say what we don’t see. Clip counts are minimums, and only Twitch and Kick clips are counted.",
             "Keep it on your PC. The analysis runs locally and nothing is uploaded to us.",
             "Pay once. Pro is a one-time payment with all v1.x updates, not a subscription.",
         ]),

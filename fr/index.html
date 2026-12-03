@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var u=navigator.userAgent||"",d=navigator.userAgentData,p=(d&&d.platform)||navigator.platform||"";if(/Android|iPhone|iPad|iPod|Mobile/i.test(u)||(d&&d.mobile)||!(/Win/i.test(p)||/Windows/i.test(u)))document.documentElement.classList.add("not-windows")})()</script>
 <title>Unclipped – Outil de clipping Twitch et Kick</title>
 <meta name="description" content="Appli Windows de clipping pour les VODs Twitch, Kick et YouTube : trouvez les moments sans clip Twitch et exportez vers Premiere, Resolve ou CapCut.">
 <link rel="canonical" href="https://getunclipped.app/fr/">
@@ -104,22 +105,22 @@
       <span class="wordmark" translate="no">UNCLIPPED</span>
     </a>
     <nav class="nav" aria-label="Main">
-      <a href="/fr/#how-it-works">Comment ça marche</a>
+      <a href="/features/">Fonctions</a>
       <a href="/fr/#pricing">Prix</a>
-      <a href="/fr/guide-clipping/">Guide du clipping</a>
+      <a href="/fr/guide-clipping/">Guides</a>
       <a href="/fr/#faq">FAQ</a>
-      <a href="/" hreflang="en" lang="en">English</a>
-      <a class="btn btn-primary" href="https://github.com/mohamedjennane53-design/unclipped/releases/latest/download/Unclipped-Setup.exe">Télécharger gratuitement pour Windows</a>
+      
+      <a class="btn btn-primary nav-download" href="/#download" data-track="nav-download">Télécharger</a>
     </nav>
     <details class="menu">
       <summary>Menu</summary>
       <nav class="menu-panel" aria-label="Main">
-        <a href="/fr/#how-it-works">Comment ça marche</a>
+        <a href="/features/">Fonctions</a>
         <a href="/fr/#pricing">Prix</a>
-        <a href="/fr/guide-clipping/">Guide du clipping</a>
+        <a href="/fr/guide-clipping/">Guides</a>
         <a href="/fr/#faq">FAQ</a>
-        <a href="/" hreflang="en" lang="en">English</a>
-        <a href="https://checkout.freemius.com/product/45672/plan/80470/?pricing_id=121643">Passer Pro — 39 €</a>
+        
+        <a href="https://checkout.freemius.com/product/45672/plan/80470/?pricing_id=121643">Passer Pro — 39 € une fois</a>
       </nav>
     </details>
   </div>
@@ -131,17 +132,23 @@
       <h1 id="hero-title">Trouvez les moments de stream sans clip Twitch.</h1>
       <div class="hero-body">
         <p>Moins de doublons, plus de vues. Unclipped repère les pics de voix et de chat dans une VOD et montre lesquels ont déjà des clips Twitch.</p>
-        <div class="hero-actions">
-          <div class="cta-main">
-            <a class="btn btn-primary" href="https://github.com/mohamedjennane53-design/unclipped/releases/latest/download/Unclipped-Setup.exe">Télécharger gratuitement pour Windows</a>
-            <p class="cta-note">Windows 10/11 · Version gratuite, sans compte.</p>
-            <p class="cta-note cta-small">Windows peut afficher un avertissement SmartScreen car l’appli est récente. Cliquez sur « Informations complémentaires » puis « Exécuter quand même ».</p>
+        <div class="cta">
+      <div class="cta-buttons">
+        <a class="btn btn-primary cta-win" href="https://github.com/mohamedjennane53-design/unclipped/releases/latest/download/Unclipped-Setup.exe" data-track="download">Télécharger gratuitement pour Windows</a>
+        <div class="cta-other">
+          <p class="cta-other-text">Unclipped fonctionne sous Windows. Recevez le lien sur votre PC :</p>
+          <div class="cta-other-buttons">
+            <button class="btn btn-primary copy-link" type="button" data-link="https://getunclipped.app" data-done="Lien copié">Copier le lien</button>
+            <a class="btn btn-secondary" href="mailto:?subject=Unclipped%20%E2%80%93%20download%20on%20my%20PC&body=Unclipped%20for%20Windows%3A%20https%3A%2F%2Fgetunclipped.app">Me l’envoyer par e-mail</a>
           </div>
-          <div class="cta-main">
-            <a class="btn btn-secondary" href="https://checkout.freemius.com/product/45672/plan/80470/?pricing_id=121643">Passer Pro — 39 €</a>
-            <p class="cta-note">Remboursement sous 14 jours.</p>
-          </div>
+          <p class="copy-status" role="status" aria-live="polite"></p>
         </div>
+        <a class="btn btn-secondary" href="https://checkout.freemius.com/product/45672/plan/80470/?pricing_id=121643" data-track="get-pro">Passer Pro — 39 € une fois</a>
+      </div>
+      <p class="cta-note">Windows 10/11 · 100 % local · sans compte · ~130 MB · version gratuite</p>
+      <p class="cta-note cta-small cta-win-note">Premier lancement : si Windows affiche SmartScreen, cliquez sur Informations complémentaires, puis Exécuter quand même.</p>
+      <p class="cta-note cta-small cta-other-note">Vous pouvez acheter sur votre téléphone et installer plus tard sur votre PC.</p>
+    </div>
       </div>
       <figure class="hero-video">
         <video class="hero-loop" autoplay muted loop playsinline preload="metadata" width="1280" height="720"
@@ -175,11 +182,11 @@
       </div>
       <ol class="steps">
         <li class="step"><span class="step-n" aria-hidden="true">1</span><div><h3>Collez un lien de stream</h3><p>Copiez le lien d’une VOD Twitch, Kick ou YouTube et collez-le. Unclipped lit l’audio du stream et le replay du chat. Vous pouvez aussi ouvrir un fichier vidéo de votre PC.</p></div>
-          <figure class="shot"><picture><source srcset="/assets/img/unclipped-paste-vod-link.webp" type="image/webp"><img src="/assets/img/unclipped-paste-vod-link.png" width="1400" height="338" loading="lazy" decoding="async" alt="The Unclipped home screen: a VOD or Live switch, a field to paste a VOD link and a Find moments button."></picture></figure></li>
+          <figure class="shot"><picture><source srcset="/assets/img/unclipped-paste-vod-link-v12.webp" type="image/webp"><img src="/assets/img/unclipped-paste-vod-link-v12.png" width="1400" height="325" loading="lazy" decoding="async" alt="The Unclipped home screen: a VOD or Live switch, a field to paste a Twitch, Kick or YouTube VOD link, Find moments and Add to queue."></picture></figure></li>
         <li class="step step-pick"><span class="step-n" aria-hidden="true">2</span><div><h3>Choisissez vos moments</h3><p>Jusqu’à 50 moments par analyse (30 par défaut). Chacun dit pourquoi il est remonté et quels signaux ont réagi, avec une miniature et un numéro qui ne change pas.</p><p>Cliquez sur un moment pour le prévisualiser, recadrez son début et sa fin, gardez-le ou passez. Le clavier marche aussi.</p></div>
           <figure class="shot"><picture><source srcset="/assets/img/unclipped-moments-list.webp" type="image/webp"><img src="/assets/img/unclipped-moments-list.png" width="829" height="1100" loading="lazy" decoding="async" alt="The Unclipped list of moments: #1 at 1:52:52 with 7 Twitch clips, #2 at 1:55:47 with 2 Twitch clips, #3 at 4:07:14 marked No Twitch clips yet, each with the reason it came up and signal tags."></picture></figure></li>
         <li class="step step-export"><span class="step-n" aria-hidden="true">3</span><div><h3>Exportez vers votre logiciel</h3><p>Exportez les moments gardés en timeline Premiere Pro ou DaVinci Resolve, ou en fichiers MP4 pour CapCut et tout autre logiciel, en vertical 9:16 si besoin.</p></div>
-          <figure class="shot"><picture><source srcset="/assets/img/unclipped-export-panel.webp" type="image/webp"><img src="/assets/img/unclipped-export-panel.png" width="829" height="313" loading="lazy" decoding="async" alt="The Unclipped export panel: MP4 clips for CapCut or any editor, a Vertical 9:16 checkbox and an Export button."></picture></figure></li>
+          <figure class="shot"><picture><source srcset="/assets/img/unclipped-export-options.webp" type="image/webp"><img src="/assets/img/unclipped-export-options.png" width="842" height="1187" loading="lazy" decoding="async" alt="The export panel: MP4 clips with the TikTok preset, Smart trim, split screen, auto captions, speaker zoom, Normalize audio (−14 LUFS), Remove silences, Show chat on clip, Add my handle and Export cover images."></picture></figure></li>
       </ol>
     </div>
   </section>
@@ -194,7 +201,7 @@
         <dt>La voix du streamer, pas le jeu</dt><dd><p>La voix est séparée des bruits du jeu comme les explosions et les tirs : une fusillade seule ne compte pas comme une réaction.</p></dd>
         <dt>Les réactions du chat, dans toutes les langues</dt><dd><p>Messages en majuscules, même message recopié, nombre de personnes qui écrivent en même temps, mots qui explosent. Pas de liste de mots : ça marche dans toutes les langues.</p></dd>
         <dt>Comparé à ce stream uniquement</dt><dd><p>Chaque signal est comparé au niveau normal du stream analysé, pas aux autres streamers.</p></dd>
-        <dt>Les clips Twitch existants</dt><dd><p>Chaque moment affiche combien de clips Twitch le couvrent. Ce sont des minimums, et seuls les clips Twitch sont comptés : TikTok, YouTube Shorts et les autres reposts ne sont pas vus.</p></dd>
+        <dt>Les clips Twitch existants</dt><dd><p>Chaque moment affiche combien de clips Twitch le couvrent. Ce sont des minimums, et seuls les clips Twitch et Kick sont comptés : TikTok, YouTube Shorts et les autres reposts ne sont pas vus.</p></dd>
       </dl>
     </div>
   </section>
@@ -204,7 +211,7 @@
       <div class="live-card">
         <p class="pro-badge">Pro</p>
         <h2 id="live-title">Mode Live</h2>
-        <p class="live-lead">Suivez jusqu’à 2 chaînes Twitch en direct et récupérez les pics pendant que le stream tourne.</p>
+        <p class="live-lead">Suivez jusqu’à 2 chaînes Twitch ou Kick en direct et récupérez les pics pendant que le stream tourne.</p>
         <ul class="facts">
           <li><strong>Enregistré en MP4</strong> sur votre PC environ 20 secondes après le pic.</li>
           <li><strong>Clips Twitch comptés</strong> au fil du live, mis à jour chaque minute.</li>
@@ -229,10 +236,13 @@
               <tr><th scope="row">Prix</th><td><span class="price">0 €</span></td><td class="col-pro"><span class="price">39 €</span><span class="price-was">39 € une seule fois. TVA ajoutée au paiement selon le pays.</span><span class="price-was">Licence à vie avec toutes les mises à jour v1.x.</span><span class="price-was">Fonctionne sur 2 PC.</span></td></tr>
               <tr><th scope="row">Analyses de VOD</th><td>1 par semaine (la première entièrement débloquée)</td><td class="col-pro">Illimitées</td></tr>
               <tr><th scope="row">Moments</th><td>10 moments débloqués sur 20</td><td class="col-pro">Jusqu’à 50 par analyse (30 par défaut)</td></tr>
-              <tr><th scope="row">Statut des clips Twitch</th><td>Compteur : combien de moments n’ont pas de clip Twitch, sans dire lesquels</td><td class="col-pro">Sur chaque moment</td></tr>
+              <tr><th scope="row">Clips Twitch et Kick existants</th><td>Compteur : combien de moments n’ont pas de clip, sans dire lesquels</td><td class="col-pro">Sur chaque moment, avec les vues</td></tr>
+              <tr><th scope="row">Sous-titres auto, zoom sur le visage, son −14 LUFS</th><td>Inclus</td><td class="col-pro">Inclus</td></tr>
+              <tr><th scope="row">Chat incrusté, coupe intelligente, suppression des blancs, @pseudo, couvertures</th><td><span class="no" aria-hidden="true">—</span><span class="sr-only">Non inclus</span></td><td class="col-pro">Inclus</td></tr>
+              <tr><th scope="row">File d’attente, notifications Discord</th><td><span class="no" aria-hidden="true">—</span><span class="sr-only">Non inclus</span></td><td class="col-pro">Inclus</td></tr>
               <tr><th scope="row">Idées d’accroche</th><td><span class="no" aria-hidden="true">—</span><span class="sr-only">Non inclus</span></td><td class="col-pro">Incluses</td></tr>
               <tr><th scope="row">Exports</th><td>3 clips MP4 par VOD en 720p</td><td class="col-pro">Tous : Premiere Pro, DaVinci Resolve, MP4 en 1080p et 9:16, mode TikTok 61 s</td></tr>
-              <tr><th scope="row">Mode Live</th><td><span class="no" aria-hidden="true">—</span><span class="sr-only">Non inclus</span></td><td class="col-pro">2 chaînes à la fois</td></tr>
+              <tr><th scope="row">Mode Live</th><td><span class="no" aria-hidden="true">—</span><span class="sr-only">Non inclus</span></td><td class="col-pro">2 chaînes Twitch ou Kick à la fois</td></tr>
               <tr><th scope="row">PC</th><td>1</td><td class="col-pro">2</td></tr>
             </tbody>
           </table>
@@ -256,24 +266,30 @@
     <div class="wrap">
       <h2 id="download-title">Essayez-le sur votre prochaine VOD</h2>
       <p>Commencez avec la version gratuite. Votre première analyse est entièrement débloquée.</p>
-      <div class="hero-actions">
-          <div class="cta-main">
-            <a class="btn btn-primary" href="https://github.com/mohamedjennane53-design/unclipped/releases/latest/download/Unclipped-Setup.exe">Télécharger gratuitement pour Windows</a>
-            <p class="cta-note">Windows 10/11 · Version gratuite, sans compte.</p>
-            <p class="cta-note cta-small">Windows peut afficher un avertissement SmartScreen car l’appli est récente. Cliquez sur « Informations complémentaires » puis « Exécuter quand même ».</p>
+      <div class="cta">
+      <div class="cta-buttons">
+        <a class="btn btn-primary cta-win" href="https://github.com/mohamedjennane53-design/unclipped/releases/latest/download/Unclipped-Setup.exe" data-track="download">Télécharger gratuitement pour Windows</a>
+        <div class="cta-other">
+          <p class="cta-other-text">Unclipped fonctionne sous Windows. Recevez le lien sur votre PC :</p>
+          <div class="cta-other-buttons">
+            <button class="btn btn-primary copy-link" type="button" data-link="https://getunclipped.app" data-done="Lien copié">Copier le lien</button>
+            <a class="btn btn-secondary" href="mailto:?subject=Unclipped%20%E2%80%93%20download%20on%20my%20PC&body=Unclipped%20for%20Windows%3A%20https%3A%2F%2Fgetunclipped.app">Me l’envoyer par e-mail</a>
           </div>
-          <div class="cta-main">
-            <a class="btn btn-secondary" href="https://checkout.freemius.com/product/45672/plan/80470/?pricing_id=121643">Passer Pro — 39 €</a>
-            <p class="cta-note">Remboursement sous 14 jours.</p>
-          </div>
+          <p class="copy-status" role="status" aria-live="polite"></p>
+        </div>
+        <a class="btn btn-secondary" href="https://checkout.freemius.com/product/45672/plan/80470/?pricing_id=121643" data-track="get-pro">Passer Pro — 39 € une fois</a>
       </div>
+      <p class="cta-note">Windows 10/11 · 100 % local · sans compte · ~130 MB · version gratuite</p>
+      <p class="cta-note cta-small cta-win-note">Premier lancement : si Windows affiche SmartScreen, cliquez sur Informations complémentaires, puis Exécuter quand même.</p>
+      <p class="cta-note cta-small cta-other-note">Vous pouvez acheter sur votre téléphone et installer plus tard sur votre PC.</p>
+    </div>
       <p><a href="/fr/gagner-argent-clipping/">Comment gagner de l’argent avec le clipping</a></p>
     </div>
   </section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <nav class="footer-cols" aria-label="Footer"><div lang="en"><h2 class="footer-title">Unclipped</h2><ul class="footer-list"><li><a href="/">Home</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/about/">About</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/fr/">Français</a></li></ul></div><div lang="en"><h2 class="footer-title">Guides</h2><ul class="footer-list"><li><a href="/guide/">Clipping guide</a></li><li><a href="/twitch-vod-highlight-finder/">Finding moments in a Twitch VOD</a></li><li><a href="/kick-clipping-tool/">Clipping Kick VODs</a></li><li><a href="/duplicate-clips/">Duplicate clips</a></li><li><a href="/whop-clipping-tool/">Whop and Content Rewards clipping</a></li><li><a href="/gta-6-clipping/">Clipping GTA 6 streams</a></li><li><a href="/clipping-for-beginners/">Clipping for beginners</a></li><li><a href="/make-money-clipping/">Making money clipping</a></li><li><a href="/youtube-vod-clipping/">Clipping YouTube VODs</a></li><li><a href="/twitch-clips-to-premiere-davinci/">Export to Premiere Pro and DaVinci Resolve</a></li><li><a href="/vertical-clips-9-16/">Vertical clips in 9:16</a></li></ul></div><div lang="en"><h2 class="footer-title">Compare</h2><ul class="footer-list"><li><a href="/best-clipping-tools/">Best clipping tools</a></li><li><a href="/vs/streamladder/">Unclipped vs StreamLadder</a></li><li><a href="/vs/eklipse/">Unclipped vs Eklipse</a></li><li><a href="/vs/opusclip/">Unclipped vs OpusClip</a></li></ul></div><div lang="en"><h2 class="footer-title">Legal</h2><ul class="footer-list"><li><a href="/terms.html">Terms</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/refund.html">Refunds</a></li><li><a href="/legal.html">Legal notice</a></li></ul></div><div><h2 class="footer-title">En français</h2><ul class="footer-list"><li><a href="/fr/">Accueil</a></li><li><a href="/fr/guide-clipping/">Guide du clipping</a></li><li><a href="/fr/gagner-argent-clipping/">Gagner de l’argent avec le clipping</a></li></ul></div></nav>
+    <nav class="footer-cols" aria-label="Footer"><div lang="en"><h2 class="footer-title">Unclipped</h2><ul class="footer-list"><li><a href="/">Home</a></li><li><a href="/features/">Features</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/about/">About</a></li><li><a href="/changelog/">Changelog</a></li></ul></div><div lang="en"><h2 class="footer-title">Guides</h2><ul class="footer-list"><li><a href="/guide/">Clipping guide</a></li><li><a href="/twitch-vod-highlight-finder/">Finding moments in a Twitch VOD</a></li><li><a href="/kick-clipping-tool/">Clipping Kick VODs</a></li><li><a href="/duplicate-clips/">Duplicate clips</a></li><li><a href="/whop-clipping-tool/">Whop and Content Rewards clipping</a></li><li><a href="/gta-6-clipping/">Clipping GTA 6 streams</a></li><li><a href="/clipping-for-beginners/">Clipping for beginners</a></li><li><a href="/make-money-clipping/">Making money clipping</a></li><li><a href="/youtube-vod-clipping/">Clipping YouTube VODs</a></li><li><a href="/twitch-clips-to-premiere-davinci/">Export to Premiere Pro and DaVinci Resolve</a></li><li><a href="/vertical-clips-9-16/">Vertical clips in 9:16</a></li><li><a href="/guide/discord-notifications/">Discord notifications</a></li></ul></div><div lang="en"><h2 class="footer-title">Compare</h2><ul class="footer-list"><li><a href="/best-clipping-tools/">Best clipping tools</a></li><li><a href="/vs/streamladder/">Unclipped vs StreamLadder</a></li><li><a href="/vs/eklipse/">Unclipped vs Eklipse</a></li><li><a href="/vs/opusclip/">Unclipped vs OpusClip</a></li><li><a href="/vs/clips-kitty/">Unclipped vs Clips Kitty</a></li></ul></div><div lang="en"><h2 class="footer-title">Legal</h2><ul class="footer-list"><li><a href="/terms.html">Terms</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/refund.html">Refunds</a></li><li><a href="/legal.html">Legal notice</a></li></ul></div><div><h2 class="footer-title">En français</h2><ul class="footer-list"><li><a href="/fr/">Accueil</a></li><li><a href="/fr/guide-clipping/">Guide du clipping</a></li><li><a href="/fr/gagner-argent-clipping/">Gagner de l’argent avec le clipping</a></li></ul></div></nav>
     <div class="footer-grid" lang="en">
       <p><a href="mailto:unclippedsupport@gmail.com">Support: unclippedsupport@gmail.com</a></p>
       <p>© 2026 Unclipped</p>

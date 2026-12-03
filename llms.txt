@@ -5,12 +5,30 @@
 ## Who it is for
 Clippers (including clippers on paid clipping campaigns) and streamers who clip their own streams.
 
-## What it does
-- Analyzes Twitch, Kick and YouTube VODs, or a video file on the PC.
-- Finds voice and chat spikes; up to 50 moments per analysis (30 by default).
-- Shows how many Twitch clips cover each moment (minimums, Twitch clips only).
-- Exports to Premiere Pro (.xml), DaVinci Resolve (.xml or .edl) and MP4 (vertical 9:16 possible); TikTok mode with clips of 61 seconds or more.
-- Live mode (Pro): follows up to 2 Twitch channels at once.
+## Features (version 1.2.0; Free = in the free version, Pro = Pro only)
+- Voice and chat detection (Free): Finds the spikes in the streamer’s voice and in chat reactions.
+- Up to 50 moments per analysis (Free: 10 of 20 unlocked; Pro: Up to 50 (30 by default)): Choose 10, 20, 30 or 50 moments per VOD.
+- Chat search (Free): Type a word, an emote or a “quoted phrase” and see when the chat said it.
+- VOD queue (Pro): Paste several links: the VODs are analyzed one after the other.
+- Existing Twitch and Kick clips (Free: Counter only; Pro: On every moment): Each moment shows how many Twitch or Kick clips already cover it.
+- Views of existing clips (Pro): Hover a clip count to see the total views; click it to open the most viewed clip.
+- Only unclipped filter and hook ideas (Pro): Hide the moments that already have clips; read the title of the most viewed clip as a hook idea.
+- Export history (Free): Moments you already exported show an “Exported” badge.
+- Auto captions (Free): Speech recognized on your PC, burnt into the MP4 in 7 styles.
+- Speaker zoom and face tracking (Free): 5 modes: follow face, punch-in on voice, zoom on key words, slow push-in, facecam on top.
+- Split screen with a background video (Free: 720p; Pro: 1080p): Put the clip over a background video: your own file or one of the built-in loops.
+- Chat on the clip (Pro): The real chat messages scroll on the clip at their own times.
+- Smart trim (Pro): Starts the clip at the start of a sentence just before the action and ends it at the end of a sentence.
+- Remove silences (Pro): Jump cuts in the silent parts, never during a chat burst or the peak.
+- Your @handle on the clips (Pro): Your handle drawn top left, top centre or bottom centre.
+- Cover images (Pro): 3 JPG covers next to each MP4, with an optional title.
+- Premiere Pro and DaVinci Resolve timelines (Pro): An .xml for Premiere Pro, an .xml or .edl for DaVinci Resolve, with one marker per moment.
+- MP4 clips (Free: 3 per VOD, 720p; Pro: Unlimited, 1080p): One MP4 per moment, for CapCut or any editor.
+- TikTok, Shorts and Reels presets (Free: 720×1280; Pro: 1080×1920): 9:16 H.264 + AAC, 30 or 60 fps like the stream.
+- TikTok 61-second mode (Pro): Every moment becomes 61 seconds or longer.
+- Audio normalized to −14 LUFS (Free): Every MP4 clip is brought to −14 LUFS, on by default.
+- Live mode, 2 channels (Pro): Follow up to 2 Twitch or Kick channels at once.
+- Discord notifications (Pro): A message on your own Discord when a moment is saved or an analysis is done.
 
 ## Pricing
 - Free: 1 analysis per week (the first one fully unlocked), 10 of 20 moments unlocked, 3 MP4 clips per VOD in 720p.
@@ -18,14 +36,18 @@ Clippers (including clippers on paid clipping campaigns) and streamers who clip 
 
 ## What it does not do
 - No Mac or Linux version (Windows 10/11 only).
-- Only counts Twitch clips: reposts on TikTok, YouTube Shorts or other platforms are not seen, and counts are minimums.
+- Only counts Twitch and Kick clips: reposts on TikTok, YouTube Shorts or other platforms are not seen, and counts are minimums.
 - Does not upload anything: the analysis runs on the user's PC.
-- Does not edit, caption or post clips, and does not promise views or earnings.
+- Does not post clips, is not a timeline editor, and does not promise views or earnings.
+- No GPU needed; auto captions download a ~480 MB speech model once.
 
 ## Main pages
 - [Home](https://getunclipped.app/)
+- [Features](https://getunclipped.app/features/)
+- [Pricing](https://getunclipped.app/pricing/)
 - [About](https://getunclipped.app/about/)
 - [Changelog](https://getunclipped.app/changelog/)
+- [Discord notifications setup](https://getunclipped.app/guide/discord-notifications/)
 - [The complete guide to clipping streams in 2026](https://getunclipped.app/guide/)
 
 ## Guides
@@ -45,6 +67,7 @@ Clippers (including clippers on paid clipping campaigns) and streamers who clip 
 - [Unclipped vs StreamLadder](https://getunclipped.app/vs/streamladder/)
 - [Unclipped vs Eklipse](https://getunclipped.app/vs/eklipse/)
 - [Unclipped vs OpusClip](https://getunclipped.app/vs/opusclip/)
+- [Unclipped vs Clips Kitty](https://getunclipped.app/vs/clips-kitty/)
 
 ## In French
 - [Accueil](https://getunclipped.app/fr/)

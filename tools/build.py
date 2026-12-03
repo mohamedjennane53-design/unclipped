@@ -18,6 +18,11 @@ from content_fr import FR_GUIDE, FR_HOME_FAQ, FR_MONEY  # noqa: E402
 from content_guides import GUIDE, TOPICS  # noqa: E402
 from content_more import ABOUT_SECTIONS, NEW, VS  # noqa: E402
 from content_extra import ABOUT_EXTRA, EXTRA, VS_EXTRA  # noqa: E402
+from content_more import CHECKED, COMPETITORS, vs_page  # noqa: E402
+import build_v12  # noqa: E402
+
+VS.append(build_v12.clips_kitty_page(None, vs_page, COMPETITORS, CHECKED))
+DISCORD = build_v12.discord_page(None)
 
 for _p in [GUIDE] + TOPICS:  # extra sections go before the last section of each page
     _p["sections"][-1:-1] = EXTRA.get(_p["path"], [])
@@ -38,7 +43,7 @@ PUBLISHED = "2026-12-02"
 
 ROOT = Path(__file__).resolve().parent.parent
 
-IMG = {
+IMG = {  # see also build_v12.IMG_V12 (1.2.0 screenshots), merged below
     "moments": ("unclipped-moments-list", 829, 1100,
                 "The Unclipped list of moments: #1 at 1:52:52 with 7 Twitch clips, #2 at 1:55:47 with 2 Twitch clips, "
                 "#3 at 4:07:14 marked No Twitch clips yet, each with the reason it came up and signal tags."),
@@ -54,13 +59,15 @@ IMG = {
              "with 6 Twitch clips."),
 }
 
+IMG.update(build_v12.IMG_V12)
+
 T = {  # interface words
-    "en": dict(home="Home", guide="Clipping guide", how="How it works", pricing="Pricing", faq="FAQ",
-               download="Download free for Windows", pro="Get Pro — 39 €", menu="Menu", skip="Skip to content",
+    "en": dict(features="Features", guides="Guides", home="Home", guide="Clipping guide", how="How it works", pricing="Pricing", faq="FAQ",
+               download="Download free for Windows", download_short="Download", pro="Get Pro — 39 € once", menu="Menu", skip="Skip to content",
                updated="Last updated", by="By", contents="Contents", questions="Questions", related="Related pages",
                homepage="Unclipped home page", home_path="/"),
-    "fr": dict(home="Accueil", guide="Guide du clipping", how="Comment ça marche", pricing="Prix", faq="FAQ",
-               download="Télécharger gratuitement pour Windows", pro="Passer Pro — 39 €", menu="Menu",
+    "fr": dict(features="Fonctions", guides="Guides", home="Accueil", guide="Guide du clipping", how="Comment ça marche", pricing="Prix", faq="FAQ",
+               download="Télécharger gratuitement pour Windows", download_short="Télécharger", pro="Passer Pro — 39 € une fois", menu="Menu",
                skip="Aller au contenu", updated="Mis à jour le", by="Par", contents="Sommaire",
                questions="Questions", related="Pages liées", homepage="Accueil d’Unclipped en français", home_path="/fr/"),
 }
@@ -102,9 +109,9 @@ def header(lang="en") -> str:
     t = T[lang]
     hp = t["home_path"]
     guide = "/guide/" if lang == "en" else "/fr/guide-clipping/"
-    nav = [(hp + "#how-it-works", t["how"]), (hp + "#pricing", t["pricing"]), (guide, t["guide"]), (hp + "#faq", t["faq"])]
-    switch = ('<a href="/fr/" hreflang="fr" lang="fr">Français</a>' if lang == "en"
-              else '<a href="/" hreflang="en" lang="en">English</a>')
+    nav = [("/features/", t["features"]), ("/pricing/" if lang == "en" else hp + "#pricing", t["pricing"]),
+           (guide, t["guides"]), (hp + "#faq", t["faq"])]
+    switch = ""
     links = "\n".join(f'      <a href="{h}">{x}</a>' for h, x in nav)
     menu = "\n".join(f'        <a href="{h}">{x}</a>' for h, x in nav)
     return f'''<a class="skip" href="#main">{t["skip"]}</a>
@@ -117,7 +124,7 @@ def header(lang="en") -> str:
     <nav class="nav" aria-label="Main">
 {links}
       {switch}
-      <a class="btn btn-primary" href="{DOWNLOAD_URL}">{t["download"]}</a>
+      <a class="btn btn-primary nav-download" href="/#download" data-track="nav-download">{t["download_short"]}</a>
     </nav>
     <details class="menu">
       <summary>{t["menu"]}</summary>
@@ -148,6 +155,7 @@ def head(title, desc, path, jsonld, lang="en", alternates=None, og_type="article
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){{var u=navigator.userAgent||"",d=navigator.userAgentData,p=(d&&d.platform)||navigator.platform||"";if(/Android|iPhone|iPad|iPod|Mobile/i.test(u)||(d&&d.mobile)||!(/Win/i.test(p)||/Windows/i.test(u)))document.documentElement.classList.add("not-windows")}})()</script>
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url}">
@@ -241,11 +249,7 @@ def byline(lang, author=True) -> str:
 
 
 def cta(lang) -> str:
-    t = T[lang]
-    return f'''<div class="doc-cta">
-      <a class="btn btn-primary" href="{DOWNLOAD_URL}">{t["download"]}</a>
-      <a class="btn btn-secondary" href="{t["home_path"]}">{esc(t["homepage"])}</a>
-    </div>'''
+    return build_v12.cta_block(sys.modules[__name__], lang)
 
 
 ALL = {}  # path -> short label, for related links
@@ -326,6 +330,20 @@ def about_page():
 CHANGELOG = dict(path="/changelog/", title="Unclipped changelog: versions and release dates",
                  desc="Every Unclipped release for Windows 10 and 11, newest first, with its release date and what changed in it. Updated at each new version.")
 RELEASES = [  # newest first: (version, ISO date, readable date, [changes])
+    ("1.2.0", "2026-12-03", "December 3, 2026", [
+        "Search chat: type a word, an emote or a quoted phrase to see when the chat said it, and add a peak as a moment.",
+        "Export history: an Exported badge on moments you already exported, a warning before exporting them again, and a list of every export.",
+        "Cover images (Pro): 3 JPG covers next to each MP4, with an optional title.",
+        "Smart trim (Pro): clips start at the start of a sentence just before the action and end at the end of a sentence.",
+        "Remove silences (Pro, MP4): jump cuts in the silent parts, never during a chat burst or the peak.",
+        "Show chat on clip (Pro, MP4): the real chat messages scroll on the clip, with Twitch, 7TV, BTTV and FFZ emotes on Twitch VODs.",
+        "Discord notifications (Pro): a message on your own Discord when the live mode saves a moment or an analysis is done.",
+        "VOD queue (Pro): analyze several VODs one after the other, with optional auto-export and sleep or shut down at the end.",
+        "Clip views: hover a clip count to see the total views, click it to open the most viewed clip; Kick clip counts kept for 24 hours.",
+        "Includes 1.1.0: audio normalized to −14 LUFS, TikTok, Shorts and Reels presets, your handle on the clips (Pro) and clearer error messages.",
+        "Faster Twitch downloads: a 4-hour VOD’s audio in 85 s instead of 286 s on our test, and faster exports.",
+        "Fixes: readable buttons in Windows dialogs, the number box arrow, and Kick VODs after Kick changed its video links.",
+    ]),
     ("1.0.1", "2026-12-02", "December 2, 2026", ["Sharper MP4 exports: finer H.264 encode, and 9:16 clips are now 1080×1920.",
                                                  "Windows 10/11, 64-bit. A SHA-256 checksum is published with the installer."]),
     ("1.0.0", "2026-12-02", "December 2, 2026", ["First release."]),
@@ -366,15 +384,7 @@ def fr_home():
     faq = "".join(f"<details><summary>{esc(q)}</summary><div><p>{esc(a)}</p></div></details>" for q, a in FR_HOME_FAQ)
     NO = '<span class="no" aria-hidden="true">—</span><span class="sr-only">Non inclus</span>'
     smart = "Windows peut afficher un avertissement SmartScreen car l’appli est récente. Cliquez sur « Informations complémentaires » puis « Exécuter quand même »."
-    dl = f'''<div class="cta-main">
-            <a class="btn btn-primary" href="{DOWNLOAD_URL}">{t["download"]}</a>
-            <p class="cta-note">Windows 10/11 · Version gratuite, sans compte.</p>
-            <p class="cta-note cta-small">{smart}</p>
-          </div>
-          <div class="cta-main">
-            <a class="btn btn-secondary" href="{CHECKOUT_URL}">{t["pro"]}</a>
-            <p class="cta-note">Remboursement sous 14 jours.</p>
-          </div>'''
+    dl = build_v12.cta_block(sys.modules[__name__], "fr")
     body = f'''{header("fr")}
 <main id="main">
   <section class="hero" aria-labelledby="hero-title">
@@ -383,9 +393,7 @@ def fr_home():
       <h1 id="hero-title">Trouvez les moments de stream sans clip Twitch.</h1>
       <div class="hero-body">
         <p>Moins de doublons, plus de vues. Unclipped repère les pics de voix et de chat dans une VOD et montre lesquels ont déjà des clips Twitch.</p>
-        <div class="hero-actions">
-          {dl}
-        </div>
+        {dl}
       </div>
       <figure class="hero-video">
         <video class="hero-loop" autoplay muted loop playsinline preload="metadata" width="1280" height="720"
@@ -438,7 +446,7 @@ def fr_home():
         <dt>La voix du streamer, pas le jeu</dt><dd><p>La voix est séparée des bruits du jeu comme les explosions et les tirs : une fusillade seule ne compte pas comme une réaction.</p></dd>
         <dt>Les réactions du chat, dans toutes les langues</dt><dd><p>Messages en majuscules, même message recopié, nombre de personnes qui écrivent en même temps, mots qui explosent. Pas de liste de mots : ça marche dans toutes les langues.</p></dd>
         <dt>Comparé à ce stream uniquement</dt><dd><p>Chaque signal est comparé au niveau normal du stream analysé, pas aux autres streamers.</p></dd>
-        <dt>Les clips Twitch existants</dt><dd><p>Chaque moment affiche combien de clips Twitch le couvrent. Ce sont des minimums, et seuls les clips Twitch sont comptés : TikTok, YouTube Shorts et les autres reposts ne sont pas vus.</p></dd>
+        <dt>Les clips Twitch existants</dt><dd><p>Chaque moment affiche combien de clips Twitch le couvrent. Ce sont des minimums, et seuls les clips Twitch et Kick sont comptés : TikTok, YouTube Shorts et les autres reposts ne sont pas vus.</p></dd>
       </dl>
     </div>
   </section>
@@ -448,7 +456,7 @@ def fr_home():
       <div class="live-card">
         <p class="pro-badge">Pro</p>
         <h2 id="live-title">Mode Live</h2>
-        <p class="live-lead">Suivez jusqu’à 2 chaînes Twitch en direct et récupérez les pics pendant que le stream tourne.</p>
+        <p class="live-lead">Suivez jusqu’à 2 chaînes Twitch ou Kick en direct et récupérez les pics pendant que le stream tourne.</p>
         <ul class="facts">
           <li><strong>Enregistré en MP4</strong> sur votre PC environ 20 secondes après le pic.</li>
           <li><strong>Clips Twitch comptés</strong> au fil du live, mis à jour chaque minute.</li>
@@ -473,10 +481,13 @@ def fr_home():
               <tr><th scope="row">Prix</th><td><span class="price">0 €</span></td><td class="col-pro"><span class="price">39 €</span><span class="price-was">39 € une seule fois. TVA ajoutée au paiement selon le pays.</span><span class="price-was">Licence à vie avec toutes les mises à jour v1.x.</span><span class="price-was">Fonctionne sur 2 PC.</span></td></tr>
               <tr><th scope="row">Analyses de VOD</th><td>1 par semaine (la première entièrement débloquée)</td><td class="col-pro">Illimitées</td></tr>
               <tr><th scope="row">Moments</th><td>10 moments débloqués sur 20</td><td class="col-pro">Jusqu’à 50 par analyse (30 par défaut)</td></tr>
-              <tr><th scope="row">Statut des clips Twitch</th><td>Compteur : combien de moments n’ont pas de clip Twitch, sans dire lesquels</td><td class="col-pro">Sur chaque moment</td></tr>
+              <tr><th scope="row">Clips Twitch et Kick existants</th><td>Compteur : combien de moments n’ont pas de clip, sans dire lesquels</td><td class="col-pro">Sur chaque moment, avec les vues</td></tr>
+              <tr><th scope="row">Sous-titres auto, zoom sur le visage, son −14 LUFS</th><td>Inclus</td><td class="col-pro">Inclus</td></tr>
+              <tr><th scope="row">Chat incrusté, coupe intelligente, suppression des blancs, @pseudo, couvertures</th><td>{NO}</td><td class="col-pro">Inclus</td></tr>
+              <tr><th scope="row">File d’attente, notifications Discord</th><td>{NO}</td><td class="col-pro">Inclus</td></tr>
               <tr><th scope="row">Idées d’accroche</th><td>{NO}</td><td class="col-pro">Incluses</td></tr>
               <tr><th scope="row">Exports</th><td>3 clips MP4 par VOD en 720p</td><td class="col-pro">Tous : Premiere Pro, DaVinci Resolve, MP4 en 1080p et 9:16, mode TikTok 61 s</td></tr>
-              <tr><th scope="row">Mode Live</th><td>{NO}</td><td class="col-pro">2 chaînes à la fois</td></tr>
+              <tr><th scope="row">Mode Live</th><td>{NO}</td><td class="col-pro">2 chaînes Twitch ou Kick à la fois</td></tr>
               <tr><th scope="row">PC</th><td>1</td><td class="col-pro">2</td></tr>
             </tbody>
           </table>
@@ -500,9 +511,7 @@ def fr_home():
     <div class="wrap">
       <h2 id="download-title">Essayez-le sur votre prochaine VOD</h2>
       <p>Commencez avec la version gratuite. Votre première analyse est entièrement débloquée.</p>
-      <div class="hero-actions">
-          {dl}
-      </div>
+      {dl}
       <p><a href="/fr/gagner-argent-clipping/">Comment gagner de l’argent avec le clipping</a></p>
     </div>
   </section>
@@ -518,8 +527,8 @@ def fr_home():
 
 
 def footer(lang="en") -> str:
-    product = [("/", "Home"), ("/#pricing", "Pricing"), ("/about/", "About"), ("/changelog/", "Changelog"), ("/fr/", "Français")]
-    guides = [("/guide/", "Clipping guide")] + [(p["path"], p["short"]) for p in TOPICS + NEW if p["path"] != "/best-clipping-tools/"]
+    product = [("/", "Home"), ("/features/", "Features"), ("/pricing/", "Pricing"), ("/about/", "About"), ("/changelog/", "Changelog")]
+    guides = [("/guide/", "Clipping guide")] + [(p["path"], p["short"]) for p in TOPICS + NEW if p["path"] != "/best-clipping-tools/"]         + [(DISCORD["path"], "Discord notifications")]
     compare = [("/best-clipping-tools/", "Best clipping tools")] + [(p["path"], p["short"]) for p in VS]
     legal = [("/terms.html", "Terms"), ("/privacy.html", "Privacy"), ("/refund.html", "Refunds"), ("/legal.html", "Legal notice")]
     fr = [("/fr/", "Accueil"), ("/fr/guide-clipping/", "Guide du clipping"), ("/fr/gagner-argent-clipping/", "Gagner de l’argent avec le clipping")]
@@ -614,39 +623,52 @@ def sync_head(text: str, name: str) -> str:
 
 
 def main():
-    ALL.update({"/": "Unclipped home page", "/fr/": "Accueil d’Unclipped en français", "/about/": "About Unclipped"})
+    ALL.update({"/": "Unclipped home page", "/fr/": "Accueil d’Unclipped en français", "/about/": "About Unclipped",
+                "/features/": "All Unclipped features", "/pricing/": "Unclipped pricing"})
     ALL["/guide/"] = "The complete guide to clipping streams in 2026"
     for p in TOPICS + NEW + VS + [FR_GUIDE, FR_MONEY]:
         ALL[p["path"]] = p["h1"] if p["path"].startswith("/fr/") else p["short"]
     ALL["/fr/guide-clipping/"] = "Le guide complet du clipping de streams"
 
-    pages = [GUIDE] + TOPICS + NEW + VS + [FR_GUIDE, FR_MONEY]
+    ALL[DISCORD["path"]] = "Discord notifications setup"
+    pages = [GUIDE] + TOPICS + NEW + VS + [DISCORD, FR_GUIDE, FR_MONEY]
     generated = {p["path"]: content_page(p) for p in pages}
     generated["/about/"] = about_page()
     generated["/changelog/"] = changelog_page()
     generated["/fr/"] = fr_home()
+    me = sys.modules[__name__]
+    generated["/features/"] = build_v12.features_page(me)
+    generated["/pricing/"] = build_v12.pricing_page(me)
+    generated["/"] = build_v12.home(me)
     for path, text in generated.items():
         f = ROOT / path.strip("/") / "index.html"
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(text.replace("<!--FOOTER-->", footer("fr" if path.startswith("/fr/") else "en")), encoding="utf-8", newline="\n")
 
-    for name in ["index.html", "terms.html", "privacy.html", "refund.html", "legal.html", "404.html"]:
+    for name in ["terms.html", "privacy.html", "refund.html", "legal.html", "404.html"]:
         f = ROOT / name
         t = sync_head(f.read_text(encoding="utf-8"), name)
         t = re.sub(r'<footer class="site-footer">.*?</footer>', lambda m: footer(), t, count=1, flags=re.S)
+        t = re.sub(r'<a class="skip" href="#main">.*?</header>', lambda m: header("en"), t, count=1, flags=re.S)
         if name == "index.html":
             blocks = "\n".join(ld(o) for o in home_jsonld(t))
             t = re.sub(r"<!-- JSONLD:START -->.*?<!-- JSONLD:END -->",
                        lambda m: "<!-- JSONLD:START -->\n" + blocks + "\n<!-- JSONLD:END -->", t, count=1, flags=re.S)
         f.write_text(t, encoding="utf-8", newline="\n")
 
-    public = ["/", "/fr/"] + [p["path"] for p in pages] + ["/about/", "/changelog/",
+    public = ["/", "/features/", "/pricing/", "/fr/"] + [p["path"] for p in pages] + ["/about/", "/changelog/",
                                                            "/terms.html", "/privacy.html", "/refund.html", "/legal.html"]
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{SITE_URL}{p}</loc><lastmod>{TODAY}</lastmod></url>\n" for p in public)
         + "</urlset>\n", encoding="utf-8", newline="\n")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8", newline="\n")
+
+    from content_home import FEATURES as _F
+
+    def plan_txt(pl):
+        return pl.capitalize() if isinstance(pl, str) else f"Free: {pl['free']}; Pro: {pl['pro']}"
+    features_md = chr(10).join(f"- {f['name']} ({plan_txt(f['plan'])}): {f['short']}" for f in _F)
 
     def lines(ps):
         return "".join(f"- [{p['h1']}]({SITE_URL}{p['path']})\n" for p in ps)
@@ -657,12 +679,8 @@ def main():
 ## Who it is for
 Clippers (including clippers on paid clipping campaigns) and streamers who clip their own streams.
 
-## What it does
-- Analyzes Twitch, Kick and YouTube VODs, or a video file on the PC.
-- Finds voice and chat spikes; up to 50 moments per analysis (30 by default).
-- Shows how many Twitch clips cover each moment (minimums, Twitch clips only).
-- Exports to Premiere Pro (.xml), DaVinci Resolve (.xml or .edl) and MP4 (vertical 9:16 possible); TikTok mode with clips of 61 seconds or more.
-- Live mode (Pro): follows up to 2 Twitch channels at once.
+## Features (version {build_v12.VERSION}; Free = in the free version, Pro = Pro only)
+{features_md}
 
 ## Pricing
 - Free: 1 analysis per week (the first one fully unlocked), 10 of 20 moments unlocked, 3 MP4 clips per VOD in 720p.
@@ -670,14 +688,18 @@ Clippers (including clippers on paid clipping campaigns) and streamers who clip 
 
 ## What it does not do
 - No Mac or Linux version (Windows 10/11 only).
-- Only counts Twitch clips: reposts on TikTok, YouTube Shorts or other platforms are not seen, and counts are minimums.
+- Only counts Twitch and Kick clips: reposts on TikTok, YouTube Shorts or other platforms are not seen, and counts are minimums.
 - Does not upload anything: the analysis runs on the user's PC.
-- Does not edit, caption or post clips, and does not promise views or earnings.
+- Does not post clips, is not a timeline editor, and does not promise views or earnings.
+- No GPU needed; auto captions download a ~480 MB speech model once.
 
 ## Main pages
 - [Home]({SITE_URL}/)
+- [Features]({SITE_URL}/features/)
+- [Pricing]({SITE_URL}/pricing/)
 - [About]({SITE_URL}/about/)
 - [Changelog]({SITE_URL}/changelog/)
+- [Discord notifications setup]({SITE_URL}/guide/discord-notifications/)
 - [{GUIDE['h1']}]({SITE_URL}{GUIDE['path']})
 
 ## Guides

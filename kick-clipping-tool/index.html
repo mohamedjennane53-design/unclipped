@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var u=navigator.userAgent||"",d=navigator.userAgentData,p=(d&&d.platform)||navigator.platform||"";if(/Android|iPhone|iPad|iPod|Mobile/i.test(u)||(d&&d.mobile)||!(/Win/i.test(p)||/Windows/i.test(u)))document.documentElement.classList.add("not-windows")})()</script>
 <title>Kick clipping tool: clip Kick VODs on Windows | Unclipped</title>
 <meta name="description" content="Clip Kick VODs on Windows: Unclipped finds the voice and chat spikes in a Kick VOD and exports them to Premiere Pro, DaVinci Resolve or MP4.">
 <link rel="canonical" href="https://getunclipped.app/kick-clipping-tool/">
@@ -38,7 +39,7 @@
    "name": "Does Unclipped count Kick clips?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. The clip counts only cover Twitch clips."
+    "text": "Yes, in Pro: each moment shows how many Kick clips already cover it, with their views."
    }
   },
   {
@@ -62,7 +63,7 @@
    "name": "Can I follow a Kick stream live?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. Live mode follows Twitch channels."
+    "text": "Yes, with Pro: live mode follows up to 2 Twitch or Kick channels at once."
    }
   },
   {
@@ -134,22 +135,22 @@
       <span class="wordmark" translate="no">UNCLIPPED</span>
     </a>
     <nav class="nav" aria-label="Main">
-      <a href="/#how-it-works">How it works</a>
-      <a href="/#pricing">Pricing</a>
-      <a href="/guide/">Clipping guide</a>
+      <a href="/features/">Features</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/guide/">Guides</a>
       <a href="/#faq">FAQ</a>
-      <a href="/fr/" hreflang="fr" lang="fr">Français</a>
-      <a class="btn btn-primary" href="https://github.com/mohamedjennane53-design/unclipped/releases/latest/download/Unclipped-Setup.exe">Download free for Windows</a>
+      
+      <a class="btn btn-primary nav-download" href="/#download" data-track="nav-download">Download</a>
     </nav>
     <details class="menu">
       <summary>Menu</summary>
       <nav class="menu-panel" aria-label="Main">
-        <a href="/#how-it-works">How it works</a>
-        <a href="/#pricing">Pricing</a>
-        <a href="/guide/">Clipping guide</a>
+        <a href="/features/">Features</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/guide/">Guides</a>
         <a href="/#faq">FAQ</a>
-        <a href="/fr/" hreflang="fr" lang="fr">Français</a>
-        <a href="https://checkout.freemius.com/product/45672/plan/80470/?pricing_id=121643">Get Pro — 39 €</a>
+        
+        <a href="https://checkout.freemius.com/product/45672/plan/80470/?pricing_id=121643">Get Pro — 39 € once</a>
       </nav>
     </details>
   </div>
@@ -159,15 +160,15 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guide/">Clipping guide</a> / <span aria-current="page">Clipping Kick VODs</span></nav>
     <h1>Kick clipping tool: clip Kick VODs on Windows</h1>
     <p class="updated">Last updated <time datetime="2026-12-02">December 2, 2026</time> · By <a href="/about/">Mohamed Jennane</a></p>
-    <p class="lead-answer">Paste a Kick VOD link into Unclipped, a Windows 10/11 app. It finds the spikes in the streamer’s voice and in the chat across the whole VOD, and lists the moments with the reason each one came up. You preview them, trim them and export them to Premiere Pro, DaVinci Resolve or as MP4 files, also in vertical 9:16. Clip counts only cover Twitch clips, so they don’t apply to Kick clips.</p>
-    <figure class="doc-shot"><picture><source srcset="/assets/img/unclipped-paste-vod-link.webp" type="image/webp"><img src="/assets/img/unclipped-paste-vod-link.png" width="1400" height="338" loading="eager" fetchpriority="high" decoding="async" alt="The Unclipped home screen: a VOD or Live switch, a field to paste a VOD link and a Find moments button."></picture></figure>
+    <p class="lead-answer">Paste a Kick VOD link into Unclipped, a Windows 10/11 app. It finds the spikes in the streamer’s voice and in the chat across the whole VOD, and lists the moments with the reason each one came up. You preview them, trim them and export them to Premiere Pro, DaVinci Resolve or as MP4 files, also in vertical 9:16. In Pro, it also shows how many Kick clips already cover each moment, with their views.</p>
+    <figure class="doc-shot"><picture><source srcset="/assets/img/unclipped-paste-vod-link-v12.webp" type="image/webp"><img src="/assets/img/unclipped-paste-vod-link-v12.png" width="1400" height="325" loading="eager" fetchpriority="high" decoding="async" alt="The Unclipped home screen: a VOD or Live switch, a field to paste a Twitch, Kick or YouTube VOD link, Find moments and Add to queue."></picture></figure>
     
 <h2 id="why-clip-kick-streams">Why clip Kick streams</h2>
 <p>Kick streams are long, and the chat reacts a lot, which makes them good material for clips. Like any other platform, only clip creators who allow it, or creators that are part of a campaign you joined.</p>
 <p>Many streamers stream on several platforms. If a creator also streams on Twitch, you can analyze the Twitch VOD to get the Twitch clip counts, and use the Kick VOD for creators who only stream there.</p>
 <h2 id="how-to-clip-a-kick-vod-with-unclipped">How to clip a Kick VOD with Unclipped</h2>
 <ol><li>Open the Kick VOD you want to clip and copy its link.</li><li>Paste it in Unclipped, in the same field as Twitch and YouTube links, and click Find moments.</li><li>Unclipped reads the audio and the chat replay of the whole VOD.</li><li>Go through the list of moments: timecode, reason, signal tags such as Voice spike or Chat in caps.</li><li>Preview a moment, trim its start and end, and keep it or skip it.</li><li>Export the moments you kept to Premiere Pro (.xml), DaVinci Resolve (.xml or .edl) or as MP4 files, also in 9:16.</li></ol>
-<figure class="doc-shot"><picture><source srcset="/assets/img/unclipped-paste-vod-link.webp" type="image/webp"><img src="/assets/img/unclipped-paste-vod-link.png" width="1400" height="338" loading="lazy" decoding="async" alt="The Unclipped home screen: a VOD or Live switch, a field to paste a VOD link and a Find moments button."></picture><figcaption>The Unclipped home screen, where you paste a VOD link.</figcaption></figure>
+<figure class="doc-shot"><picture><source srcset="/assets/img/unclipped-paste-vod-link-v12.webp" type="image/webp"><img src="/assets/img/unclipped-paste-vod-link-v12.png" width="1400" height="325" loading="lazy" decoding="async" alt="The Unclipped home screen: a VOD or Live switch, a field to paste a Twitch, Kick or YouTube VOD link, Find moments and Add to queue."></picture><figcaption>The Unclipped home screen, where you paste a VOD link.</figcaption></figure>
 <h2 id="what-unclipped-measures-on-kick">What Unclipped measures on Kick</h2>
 <p>The same signals as on Twitch. The streamer’s voice is separated from game noise, so explosions and music don’t count as reactions. The chat is read for messages in caps, the same message spammed, and the number of different people typing at once. It works in any language, because it doesn’t rely on a word list.</p>
 <p>Each signal is compared to the normal level of the stream you analyze, so a calm Kick stream and a loud one are both judged on their own terms.</p>
@@ -175,14 +176,14 @@
 <p>Each moment can be exported as an MP4 for CapCut or any editor, named with its number, time and chat word. MP4 exports can be cropped to vertical 9:16. For a full edit, export a timeline: Premiere Pro (.xml) or DaVinci Resolve (.xml or .edl), with one marker per moment.</p>
 <p>The TikTok mode makes every moment 61 seconds or longer, for platforms that only pay for videos over one minute. More on vertical edits in <a href="/vertical-clips-9-16/">vertical clips in 9:16</a>, and on timelines in <a href="/twitch-clips-to-premiere-davinci/">exporting moments to Premiere Pro and DaVinci Resolve</a>.</p>
 <h2 id="what-it-doesnt-do-on-kick">What it doesn’t do on Kick</h2>
-<ul><li>It doesn’t count Kick clips. The clip counts come from Twitch only.</li><li>Live mode follows Twitch channels, not Kick channels.</li><li>It doesn’t post to Kick or to any platform. You post the clips yourself.</li></ul>
+<ul><li>It doesn’t see reposts of Kick moments on TikTok, Shorts or Reels: only Kick clips are counted.</li><li>When Kick doesn’t answer, the results say “Kick clips: unavailable” instead of a count.</li><li>It doesn’t post to Kick or to any platform. You post the clips yourself.</li></ul>
 <p>If you clip for campaigns, read <a href="/make-money-clipping/">how to make money clipping</a>. If the creator also streams on Twitch, see <a href="/duplicate-clips/">why checking Twitch clips first helps you avoid duplicates</a>.</p>
 <h2 id="kick-and-twitch-vods-in-unclipped">Kick and Twitch VODs in Unclipped</h2>
-<div class="table-scroll"><table class="doc-table"><thead><tr><th scope="col"><span class=sr-only>Feature</span></th><th scope="col">Kick VOD</th><th scope="col">Twitch VOD</th></tr></thead><tbody><tr><th scope="row">Voice and chat signals</th><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Up to 50 moments (30 by default)</th><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Twitch clip count per moment</th><td>No</td><td>Yes (minimums)</td></tr><tr><th scope="row">Hook ideas from clip titles</th><td>No</td><td>Yes</td></tr><tr><th scope="row">Exports: Premiere Pro, DaVinci Resolve, MP4, 9:16</th><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Live mode</th><td>No</td><td>Yes, up to 2 channels (Pro)</td></tr></tbody></table></div>
+<div class="table-scroll"><table class="doc-table"><thead><tr><th scope="col"><span class=sr-only>Feature</span></th><th scope="col">Kick VOD</th><th scope="col">Twitch VOD</th></tr></thead><tbody><tr><th scope="row">Voice and chat signals</th><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Up to 50 moments (30 by default)</th><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Clip count per moment</th><td>Kick clips (Pro)</td><td>Twitch clips (Pro, minimums)</td></tr><tr><th scope="row">Hook ideas from clip titles</th><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Exports: Premiere Pro, DaVinci Resolve, MP4, 9:16</th><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Live mode (Pro)</th><td>Yes</td><td>Yes (2 channels at once, Twitch or Kick)</td></tr></tbody></table></div>
 <h2 id="tips-for-clipping-kick-streams">Tips for clipping Kick streams</h2>
-<ul><li>Read the streamer’s rules about clipping, and the campaign brief if you work on one.</li><li>Kick chats can be fast and multilingual. Unclipped’s chat signals don’t rely on a word list, so caps, spam and the number of chatters are measured the same way in any language.</li><li>Long Kick streams often have strong moments late. Look at the end of the list and the hype curve, not only the first hour.</li><li>If the streamer also streams on Twitch, compare with the Twitch VOD to see which moments already have Twitch clips.</li></ul>
+<ul><li>Read the streamer’s rules about clipping, and the campaign brief if you work on one.</li><li>Kick chats can be fast and multilingual. Unclipped’s chat signals don’t rely on a word list, so caps, spam and the number of chatters are measured the same way in any language.</li><li>Long Kick streams often have strong moments late. Look at the end of the list and the hype curve, not only the first hour.</li><li>If the streamer also streams on Twitch, analyze the Twitch VOD too: Twitch clips and Kick clips are counted separately on each platform’s VOD.</li></ul>
 <h2 id="a-workflow-for-multi-platform-streamers">A workflow for multi-platform streamers</h2>
-<ol><li>Analyze the Kick VOD to find the moments of that stream.</li><li>If the same creator streams on Twitch, analyze their Twitch VODs too: the clip counts show which of their moments are already clipped on Twitch.</li><li>Keep the moments that fit your campaign, trim them and export them in 9:16.</li><li>Post on the platforms your campaign accepts, and keep a log of your links.</li></ol>
+<ol><li>Analyze the Kick VOD to find the moments of that stream.</li><li>If the same creator streams on Twitch, analyze their Twitch VODs too: each VOD shows the clips made on its own platform.</li><li>Keep the moments that fit your campaign, trim them and export them in 9:16.</li><li>Post on the platforms your campaign accepts, and keep a log of your links.</li></ol>
 <h2 id="choosing-which-kick-moments-to-keep">Choosing which Kick moments to keep</h2>
 <p>The list gives you candidates, not answers. A few questions help you decide quickly:</p>
 <ul><li>Does the moment make sense without the rest of the stream, or does it need a sentence of context in the title?</li><li>Is the reaction visible or audible in the first seconds?</li><li>Did several signals spike together, for example Voice spike and Many chatters? That often means the whole chat reacted to the same thing.</li><li>Is it a long reaction? Long reactions are easier to cut into 61-second clips with the TikTok mode.</li><li>Does it fit the campaign or the streamer’s rules?</li></ul>
@@ -191,17 +192,30 @@
 <p>Kick streams are often in fast, casual speech. Generate captions in your editor and read them again. Keep the clip as long as the moment needs, and use the TikTok mode when you need clips of 61 seconds or more. More details in <a href="/vertical-clips-9-16/">vertical clips in 9:16</a> and the <a href="/guide/">complete clipping guide</a>.</p>
 <h2 id="free-version-and-pro">Free version and Pro</h2>
 <p>The free version gives you 1 analysis per week (your first one fully unlocked), 10 of 20 moments unlocked and 3 MP4 clips per VOD in 720p. Pro is 39 € once, with VAT added at checkout where applicable: unlimited analyses, up to 50 moments, all exports in 1080p, 9:16, the TikTok mode and live mode, on 2 PCs. See <a href="/#pricing">pricing</a>, or the <a href="/guide/">complete clipping guide</a>.</p>
-    <div class="doc-cta">
-      <a class="btn btn-primary" href="https://github.com/mohamedjennane53-design/unclipped/releases/latest/download/Unclipped-Setup.exe">Download free for Windows</a>
-      <a class="btn btn-secondary" href="/">Unclipped home page</a>
+    <div class="cta">
+      <div class="cta-buttons">
+        <a class="btn btn-primary cta-win" href="https://github.com/mohamedjennane53-design/unclipped/releases/latest/download/Unclipped-Setup.exe" data-track="download">Download free for Windows</a>
+        <div class="cta-other">
+          <p class="cta-other-text">Unclipped runs on Windows. Get the link on your PC:</p>
+          <div class="cta-other-buttons">
+            <button class="btn btn-primary copy-link" type="button" data-link="https://getunclipped.app" data-done="Link copied">Copy link</button>
+            <a class="btn btn-secondary" href="mailto:?subject=Unclipped%20%E2%80%93%20download%20on%20my%20PC&body=Unclipped%20for%20Windows%3A%20https%3A%2F%2Fgetunclipped.app">Email it to me</a>
+          </div>
+          <p class="copy-status" role="status" aria-live="polite"></p>
+        </div>
+        <a class="btn btn-secondary" href="https://checkout.freemius.com/product/45672/plan/80470/?pricing_id=121643" data-track="get-pro">Get Pro — 39 € once</a>
+      </div>
+      <p class="cta-note">Windows 10/11 · 100 % local · no account · ~130 MB · free version</p>
+      <p class="cta-note cta-small cta-win-note">First launch: if Windows shows a SmartScreen warning, click More info, then Run anyway.</p>
+      <p class="cta-note cta-small cta-other-note">You can buy on your phone and install later on your PC.</p>
     </div>
-    <section class="doc-faq" aria-labelledby="faq-title"><h2 id="faq-title">Questions</h2><div class="faq"><details><summary>Does Unclipped count Kick clips?</summary><div><p>No. The clip counts only cover Twitch clips.</p></div></details><details><summary>Can I export Kick moments in 9:16?</summary><div><p>Yes. MP4 exports can be cropped to vertical 9:16.</p></div></details><details><summary>Does it run on Mac?</summary><div><p>No. Unclipped runs on Windows 10 and 11 only.</p></div></details><details><summary>Can I follow a Kick stream live?</summary><div><p>No. Live mode follows Twitch channels.</p></div></details><details><summary>Does it read Kick chat in other languages?</summary><div><p>Yes. The chat signals don’t rely on a word list, so they work in any language.</p></div></details></div></section>
+    <section class="doc-faq" aria-labelledby="faq-title"><h2 id="faq-title">Questions</h2><div class="faq"><details><summary>Does Unclipped count Kick clips?</summary><div><p>Yes, in Pro: each moment shows how many Kick clips already cover it, with their views.</p></div></details><details><summary>Can I export Kick moments in 9:16?</summary><div><p>Yes. MP4 exports can be cropped to vertical 9:16.</p></div></details><details><summary>Does it run on Mac?</summary><div><p>No. Unclipped runs on Windows 10 and 11 only.</p></div></details><details><summary>Can I follow a Kick stream live?</summary><div><p>Yes, with Pro: live mode follows up to 2 Twitch or Kick channels at once.</p></div></details><details><summary>Does it read Kick chat in other languages?</summary><div><p>Yes. The chat signals don’t rely on a word list, so they work in any language.</p></div></details></div></section>
     <nav class="related" aria-label="Related pages"><h2>Related pages</h2><ul><li><a href="/guide/">The complete guide to clipping streams in 2026</a></li><li><a href="/twitch-vod-highlight-finder/">Finding moments in a Twitch VOD</a></li><li><a href="/gta-6-clipping/">Clipping GTA 6 streams</a></li></ul></nav>
   </article></div>
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <nav class="footer-cols" aria-label="Footer"><div><h2 class="footer-title">Unclipped</h2><ul class="footer-list"><li><a href="/">Home</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/about/">About</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/fr/">Français</a></li></ul></div><div><h2 class="footer-title">Guides</h2><ul class="footer-list"><li><a href="/guide/">Clipping guide</a></li><li><a href="/twitch-vod-highlight-finder/">Finding moments in a Twitch VOD</a></li><li><a href="/kick-clipping-tool/">Clipping Kick VODs</a></li><li><a href="/duplicate-clips/">Duplicate clips</a></li><li><a href="/whop-clipping-tool/">Whop and Content Rewards clipping</a></li><li><a href="/gta-6-clipping/">Clipping GTA 6 streams</a></li><li><a href="/clipping-for-beginners/">Clipping for beginners</a></li><li><a href="/make-money-clipping/">Making money clipping</a></li><li><a href="/youtube-vod-clipping/">Clipping YouTube VODs</a></li><li><a href="/twitch-clips-to-premiere-davinci/">Export to Premiere Pro and DaVinci Resolve</a></li><li><a href="/vertical-clips-9-16/">Vertical clips in 9:16</a></li></ul></div><div><h2 class="footer-title">Compare</h2><ul class="footer-list"><li><a href="/best-clipping-tools/">Best clipping tools</a></li><li><a href="/vs/streamladder/">Unclipped vs StreamLadder</a></li><li><a href="/vs/eklipse/">Unclipped vs Eklipse</a></li><li><a href="/vs/opusclip/">Unclipped vs OpusClip</a></li></ul></div><div><h2 class="footer-title">Legal</h2><ul class="footer-list"><li><a href="/terms.html">Terms</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/refund.html">Refunds</a></li><li><a href="/legal.html">Legal notice</a></li></ul></div><div lang="fr"><h2 class="footer-title">En français</h2><ul class="footer-list"><li><a href="/fr/">Accueil</a></li><li><a href="/fr/guide-clipping/">Guide du clipping</a></li><li><a href="/fr/gagner-argent-clipping/">Gagner de l’argent avec le clipping</a></li></ul></div></nav>
+    <nav class="footer-cols" aria-label="Footer"><div><h2 class="footer-title">Unclipped</h2><ul class="footer-list"><li><a href="/">Home</a></li><li><a href="/features/">Features</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/about/">About</a></li><li><a href="/changelog/">Changelog</a></li></ul></div><div><h2 class="footer-title">Guides</h2><ul class="footer-list"><li><a href="/guide/">Clipping guide</a></li><li><a href="/twitch-vod-highlight-finder/">Finding moments in a Twitch VOD</a></li><li><a href="/kick-clipping-tool/">Clipping Kick VODs</a></li><li><a href="/duplicate-clips/">Duplicate clips</a></li><li><a href="/whop-clipping-tool/">Whop and Content Rewards clipping</a></li><li><a href="/gta-6-clipping/">Clipping GTA 6 streams</a></li><li><a href="/clipping-for-beginners/">Clipping for beginners</a></li><li><a href="/make-money-clipping/">Making money clipping</a></li><li><a href="/youtube-vod-clipping/">Clipping YouTube VODs</a></li><li><a href="/twitch-clips-to-premiere-davinci/">Export to Premiere Pro and DaVinci Resolve</a></li><li><a href="/vertical-clips-9-16/">Vertical clips in 9:16</a></li><li><a href="/guide/discord-notifications/">Discord notifications</a></li></ul></div><div><h2 class="footer-title">Compare</h2><ul class="footer-list"><li><a href="/best-clipping-tools/">Best clipping tools</a></li><li><a href="/vs/streamladder/">Unclipped vs StreamLadder</a></li><li><a href="/vs/eklipse/">Unclipped vs Eklipse</a></li><li><a href="/vs/opusclip/">Unclipped vs OpusClip</a></li><li><a href="/vs/clips-kitty/">Unclipped vs Clips Kitty</a></li></ul></div><div><h2 class="footer-title">Legal</h2><ul class="footer-list"><li><a href="/terms.html">Terms</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/refund.html">Refunds</a></li><li><a href="/legal.html">Legal notice</a></li></ul></div><div lang="fr"><h2 class="footer-title">En français</h2><ul class="footer-list"><li><a href="/fr/">Accueil</a></li><li><a href="/fr/guide-clipping/">Guide du clipping</a></li><li><a href="/fr/gagner-argent-clipping/">Gagner de l’argent avec le clipping</a></li></ul></div></nav>
     <div class="footer-grid" lang="en">
       <p><a href="mailto:unclippedsupport@gmail.com">Support: unclippedsupport@gmail.com</a></p>
       <p>© 2026 Unclipped</p>

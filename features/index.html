@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var u=navigator.userAgent||"",d=navigator.userAgentData,p=(d&&d.platform)||navigator.platform||"";if(/Android|iPhone|iPad|iPod|Mobile/i.test(u)||(d&&d.mobile)||!(/Win/i.test(p)||/Windows/i.test(u)))document.documentElement.classList.add("not-windows")})()</script>
+<title>Unclipped features: find, check, edit and export clips</title>
+<meta name="description" content="Every Unclipped 1.2.0 feature, free or Pro: voice and chat detection, Twitch and Kick clip counts, captions, speaker zoom, chat on clip, live mode.">
+<link rel="canonical" href="https://getunclipped.app/features/">
+<meta name="theme-color" content="#0E0F11">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Unclipped – Twitch clipping tool">
+<meta property="og:title" content="Unclipped features: find, check, edit and export clips">
+<meta property="og:description" content="Every Unclipped 1.2.0 feature, free or Pro: voice and chat detection, Twitch and Kick clip counts, captions, speaker zoom, chat on clip, live mode.">
+<meta property="og:url" content="https://getunclipped.app/features/">
+<meta property="og:image" content="https://getunclipped.app/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Unclipped features: find, check, edit and export clips">
+<meta name="twitter:description" content="Every Unclipped 1.2.0 feature, free or Pro: voice and chat detection, Twitch and Kick clip counts, captions, speaker zoom, chat on clip, live mode.">
+<meta name="twitter:image" content="https://getunclipped.app/assets/img/og.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/icon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="/assets/img/icon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="/assets/img/icon-512.png" sizes="512x512" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/BarlowCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://getunclipped.app/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Features",
+   "item": "https://getunclipped.app/features/"
+  }
+ ]
+}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Unclipped home page">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 9V27a13 13 0 0 0 26 0V9" fill="none" stroke="#EDEBE6" stroke-width="7"/><path d="M7.5 9.5H18M30 9.5H40.5" stroke="#EDEBE6" stroke-width="7"/><circle cx="24" cy="25" r="5" fill="#FFB020"/></svg>
+      <span class="wordmark" translate="no">UNCLIPPED</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/features/">Features</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/guide/">Guides</a>
+      <a href="/#faq">FAQ</a>
+      
+      <a class="btn btn-primary nav-download" href="/#download" data-track="nav-download">Download</a>
+    </nav>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav class="menu-panel" aria-label="Main">
+        <a href="/features/">Features</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/guide/">Guides</a>
+        <a href="/#faq">FAQ</a>
+        
+        <a href="https://checkout.freemius.com/product/45672/plan/80470/?pricing_id=121643">Get Pro — 39 € once</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main" class="paper doc doc-wide">
+  <div class="wrap"><article class="doc-inner">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Features</span></nav>
+    <h1>Unclipped features</h1>
+    <p class="updated">Last updated <time datetime="2026-12-02">December 2, 2026</time></p>
+    <p class="lead-answer">Everything Unclipped 1.2.0 does, grouped by step: find the moments, check what’s already clipped, finish the clips and export them. Each feature says whether it is in the free version or in Pro.</p>
+    <figure class="doc-shot"><picture><source srcset="/assets/img/unclipped-results-v12.webp" type="image/webp"><img src="/assets/img/unclipped-results-v12.png" width="2000" height="1225" loading="eager" fetchpriority="high" decoding="async" alt="The Unclipped results screen: video preview (blurred), trim bar, hype curve of the whole stream and the list of moments with their Twitch clip status."></picture></figure>
+    <nav class="toc" aria-label="Contents"><h2>Contents</h2><ol><li><a href="#block-find">Find the moments</a></li><li><a href="#block-check">Check duplicates</a></li><li><a href="#block-edit">Finish the clips</a></li><li><a href="#block-export">Export anywhere</a></li><li><a href="#block-live">Live mode</a></li></ol></nav>
+<h2 id="block-find">Find the moments</h2><p>Paste a Twitch, Kick or YouTube VOD and see where the stream reacted, in minutes instead of hours.</p>
+<section class="feature-detail" id="detection" aria-labelledby="h-detection">
+      <h3 id="h-detection">Voice and chat detection <span class="plan plan-free">Free</span></h3>
+      <p><strong>What it does:</strong> Finds the spikes in the streamer’s voice and in chat reactions. The streamer’s voice is measured separately from game noise such as explosions and gunfire. The chat is read for messages in caps, the same message spammed, how many different people type at once and words that suddenly show up everywhere, in any language. Each signal is compared to the normal level of that stream, and every moment says why it came up.</p>
+      <p><strong>Why it helps:</strong> Go through a long VOD in minutes, and judge each moment with its reason in front of you.</p>
+      
+    </section>
+<section class="feature-detail" id="moments" aria-labelledby="h-moments">
+      <h3 id="h-moments">Up to 50 moments per analysis <span class="plan plan-free">Free: 10 of 20 unlocked</span><span class="plan plan-pro">Pro: Up to 50 (30 by default)</span></h3>
+      <p><strong>What it does:</strong> Choose 10, 20, 30 or 50 moments per VOD. Pro lists up to 50 moments per analysis, 30 by default. The free version lists 20 and unlocks 10 of them; your very first analysis is fully unlocked.</p>
+      <p><strong>Why it helps:</strong> More candidates on long streams, so you can skip the crowded ones and still have enough to post.</p>
+      
+    </section>
+<section class="feature-detail" id="chat-search" aria-labelledby="h-chat-search">
+      <h3 id="h-chat-search">Chat search <span class="plan plan-free">Free</span></h3>
+      <p><strong>What it does:</strong> Type a word, an emote or a “quoted phrase” and see when the chat said it. A curve shows when the chat said it across the stream, with the busiest peaks listed. Add a peak as a moment in one click. Suggestions show the words that exploded in this chat.</p>
+      <p><strong>Why it helps:</strong> Find the running joke, the emote spam or the moment a name was shouted, even if it wasn’t in the top moments.</p>
+      
+    </section>
+<section class="feature-detail" id="queue" aria-labelledby="h-queue">
+      <h3 id="h-queue">VOD queue <span class="plan plan-pro">Pro</span></h3>
+      <p><strong>What it does:</strong> Paste several links: the VODs are analyzed one after the other. Add VODs to the queue or paste several links at once. Drag to reorder, remove, pause and resume. Optionally export the top moments of each VOD automatically with a preset, and put the PC to sleep or shut it down when the queue is done (asked once, with a 60-second countdown you can cancel). The queue is kept: after a crash or a closed window it starts again at the interrupted VOD.</p>
+      <p><strong>Why it helps:</strong> Prepare a night of VODs and find the moments ready in the morning.</p>
+      
+    </section>
+<figure class="doc-shot"><picture><source srcset="/assets/img/unclipped-chat-search.webp" type="image/webp"><img src="/assets/img/unclipped-chat-search.png" width="835" height="1076" loading="lazy" decoding="async" alt="Chat search: 195 messages with the word non, a curve across the stream and the busiest peaks, each with an Add as moment button."></picture></figure>
+<h2 id="block-check">Check duplicates</h2><p>See which moments already have Twitch or Kick clips, and how many views those clips have.</p>
+<section class="feature-detail" id="clip-counts" aria-labelledby="h-clip-counts">
+      <h3 id="h-clip-counts">Existing Twitch and Kick clips <span class="plan plan-free">Free: Counter only</span><span class="plan plan-pro">Pro: On every moment</span></h3>
+      <p><strong>What it does:</strong> Each moment shows how many Twitch or Kick clips already cover it. Unclipped reads the clips created on Twitch or Kick for the VOD and places them on the moments. The counts are minimums, because the platforms don’t always return every clip, and only Twitch and Kick clips are counted: reposts on TikTok, Shorts or Reels aren’t seen. The free version shows how many moments have no clips, without saying which.</p>
+      <p><strong>Why it helps:</strong> Skip the moments that everyone already posted, and spend your time on the ones with no clips yet.</p>
+      
+    </section>
+<section class="feature-detail" id="clip-views" aria-labelledby="h-clip-views">
+      <h3 id="h-clip-views">Views of existing clips <span class="plan plan-pro">Pro</span></h3>
+      <p><strong>What it does:</strong> Hover a clip count to see the total views; click it to open the most viewed clip. The views of the clips on each moment tell you how much that moment was already watched. Kick clip counts are kept for 24 hours; when Kick doesn’t answer, the results say so instead of showing a count.</p>
+      <p><strong>Why it helps:</strong> Tell a moment with 2 clips and a few views from one with 2 clips and tens of thousands of views.</p>
+      
+    </section>
+<section class="feature-detail" id="unclipped-filter" aria-labelledby="h-unclipped-filter">
+      <h3 id="h-unclipped-filter">Only unclipped filter and hook ideas <span class="plan plan-pro">Pro</span></h3>
+      <p><strong>What it does:</strong> Hide the moments that already have clips; read the title of the most viewed clip as a hook idea. The filter keeps the moments’ numbers, so #12 stays #12. When a moment has clips, the title of the most viewed one is shown as a hook idea. No clips, no hook idea: nothing is made up.</p>
+      <p><strong>Why it helps:</strong> Go straight to the moments with no clips yet.</p>
+      
+    </section>
+<section class="feature-detail" id="history" aria-labelledby="h-history">
+      <h3 id="h-history">Export history <span class="plan plan-free">Free</span></h3>
+      <p><strong>What it does:</strong> Moments you already exported show an “Exported” badge. You are warned before exporting a moment again, and Settings › Export history lists every export, filtered by channel and date, with a link to the folder.</p>
+      <p><strong>Why it helps:</strong> Never post the same moment twice by mistake.</p>
+      
+    </section>
+<figure class="doc-shot"><picture><source srcset="/assets/img/unclipped-results-v12.webp" type="image/webp"><img src="/assets/img/unclipped-results-v12.png" width="2000" height="1225" loading="lazy" decoding="async" alt="The Unclipped results screen: video preview (blurred), trim bar, hype curve of the whole stream and the list of moments with their Twitch clip status."></picture></figure>
+<h2 id="block-edit">Finish the clips</h2><p>Captions, zoom on the speaker, chat on the clip and more, done on your PC.</p>
+<section class="feature-detail" id="captions" aria-labelledby="h-captions">
+      <h3 id="h-captions">Auto captions <span class="plan plan-free">Free</span></h3>
+      <p><strong>What it does:</strong> Speech recognized on your PC, burnt into the MP4 in 7 styles. The spoken word can be highlighted in colour. Timeline exports to Premiere Pro and DaVinci Resolve get an .srt file you can edit. The speech model (~480 MB) is downloaded once, the first time you use captions; after that, nothing leaves your PC.</p>
+      <p><strong>Why it helps:</strong> Most short videos are watched without sound: captions keep viewers following.</p>
+      
+    </section>
+<section class="feature-detail" id="zoom" aria-labelledby="h-zoom">
+      <h3 id="h-zoom">Speaker zoom and face tracking <span class="plan plan-free">Free</span></h3>
+      <p><strong>What it does:</strong> 5 modes: follow face, punch-in on voice, zoom on key words, slow push-in, facecam on top. Faces are found on your PC by a small model bundled with the app, so nothing is sent online. It works with split screens and captions, and each mode is previewed on the moment’s picture.</p>
+      <p><strong>Why it helps:</strong> Vertical clips need the streamer’s face in frame; this does it without manual keyframes.</p>
+      <figure class="doc-shot"><picture><source srcset="/assets/img/unclipped-speaker-zoom.webp" type="image/webp"><img src="/assets/img/unclipped-speaker-zoom.png" width="1400" height="623" loading="lazy" decoding="async" alt="The Speaker zoom window: No zoom, Follow face, Punch-in on voice and more modes, with a preview."></picture></figure>
+    </section>
+<section class="feature-detail" id="split" aria-labelledby="h-split">
+      <h3 id="h-split">Split screen with a background video <span class="plan plan-free">Free: 720p</span><span class="plan plan-pro">Pro: 1080p</span></h3>
+      <p><strong>What it does:</strong> Put the clip over a background video: your own file or one of the built-in loops. The clip always keeps its half of the frame, above, below or around the background.</p>
+      <p><strong>Why it helps:</strong> A common format for short-form platforms, without building it in an editor.</p>
+      
+    </section>
+<section class="feature-detail" id="chat-on-clip" aria-labelledby="h-chat-on-clip">
+      <h3 id="h-chat-on-clip">Chat on the clip <span class="plan plan-pro">Pro</span></h3>
+      <p><strong>What it does:</strong> The real chat messages scroll on the clip at their own times. Names in colour, rounded bubbles, clear of the TikTok buttons in 9:16. On Twitch VODs, Twitch, 7TV, BTTV and FFZ emotes are drawn as images. Links and bots are left out, long messages shortened, and usernames can be blurred.</p>
+      <p><strong>Why it helps:</strong> Viewers see the chat react with the streamer, like on the live.</p>
+      
+    </section>
+<section class="feature-detail" id="smart-trim" aria-labelledby="h-smart-trim">
+      <h3 id="h-smart-trim">Smart trim <span class="plan plan-pro">Pro</span></h3>
+      <p><strong>What it does:</strong> Starts the clip at the start of a sentence just before the action and ends it at the end of a sentence. The start is placed 3 to 12 seconds before the peak. Dotted lines on the trim bar show where it will cut.</p>
+      <p><strong>Why it helps:</strong> Clips that start and end cleanly, without cutting a word in half.</p>
+      
+    </section>
+<section class="feature-detail" id="silences" aria-labelledby="h-silences">
+      <h3 id="h-silences">Remove silences <span class="plan plan-pro">Pro</span></h3>
+      <p><strong>What it does:</strong> Jump cuts in the silent parts, never during a chat burst or the peak. Three strengths: Light (over 1.2 s), Normal (over 0.8 s) and Strong (over 0.5 s). Captions and chat follow the new timing, and the app tells you how many seconds were removed.</p>
+      <p><strong>Why it helps:</strong> Tighter clips that keep the pace of short-form video.</p>
+      
+    </section>
+<section class="feature-detail" id="handle" aria-labelledby="h-handle">
+      <h3 id="h-handle">Your @handle on the clips <span class="plan plan-pro">Pro</span></h3>
+      <p><strong>What it does:</strong> Your handle drawn top left, top centre or bottom centre. White text, never under the TikTok, Shorts or Reels buttons and never over the captions.</p>
+      <p><strong>Why it helps:</strong> Reposts of your clip still carry your name.</p>
+      
+    </section>
+<section class="feature-detail" id="covers" aria-labelledby="h-covers">
+      <h3 id="h-covers">Cover images <span class="plan plan-pro">Pro</span></h3>
+      <p><strong>What it does:</strong> 3 JPG covers next to each MP4, with an optional title. Sharp frames: one with a face if there is one, one at the peak. The optional title is drawn in big outlined text.</p>
+      <p><strong>Why it helps:</strong> A thumbnail ready for the platforms that let you choose one.</p>
+      
+    </section>
+<figure class="doc-shot"><picture><source srcset="/assets/img/unclipped-captions-styles.webp" type="image/webp"><img src="/assets/img/unclipped-captions-styles.png" width="1400" height="898" loading="lazy" decoding="async" alt="The Auto captions window: caption styles such as Punch, Comic, One word, Boxed and Cartoon, with a 9:16 preview."></picture></figure>
+<h2 id="block-export">Export anywhere</h2><p>Timelines for Premiere Pro and DaVinci Resolve, or MP4 clips ready for TikTok, Shorts and Reels.</p>
+<section class="feature-detail" id="timelines" aria-labelledby="h-timelines">
+      <h3 id="h-timelines">Premiere Pro and DaVinci Resolve timelines <span class="plan plan-pro">Pro</span></h3>
+      <p><strong>What it does:</strong> An .xml for Premiere Pro, an .xml or .edl for DaVinci Resolve, with one marker per moment. Only the segments you keep are downloaded, with the start and end you set. Captions come as an .srt file.</p>
+      <p><strong>Why it helps:</strong> Edit the moments in your own editor, already placed and named.</p>
+      
+    </section>
+<section class="feature-detail" id="mp4" aria-labelledby="h-mp4">
+      <h3 id="h-mp4">MP4 clips <span class="plan plan-free">Free: 3 per VOD, 720p</span><span class="plan plan-pro">Pro: Unlimited, 1080p</span></h3>
+      <p><strong>What it does:</strong> One MP4 per moment, for CapCut or any editor. Files are named by channel, date, time and preset, so you always know which moment is which.</p>
+      <p><strong>Why it helps:</strong> Post straight away, or finish the clip in any editor.</p>
+      
+    </section>
+<section class="feature-detail" id="presets" aria-labelledby="h-presets">
+      <h3 id="h-presets">TikTok, Shorts and Reels presets <span class="plan plan-free">Free: 720×1280</span><span class="plan plan-pro">Pro: 1080×1920</span></h3>
+      <p><strong>What it does:</strong> 9:16 H.264 + AAC, 30 or 60 fps like the stream. Shorts take 60 seconds at most and Reels 90 seconds: longer moments can be cut around their peak. A Custom preset keeps your own settings.</p>
+      <p><strong>Why it helps:</strong> The right format for each platform, without remembering the numbers.</p>
+      
+    </section>
+<section class="feature-detail" id="tiktok61" aria-labelledby="h-tiktok61">
+      <h3 id="h-tiktok61">TikTok 61-second mode <span class="plan plan-pro">Pro</span></h3>
+      <p><strong>What it does:</strong> Every moment becomes 61 seconds or longer. The start moves closer to the peak so the hook comes fast. Shorter moments can be lengthened to 61 seconds, and you are warned if you trim one below.</p>
+      <p><strong>Why it helps:</strong> TikTok only pays creators through its rewards program for videos over one minute.</p>
+      
+    </section>
+<section class="feature-detail" id="loudness" aria-labelledby="h-loudness">
+      <h3 id="h-loudness">Audio normalized to −14 LUFS <span class="plan plan-free">Free</span></h3>
+      <p><strong>What it does:</strong> Every MP4 clip is brought to −14 LUFS, on by default. Measured, then normalized in two passes (true peak −1.5 dB), so quiet and loud clips play at the same level. Timelines are not changed.</p>
+      <p><strong>Why it helps:</strong> No clip that is too quiet or too loud next to the others on TikTok, Shorts and Reels.</p>
+      
+    </section>
+<figure class="doc-shot"><picture><source srcset="/assets/img/unclipped-export-options.webp" type="image/webp"><img src="/assets/img/unclipped-export-options.png" width="842" height="1187" loading="lazy" decoding="async" alt="The export panel: MP4 clips with the TikTok preset, Smart trim, split screen, auto captions, speaker zoom, Normalize audio (−14 LUFS), Remove silences, Show chat on clip, Add my handle and Export cover images."></picture></figure>
+<h2 id="block-live">Live mode</h2><p>Follow up to 2 Twitch or Kick channels and catch spikes while the stream is still running.</p>
+<section class="feature-detail" id="live" aria-labelledby="h-live">
+      <h3 id="h-live">Live mode, 2 channels <span class="plan plan-pro">Pro</span></h3>
+      <p><strong>What it does:</strong> Follow up to 2 Twitch or Kick channels at once. The same voice and chat signals are measured while the stream runs. Each spike is saved as an MP4 on your PC about 20 seconds after the peak, the clips made by viewers are counted every minute, and a Windows notification tells you when a moment is saved. Ads are never recorded into your moments.</p>
+      <p><strong>Why it helps:</strong> Post a moment while the stream is still live, before the VOD is out.</p>
+      
+    </section>
+<section class="feature-detail" id="discord" aria-labelledby="h-discord">
+      <h3 id="h-discord">Discord notifications <span class="plan plan-pro">Pro</span></h3>
+      <p><strong>What it does:</strong> A message on your own Discord when a moment is saved or an analysis is done. Paste your Discord webhook in Settings › Discord notifications, and send a test message. Each message gives the channel, the time, the score, the signals, the existing clips and a link that opens the VOD at the moment. At most one message every 2 seconds. The webhook is kept in the Windows vault, never in a file.</p>
+      <p><strong>Why it helps:</strong> Know about a moment from your phone while your PC does the work.</p>
+      <figure class="doc-shot"><picture><source srcset="/assets/img/unclipped-discord-settings.webp" type="image/webp"><img src="/assets/img/unclipped-discord-settings.png" width="1126" height="778" loading="lazy" decoding="async" alt="The Discord notifications window: a field for the webhook URL, a Send test message button, and options for live moments and finished analyses."></picture></figure>
+    </section>
+<figure class="doc-shot"><picture><source srcset="/assets/img/unclipped-live-mode.webp" type="image/webp"><img src="/assets/img/unclipped-live-mode.png" width="1955" height="610" loading="lazy" decoding="async" alt="The Unclipped live screen following two Twitch channels: LIVE status, a Stop button and a saved moment with 6 Twitch clips."></picture></figure>
+<h2 id="get-it">Get Unclipped</h2><p>Compare the versions on the <a href="/pricing/">pricing page</a>, read the <a href="/guide/">clipping guides</a> or set up <a href="/guide/discord-notifications/">Discord notifications</a>.</p><div class="cta">
+      <div class="cta-buttons">
+        <a class="btn btn-primary cta-win" href="https://github.com/mohamedjennane53-design/unclipped/releases/latest/download/Unclipped-Setup.exe" data-track="download">Download free for Windows</a>
+        <div class="cta-other">
+          <p class="cta-other-text">Unclipped runs on Windows. Get the link on your PC:</p>
+          <div class="cta-other-buttons">
+            <button class="btn btn-primary copy-link" type="button" data-link="https://getunclipped.app" data-done="Link copied">Copy link</button>
+            <a class="btn btn-secondary" href="mailto:?subject=Unclipped%20%E2%80%93%20download%20on%20my%20PC&body=Unclipped%20for%20Windows%3A%20https%3A%2F%2Fgetunclipped.app">Email it to me</a>
+          </div>
+          <p class="copy-status" role="status" aria-live="polite"></p>
+        </div>
+        <a class="btn btn-secondary" href="https://checkout.freemius.com/product/45672/plan/80470/?pricing_id=121643" data-track="get-pro">Get Pro — 39 € once</a>
+      </div>
+      <p class="cta-note">Windows 10/11 · 100 % local · no account · ~130 MB · free version</p>
+      <p class="cta-note cta-small cta-win-note">First launch: if Windows shows a SmartScreen warning, click More info, then Run anyway.</p>
+      <p class="cta-note cta-small cta-other-note">You can buy on your phone and install later on your PC.</p>
+    </div>
+    
+  </article></div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="footer-cols" aria-label="Footer"><div><h2 class="footer-title">Unclipped</h2><ul class="footer-list"><li><a href="/">Home</a></li><li><a href="/features/">Features</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/about/">About</a></li><li><a href="/changelog/">Changelog</a></li></ul></div><div><h2 class="footer-title">Guides</h2><ul class="footer-list"><li><a href="/guide/">Clipping guide</a></li><li><a href="/twitch-vod-highlight-finder/">Finding moments in a Twitch VOD</a></li><li><a href="/kick-clipping-tool/">Clipping Kick VODs</a></li><li><a href="/duplicate-clips/">Duplicate clips</a></li><li><a href="/whop-clipping-tool/">Whop and Content Rewards clipping</a></li><li><a href="/gta-6-clipping/">Clipping GTA 6 streams</a></li><li><a href="/clipping-for-beginners/">Clipping for beginners</a></li><li><a href="/make-money-clipping/">Making money clipping</a></li><li><a href="/youtube-vod-clipping/">Clipping YouTube VODs</a></li><li><a href="/twitch-clips-to-premiere-davinci/">Export to Premiere Pro and DaVinci Resolve</a></li><li><a href="/vertical-clips-9-16/">Vertical clips in 9:16</a></li><li><a href="/guide/discord-notifications/">Discord notifications</a></li></ul></div><div><h2 class="footer-title">Compare</h2><ul class="footer-list"><li><a href="/best-clipping-tools/">Best clipping tools</a></li><li><a href="/vs/streamladder/">Unclipped vs StreamLadder</a></li><li><a href="/vs/eklipse/">Unclipped vs Eklipse</a></li><li><a href="/vs/opusclip/">Unclipped vs OpusClip</a></li><li><a href="/vs/clips-kitty/">Unclipped vs Clips Kitty</a></li></ul></div><div><h2 class="footer-title">Legal</h2><ul class="footer-list"><li><a href="/terms.html">Terms</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/refund.html">Refunds</a></li><li><a href="/legal.html">Legal notice</a></li></ul></div><div lang="fr"><h2 class="footer-title">En français</h2><ul class="footer-list"><li><a href="/fr/">Accueil</a></li><li><a href="/fr/guide-clipping/">Guide du clipping</a></li><li><a href="/fr/gagner-argent-clipping/">Gagner de l’argent avec le clipping</a></li></ul></div></nav>
+    <div class="footer-grid" lang="en">
+      <p><a href="mailto:unclippedsupport@gmail.com">Support: unclippedsupport@gmail.com</a></p>
+      <p>© 2026 Unclipped</p>
+      <p class="footer-small">Payments are processed by Freemius, our merchant of record. Twitch, Kick, YouTube, Premiere Pro, DaVinci Resolve, CapCut and TikTok are trademarks of their owners. Unclipped isn’t affiliated with them.</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

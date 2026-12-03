@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var u=navigator.userAgent||"",d=navigator.userAgentData,p=(d&&d.platform)||navigator.platform||"";if(/Android|iPhone|iPad|iPod|Mobile/i.test(u)||(d&&d.mobile)||!(/Win/i.test(p)||/Windows/i.test(u)))document.documentElement.classList.add("not-windows")})()</script>
 <title>Why your clips get no views: duplicate clips | Unclipped</title>
 <meta name="description" content="When many clippers post the same stream moment, the copies compete. How to see which moments already have Twitch clips before you cut one.">
 <link rel="canonical" href="https://getunclipped.app/duplicate-clips/">
@@ -70,7 +71,7 @@
    "name": "Does it work on Kick or YouTube VODs?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Unclipped analyzes them, but the clip counts only cover Twitch clips."
+    "text": "Yes. On Kick VODs, Pro shows the Kick clips of each moment. YouTube clips aren’t counted."
    }
   }
  ]
@@ -134,22 +135,22 @@
       <span class="wordmark" translate="no">UNCLIPPED</span>
     </a>
     <nav class="nav" aria-label="Main">
-      <a href="/#how-it-works">How it works</a>
-      <a href="/#pricing">Pricing</a>
-      <a href="/guide/">Clipping guide</a>
+      <a href="/features/">Features</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/guide/">Guides</a>
       <a href="/#faq">FAQ</a>
-      <a href="/fr/" hreflang="fr" lang="fr">Français</a>
-      <a class="btn btn-primary" href="https://github.com/mohamedjennane53-design/unclipped/releases/latest/download/Unclipped-Setup.exe">Download free for Windows</a>
+      
+      <a class="btn btn-primary nav-download" href="/#download" data-track="nav-download">Download</a>
     </nav>
     <details class="menu">
       <summary>Menu</summary>
       <nav class="menu-panel" aria-label="Main">
-        <a href="/#how-it-works">How it works</a>
-        <a href="/#pricing">Pricing</a>
-        <a href="/guide/">Clipping guide</a>
+        <a href="/features/">Features</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/guide/">Guides</a>
         <a href="/#faq">FAQ</a>
-        <a href="/fr/" hreflang="fr" lang="fr">Français</a>
-        <a href="https://checkout.freemius.com/product/45672/plan/80470/?pricing_id=121643">Get Pro — 39 €</a>
+        
+        <a href="https://checkout.freemius.com/product/45672/plan/80470/?pricing_id=121643">Get Pro — 39 € once</a>
       </nav>
     </details>
   </div>
@@ -172,7 +173,7 @@
 <ol><li>Analyze the VOD in Unclipped and connect your Twitch account.</li><li>Unclipped reads the clips created on Twitch for that VOD and matches them to each moment.</li><li>Each moment shows “No Twitch clips yet” or “N Twitch clips”.</li><li>Turn on “Only unclipped” to hide the moments that already have clips, while keeping their numbers.</li><li>Preview the moments with no Twitch clips yet, and keep the ones that work.</li></ol>
 <figure class="doc-shot"><picture><source srcset="/assets/img/unclipped-moments-list.webp" type="image/webp"><img src="/assets/img/unclipped-moments-list.png" width="829" height="1100" loading="lazy" decoding="async" alt="The Unclipped list of moments: #1 at 1:52:52 with 7 Twitch clips, #2 at 1:55:47 with 2 Twitch clips, #3 at 4:07:14 marked No Twitch clips yet, each with the reason it came up and signal tags."></picture><figcaption>Moments with their status: 7 Twitch clips, 2 Twitch clips, and No Twitch clips yet.</figcaption></figure>
 <h2 id="what-the-counts-mean-and-their-limits">What the counts mean, and their limits</h2>
-<ul><li>The counts are minimums. Twitch doesn’t always return every clip, so the real number can be higher.</li><li>Only Twitch clips are counted. Reposts on TikTok, YouTube Shorts, Reels or anywhere else aren’t seen.</li><li>The counts reflect the moment of the analysis. New clips can be made later.</li></ul>
+<ul><li>The counts are minimums. Twitch doesn’t always return every clip, so the real number can be higher.</li><li>Only Twitch and Kick clips are counted. Reposts on TikTok, YouTube Shorts, Reels or anywhere else aren’t seen.</li><li>The counts reflect the moment of the analysis. New clips can be made later.</li></ul>
 <p>Use the count as a filter, not as proof that a moment was never posted. A moment with no Twitch clips is a good starting point; a moment with many is likely to be everywhere.</p>
 <h2 id="hook-ideas-from-existing-clips">Hook ideas from existing clips</h2>
 <p>When a moment already has Twitch clips, Unclipped shows the title of the most viewed one as a hook idea. It tells you how viewers described the moment. If there are no clips, there is no hook idea: nothing is made up.</p>
@@ -181,7 +182,7 @@
 <p>Read <a href="/twitch-vod-highlight-finder/">how to find the best moments in a Twitch VOD</a> for the full method.</p>
 <h2 id="reading-the-three-statuses">Reading the three statuses</h2>
 <div class="table-scroll"><table class="doc-table"><thead><tr><th scope="col">Status</th><th scope="col">Meaning</th><th scope="col">What to do</th></tr></thead><tbody><tr><th scope="row">No Twitch clips yet</th><td>Twitch returned no clip for this moment when you analyzed the VOD</td><td>A good candidate: preview it first</td></tr><tr><th scope="row">1 to 9 Twitch clips</th><td>A few clips exist on Twitch</td><td>Check whether your angle or edit can be different</td></tr><tr><th scope="row">10 Twitch clips or more</th><td>The moment is clipped a lot on Twitch</td><td>Expect it to be reposted widely; skip it or find a new angle</td></tr></tbody></table></div>
-<p>Remember that the counts are minimums and only cover Twitch.</p>
+<p>Remember that the counts are minimums and only cover Twitch and Kick clips.</p>
 <h2 id="a-routine-to-avoid-duplicates">A routine to avoid duplicates</h2>
 <ol><li>Analyze the VOD as soon as it is available, and again later if you come back to it: new clips can appear.</li><li>Turn on Only unclipped and go through those moments first.</li><li>Look at the end of the stream: scroll the list and the hype curve to the last hours.</li><li>For moments with a few clips, read the hook idea to see how viewers already described them.</li><li>Keep a log of what you posted, so you don’t post the same moment twice yourself.</li></ol>
 <h2 id="when-a-popular-moment-is-still-worth-it">When a popular moment is still worth it</h2>
@@ -194,17 +195,30 @@
 <p>It gives you one reliable signal, the Twitch clips that exist for each moment, and leaves the judgment to you.</p>
 <h2 id="what-still-matters">What still matters</h2>
 <p>Your edit, your hook and the rules of the campaign or platform you post on. A moment with no Twitch clips is a starting point, not a guarantee. See <a href="/vertical-clips-9-16/">how to edit vertical clips</a>, <a href="/make-money-clipping/">how clipping campaigns pay</a> and the <a href="/guide/">complete clipping guide</a>.</p>
-    <div class="doc-cta">
-      <a class="btn btn-primary" href="https://github.com/mohamedjennane53-design/unclipped/releases/latest/download/Unclipped-Setup.exe">Download free for Windows</a>
-      <a class="btn btn-secondary" href="/">Unclipped home page</a>
+    <div class="cta">
+      <div class="cta-buttons">
+        <a class="btn btn-primary cta-win" href="https://github.com/mohamedjennane53-design/unclipped/releases/latest/download/Unclipped-Setup.exe" data-track="download">Download free for Windows</a>
+        <div class="cta-other">
+          <p class="cta-other-text">Unclipped runs on Windows. Get the link on your PC:</p>
+          <div class="cta-other-buttons">
+            <button class="btn btn-primary copy-link" type="button" data-link="https://getunclipped.app" data-done="Link copied">Copy link</button>
+            <a class="btn btn-secondary" href="mailto:?subject=Unclipped%20%E2%80%93%20download%20on%20my%20PC&body=Unclipped%20for%20Windows%3A%20https%3A%2F%2Fgetunclipped.app">Email it to me</a>
+          </div>
+          <p class="copy-status" role="status" aria-live="polite"></p>
+        </div>
+        <a class="btn btn-secondary" href="https://checkout.freemius.com/product/45672/plan/80470/?pricing_id=121643" data-track="get-pro">Get Pro — 39 € once</a>
+      </div>
+      <p class="cta-note">Windows 10/11 · 100 % local · no account · ~130 MB · free version</p>
+      <p class="cta-note cta-small cta-win-note">First launch: if Windows shows a SmartScreen warning, click More info, then Run anyway.</p>
+      <p class="cta-note cta-small cta-other-note">You can buy on your phone and install later on your PC.</p>
     </div>
-    <section class="doc-faq" aria-labelledby="faq-title"><h2 id="faq-title">Questions</h2><div class="faq"><details><summary>Does “No Twitch clips yet” mean the moment was never posted?</summary><div><p>No. It means Twitch returned no clips for that moment when you analyzed the VOD. Reposts on TikTok, YouTube Shorts and other platforms aren’t seen.</p></div></details><details><summary>Will a moment with no Twitch clips get more views?</summary><div><p>There’s no guarantee. Views depend on the moment, your edit and the platform.</p></div></details><details><summary>Why are the counts minimums?</summary><div><p>Twitch doesn’t always return every clip, so the real number can be higher.</p></div></details><details><summary>Can I hide the moments that already have clips?</summary><div><p>Yes. The Only unclipped filter hides them and keeps the numbers of the other moments.</p></div></details><details><summary>Does it work on Kick or YouTube VODs?</summary><div><p>Unclipped analyzes them, but the clip counts only cover Twitch clips.</p></div></details></div></section>
+    <section class="doc-faq" aria-labelledby="faq-title"><h2 id="faq-title">Questions</h2><div class="faq"><details><summary>Does “No Twitch clips yet” mean the moment was never posted?</summary><div><p>No. It means Twitch returned no clips for that moment when you analyzed the VOD. Reposts on TikTok, YouTube Shorts and other platforms aren’t seen.</p></div></details><details><summary>Will a moment with no Twitch clips get more views?</summary><div><p>There’s no guarantee. Views depend on the moment, your edit and the platform.</p></div></details><details><summary>Why are the counts minimums?</summary><div><p>Twitch doesn’t always return every clip, so the real number can be higher.</p></div></details><details><summary>Can I hide the moments that already have clips?</summary><div><p>Yes. The Only unclipped filter hides them and keeps the numbers of the other moments.</p></div></details><details><summary>Does it work on Kick or YouTube VODs?</summary><div><p>Yes. On Kick VODs, Pro shows the Kick clips of each moment. YouTube clips aren’t counted.</p></div></details></div></section>
     <nav class="related" aria-label="Related pages"><h2>Related pages</h2><ul><li><a href="/guide/">The complete guide to clipping streams in 2026</a></li><li><a href="/twitch-vod-highlight-finder/">Finding moments in a Twitch VOD</a></li><li><a href="/whop-clipping-tool/">Whop and Content Rewards clipping</a></li></ul></nav>
   </article></div>
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <nav class="footer-cols" aria-label="Footer"><div><h2 class="footer-title">Unclipped</h2><ul class="footer-list"><li><a href="/">Home</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/about/">About</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/fr/">Français</a></li></ul></div><div><h2 class="footer-title">Guides</h2><ul class="footer-list"><li><a href="/guide/">Clipping guide</a></li><li><a href="/twitch-vod-highlight-finder/">Finding moments in a Twitch VOD</a></li><li><a href="/kick-clipping-tool/">Clipping Kick VODs</a></li><li><a href="/duplicate-clips/">Duplicate clips</a></li><li><a href="/whop-clipping-tool/">Whop and Content Rewards clipping</a></li><li><a href="/gta-6-clipping/">Clipping GTA 6 streams</a></li><li><a href="/clipping-for-beginners/">Clipping for beginners</a></li><li><a href="/make-money-clipping/">Making money clipping</a></li><li><a href="/youtube-vod-clipping/">Clipping YouTube VODs</a></li><li><a href="/twitch-clips-to-premiere-davinci/">Export to Premiere Pro and DaVinci Resolve</a></li><li><a href="/vertical-clips-9-16/">Vertical clips in 9:16</a></li></ul></div><div><h2 class="footer-title">Compare</h2><ul class="footer-list"><li><a href="/best-clipping-tools/">Best clipping tools</a></li><li><a href="/vs/streamladder/">Unclipped vs StreamLadder</a></li><li><a href="/vs/eklipse/">Unclipped vs Eklipse</a></li><li><a href="/vs/opusclip/">Unclipped vs OpusClip</a></li></ul></div><div><h2 class="footer-title">Legal</h2><ul class="footer-list"><li><a href="/terms.html">Terms</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/refund.html">Refunds</a></li><li><a href="/legal.html">Legal notice</a></li></ul></div><div lang="fr"><h2 class="footer-title">En français</h2><ul class="footer-list"><li><a href="/fr/">Accueil</a></li><li><a href="/fr/guide-clipping/">Guide du clipping</a></li><li><a href="/fr/gagner-argent-clipping/">Gagner de l’argent avec le clipping</a></li></ul></div></nav>
+    <nav class="footer-cols" aria-label="Footer"><div><h2 class="footer-title">Unclipped</h2><ul class="footer-list"><li><a href="/">Home</a></li><li><a href="/features/">Features</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/about/">About</a></li><li><a href="/changelog/">Changelog</a></li></ul></div><div><h2 class="footer-title">Guides</h2><ul class="footer-list"><li><a href="/guide/">Clipping guide</a></li><li><a href="/twitch-vod-highlight-finder/">Finding moments in a Twitch VOD</a></li><li><a href="/kick-clipping-tool/">Clipping Kick VODs</a></li><li><a href="/duplicate-clips/">Duplicate clips</a></li><li><a href="/whop-clipping-tool/">Whop and Content Rewards clipping</a></li><li><a href="/gta-6-clipping/">Clipping GTA 6 streams</a></li><li><a href="/clipping-for-beginners/">Clipping for beginners</a></li><li><a href="/make-money-clipping/">Making money clipping</a></li><li><a href="/youtube-vod-clipping/">Clipping YouTube VODs</a></li><li><a href="/twitch-clips-to-premiere-davinci/">Export to Premiere Pro and DaVinci Resolve</a></li><li><a href="/vertical-clips-9-16/">Vertical clips in 9:16</a></li><li><a href="/guide/discord-notifications/">Discord notifications</a></li></ul></div><div><h2 class="footer-title">Compare</h2><ul class="footer-list"><li><a href="/best-clipping-tools/">Best clipping tools</a></li><li><a href="/vs/streamladder/">Unclipped vs StreamLadder</a></li><li><a href="/vs/eklipse/">Unclipped vs Eklipse</a></li><li><a href="/vs/opusclip/">Unclipped vs OpusClip</a></li><li><a href="/vs/clips-kitty/">Unclipped vs Clips Kitty</a></li></ul></div><div><h2 class="footer-title">Legal</h2><ul class="footer-list"><li><a href="/terms.html">Terms</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/refund.html">Refunds</a></li><li><a href="/legal.html">Legal notice</a></li></ul></div><div lang="fr"><h2 class="footer-title">En français</h2><ul class="footer-list"><li><a href="/fr/">Accueil</a></li><li><a href="/fr/guide-clipping/">Guide du clipping</a></li><li><a href="/fr/gagner-argent-clipping/">Gagner de l’argent avec le clipping</a></li></ul></div></nav>
     <div class="footer-grid" lang="en">
       <p><a href="mailto:unclippedsupport@gmail.com">Support: unclippedsupport@gmail.com</a></p>
       <p>© 2026 Unclipped</p>

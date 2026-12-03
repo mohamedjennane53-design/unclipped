@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://getunclipped.app/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://getunclipped.app/features/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://getunclipped.app/pricing/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://getunclipped.app/fr/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://getunclipped.app/guide/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://getunclipped.app/twitch-vod-highlight-finder/</loc><lastmod>2026-12-02</lastmod></url>
@@ -17,6 +19,8 @@
   <url><loc>https://getunclipped.app/vs/streamladder/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://getunclipped.app/vs/eklipse/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://getunclipped.app/vs/opusclip/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://getunclipped.app/vs/clips-kitty/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://getunclipped.app/guide/discord-notifications/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://getunclipped.app/fr/guide-clipping/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://getunclipped.app/fr/gagner-argent-clipping/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://getunclipped.app/about/</loc><lastmod>2026-12-02</lastmod></url>
