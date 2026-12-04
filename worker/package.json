@@ -1,0 +1,10 @@
+{
+  "name": "unclipped-clip-checker",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker behind getunclipped.app/check: counts the public Twitch clips of a VOD.",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "dev:mock": "node dev/mock-server.js"
+  }
+}

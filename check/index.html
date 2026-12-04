@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var u=navigator.userAgent||"",d=navigator.userAgentData,p=(d&&d.platform)||navigator.platform||"";if(/Android|iPhone|iPad|iPod|Mobile/i.test(u)||(d&&d.mobile)||!(/Win/i.test(p)||/Windows/i.test(u)))document.documentElement.classList.add("not-windows")})()</script>
+<title>Twitch VOD Clip Checker: Free Twitch Clip Finder</title>
+<meta name="description" content="Free Twitch VOD clip checker: paste a VOD link to see how many Twitch clips were made on the stream and where they sit, 5 minutes at a time.">
+<link rel="canonical" href="https://getunclipped.app/check/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0E0F11">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Unclipped – Twitch clipping tool">
+<meta property="og:title" content="Twitch VOD Clip Checker: Free Twitch Clip Finder">
+<meta property="og:description" content="Free Twitch VOD clip checker: paste a VOD link to see how many Twitch clips were made on the stream and where they sit, 5 minutes at a time.">
+<meta property="og:url" content="https://getunclipped.app/check/">
+<meta property="og:image" content="https://getunclipped.app/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Twitch VOD Clip Checker: Free Twitch Clip Finder">
+<meta name="twitter:description" content="Free Twitch VOD clip checker: paste a VOD link to see how many Twitch clips were made on the stream and where they sit, 5 minutes at a time.">
+<meta name="twitter:image" content="https://getunclipped.app/assets/img/og.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/icon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="/assets/img/icon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="/assets/img/icon-512.png" sizes="512x512" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/BarlowCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Twitch VOD clip checker",
+ "url": "https://getunclipped.app/check/",
+ "applicationCategory": "MultimediaApplication",
+ "operatingSystem": "Any",
+ "browserRequirements": "Requires JavaScript",
+ "description": "Free Twitch VOD clip checker: paste a VOD link to see how many Twitch clips were made on the stream and where they sit, 5 minutes at a time.",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "EUR"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Unclipped",
+  "url": "https://getunclipped.app"
+ }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How does the Twitch VOD clip checker work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It asks the Twitch API for the public clips made on the channel during the stream and up to 7 days after it, keeps the clips that belong to this VOD and counts them for every 5 minutes of the VOD."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why can the count differ from what I see on Twitch?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The count is based on the public clips returned by the Twitch API. Deleted or private clips are not counted, and the API can leave some clips out, so read the number as a minimum. The checker stops at 1,000 clips."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does the Unclipped app add?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The free Windows app measures the voice and chat spikes of the whole VOD, shows how many Twitch clips cover each moment, also works with Kick and live streams, and exports to Premiere Pro, DaVinci Resolve or MP4. The checker only shows the clip count."
+   }
+  }
+ ]
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://getunclipped.app/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Twitch VOD clip checker",
+   "item": "https://getunclipped.app/check/"
+  }
+ ]
+}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Unclipped home page">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 9V27a13 13 0 0 0 26 0V9" fill="none" stroke="#EDEBE6" stroke-width="7"/><path d="M7.5 9.5H18M30 9.5H40.5" stroke="#EDEBE6" stroke-width="7"/><circle cx="24" cy="25" r="5" fill="#FFB020"/></svg>
+      <span class="wordmark" translate="no">UNCLIPPED</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/features/">Features</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/guide/">Guides</a>
+      <a href="/#faq">FAQ</a>
+      
+      <a class="btn btn-primary nav-download" href="/#download" data-track="nav-download">Download</a>
+    </nav>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav class="menu-panel" aria-label="Main">
+        <a href="/features/">Features</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/guide/">Guides</a>
+        <a href="/#faq">FAQ</a>
+        
+        <a href="/go/pro/" data-track="get-pro">Get Pro — 39 € once</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main" class="checker">
+  <section class="hero check-hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Twitch VOD clip checker</span></nav>
+      <p class="eyebrow">Free tool · Twitch clip finder</p>
+      <h1 id="hero-title">Twitch VOD clip checker</h1>
+      <p class="hero-sub">Paste a Twitch VOD link to see how many Twitch clips were made on that stream, and where they sit on its timeline.</p>
+      <form class="check-form" id="check-form" data-api="" novalidate>
+        <label class="check-label" for="vod-link">Twitch VOD link</label>
+        <div class="check-row">
+          <input id="vod-link" name="vod" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+                 placeholder="https://www.twitch.tv/videos/1234567890" aria-describedby="vod-hint vod-status">
+          <button class="btn btn-primary" type="submit">Check clips</button>
+        </div>
+        <p class="check-hint" id="vod-hint">A VOD link looks like twitch.tv/videos/ followed by numbers. Free, no account, nothing stored.</p>
+        <p class="check-status" id="vod-status" role="status" aria-live="polite"></p>
+        <noscript><p class="check-status check-error">The checker needs JavaScript.</p></noscript>
+      </form>
+    </div>
+  </section>
+
+  <section class="section check-result" id="result" aria-labelledby="result-title" hidden>
+    <div class="wrap">
+      <p class="check-vod"><span id="r-title"></span><span class="check-sep" aria-hidden="true"> · </span><span id="r-channel"></span><span class="check-sep" aria-hidden="true"> · </span><span class="tc" id="r-duration"></span></p>
+      <h2 id="result-title" tabindex="-1"></h2>
+      <figure class="heatmap-figure">
+        <div class="heatmap" id="r-heatmap" role="img"></div>
+        <ol class="heatmap-axis" id="r-axis" aria-hidden="true"></ol>
+        <figcaption>
+          <ul class="heatmap-legend">
+            <li><span class="swatch h0" aria-hidden="true"></span>No Twitch clips yet</li>
+            <li><span class="swatch-scale" aria-hidden="true"><span class="swatch h1"></span><span class="swatch h2"></span><span class="swatch h3"></span><span class="swatch h4"></span></span>Fewer to more clips, per 5 minutes</li>
+          </ul>
+        </figcaption>
+      </figure>
+      <p class="check-quiet" id="r-quiet"></p>
+      <p class="check-note">Count based on the public clips returned by the Twitch API. Deleted or private clips are not counted.</p>
+    </div>
+  </section>
+
+  <section class="section check-promo" aria-labelledby="promo-title">
+    <div class="wrap">
+      <div class="live-card">
+        <h2 id="promo-title">The clip count is the start</h2>
+        <p class="live-lead">Unclipped does the full analysis in the app: peak moments, existing clips at every moment, Kick and live, Premiere/Resolve export.</p>
+        <div class="cta">
+          <div class="cta-buttons">
+            <a class="btn btn-primary cta-win" href="/go/download/" data-track="download">Download Unclipped (free)</a>
+            <button class="btn btn-primary copy-link cta-other-inline" type="button" data-link="https://getunclipped.app" data-done="Link copied">Copy the link for your PC</button>
+            <a class="btn btn-secondary" href="/features/">See every feature</a>
+          </div>
+          <p class="copy-status" role="status" aria-live="polite"></p>
+          <p class="cta-note">Windows 10/11 · 100 % local · no account · ~130 MB · free version</p>
+          <p class="cta-note cta-small cta-other-note">Unclipped runs on Windows 10 and 11.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section why" aria-labelledby="about-title">
+    <div class="wrap why-grid">
+      <h2 id="about-title">What the checker shows</h2>
+      <div>
+        <p>Paste the link of a past Twitch broadcast. The checker counts the clips viewers made of it and draws them over the length of the VOD, 5 minutes at a time, so you can see which parts of the stream were clipped and which have no Twitch clips yet.</p>
+        <p>Count based on the public clips returned by the Twitch API. Deleted or private clips are not counted. Counts are minimums, up to 1,000 clips.</p>
+        <p><a href="/duplicate-clips/">Why moments with fewer clips matter</a></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="paper">
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head"><h2 id="faq-title">FAQ</h2></div>
+        <div class="faq"><details><summary>How does the Twitch VOD clip checker work?</summary><div><p>It asks the Twitch API for the public clips made on the channel during the stream and up to 7 days after it, keeps the clips that belong to this VOD and counts them for every 5 minutes of the VOD.</p></div></details><details><summary>Why can the count differ from what I see on Twitch?</summary><div><p>The count is based on the public clips returned by the Twitch API. Deleted or private clips are not counted, and the API can leave some clips out, so read the number as a minimum. The checker stops at 1,000 clips.</p></div></details><details><summary>What does the Unclipped app add?</summary><div><p>The free Windows app measures the voice and chat spikes of the whole VOD, shows how many Twitch clips cover each moment, also works with Kick and live streams, and exports to Premiere Pro, DaVinci Resolve or MP4. The checker only shows the clip count.</p></div></details></div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="footer-cols" aria-label="Footer"><div><h2 class="footer-title">Unclipped</h2><ul class="footer-list"><li><a href="/">Home</a></li><li><a href="/features/">Features</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/about/">About</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/check/">Twitch VOD clip checker</a></li></ul></div><div><h2 class="footer-title">Guides</h2><ul class="footer-list"><li><a href="/guide/">Clipping guide</a></li><li><a href="/twitch-vod-highlight-finder/">Finding moments in a Twitch VOD</a></li><li><a href="/kick-clipping-tool/">Clipping Kick VODs</a></li><li><a href="/duplicate-clips/">Duplicate clips</a></li><li><a href="/whop-clipping-tool/">Whop and Content Rewards clipping</a></li><li><a href="/gta-6-clipping/">Clipping GTA 6 streams</a></li><li><a href="/clipping-for-beginners/">Clipping for beginners</a></li><li><a href="/make-money-clipping/">Making money clipping</a></li><li><a href="/youtube-vod-clipping/">Clipping YouTube VODs</a></li><li><a href="/twitch-clips-to-premiere-davinci/">Export to Premiere Pro and DaVinci Resolve</a></li><li><a href="/vertical-clips-9-16/">Vertical clips in 9:16</a></li><li><a href="/guide/discord-notifications/">Discord notifications</a></li></ul></div><div><h2 class="footer-title">Compare</h2><ul class="footer-list"><li><a href="/best-clipping-tools/">Best clipping tools</a></li><li><a href="/vs/streamladder/">Unclipped vs StreamLadder</a></li><li><a href="/vs/eklipse/">Unclipped vs Eklipse</a></li><li><a href="/vs/opusclip/">Unclipped vs OpusClip</a></li><li><a href="/vs/clips-kitty/">Unclipped vs Clips Kitty</a></li></ul></div><div><h2 class="footer-title">Legal</h2><ul class="footer-list"><li><a href="/terms.html">Terms</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/refund.html">Refunds</a></li><li><a href="/legal.html">Legal notice</a></li></ul></div><div lang="fr"><h2 class="footer-title">En français</h2><ul class="footer-list"><li><a href="/fr/">Accueil</a></li><li><a href="/fr/guide-clipping/">Guide du clipping</a></li><li><a href="/fr/gagner-argent-clipping/">Gagner de l’argent avec le clipping</a></li></ul></div></nav>
+    <div class="footer-grid" lang="en">
+      <p class="footer-support"><a href="mailto:unclippedsupport@gmail.com">Support: unclippedsupport@gmail.com</a> <a class="footer-discord" href="https://discord.gg/zjaJYnrc5" rel="noopener" target="_blank"><svg class="icon-discord" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.11 13.11 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.011c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.099.246.198.373.292a.077.077 0 0 1-.006.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.041.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.332-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.332-.946 2.418-2.157 2.418z"/></svg>Discord</a></p>
+      <p>© 2026 Unclipped</p>
+      <p class="footer-small">Payments are processed by Freemius, our merchant of record. Twitch, Kick, YouTube, Premiere Pro, DaVinci Resolve, CapCut and TikTok are trademarks of their owners. Unclipped isn’t affiliated with them.</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/check.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

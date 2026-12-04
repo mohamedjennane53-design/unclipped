@@ -20,6 +20,7 @@ from content_more import ABOUT_SECTIONS, NEW, VS  # noqa: E402
 from content_extra import ABOUT_EXTRA, EXTRA, VS_EXTRA  # noqa: E402
 from content_more import CHECKED, COMPETITORS, vs_page  # noqa: E402
 import build_v12  # noqa: E402
+import check_page  # noqa: E402
 
 VS.append(build_v12.clips_kitty_page(None, vs_page, COMPETITORS, CHECKED))
 DISCORD = build_v12.discord_page(None)
@@ -575,7 +576,8 @@ def fr_home():
 
 
 def footer(lang="en") -> str:
-    product = [("/", "Home"), ("/features/", "Features"), ("/pricing/", "Pricing"), ("/about/", "About"), ("/changelog/", "Changelog")]
+    product = [("/", "Home"), ("/features/", "Features"), ("/pricing/", "Pricing"), ("/about/", "About"), ("/changelog/", "Changelog"),
+               (check_page.PATH, "Twitch VOD clip checker")]
     guides = [("/guide/", "Clipping guide")] + [(p["path"], p["short"]) for p in TOPICS + NEW if p["path"] != "/best-clipping-tools/"]         + [(DISCORD["path"], "Discord notifications")]
     compare = [("/best-clipping-tools/", "Best clipping tools")] + [(p["path"], p["short"]) for p in VS]
     legal = [("/terms.html", "Terms"), ("/privacy.html", "Privacy"), ("/refund.html", "Refunds"), ("/legal.html", "Legal notice")]
@@ -698,6 +700,10 @@ def main():
         f = ROOT / rel / "index.html"
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(go_page(target, title, heading), encoding="utf-8", newline="\n")
+    # the clip checker: no analytics beacon on this page (no third-party script while the tool is used)
+    f = ROOT / check_page.PATH.strip("/") / "index.html"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(check_page.page(me).replace("<!--FOOTER-->", footer("en")), encoding="utf-8", newline="\n")
 
     for name in ["terms.html", "privacy.html", "refund.html", "legal.html", "404.html"]:
         f = ROOT / name
@@ -710,7 +716,7 @@ def main():
                        lambda m: "<!-- JSONLD:START -->\n" + blocks + "\n<!-- JSONLD:END -->", t, count=1, flags=re.S)
         f.write_text(with_analytics(t), encoding="utf-8", newline="\n")
 
-    public = ["/", "/features/", "/pricing/", "/fr/"] + [p["path"] for p in pages] + ["/about/", "/changelog/",
+    public = ["/", check_page.PATH, "/features/", "/pricing/", "/fr/"] + [p["path"] for p in pages] + ["/about/", "/changelog/",
                                                            "/terms.html", "/privacy.html", "/refund.html", "/legal.html"]
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -751,6 +757,7 @@ Clippers (including clippers on paid clipping campaigns) and streamers who clip 
 - [Home]({SITE_URL}/)
 - [Features]({SITE_URL}/features/)
 - [Pricing]({SITE_URL}/pricing/)
+- [Twitch VOD clip checker (free, in the browser)]({SITE_URL}{check_page.PATH})
 - [About]({SITE_URL}/about/)
 - [Changelog]({SITE_URL}/changelog/)
 - [Discord notifications setup]({SITE_URL}/guide/discord-notifications/)

@@ -2,3 +2,7 @@
 PROMPT-SITE.md
 DESIGN-PLAN.md
 .claude/
+# Cloudflare Worker: local secrets and tool folders
+worker/.dev.vars
+worker/.wrangler/
+worker/node_modules/

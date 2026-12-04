@@ -45,6 +45,7 @@ Clippers (including clippers on paid clipping campaigns) and streamers who clip 
 - [Home](https://getunclipped.app/)
 - [Features](https://getunclipped.app/features/)
 - [Pricing](https://getunclipped.app/pricing/)
+- [Twitch VOD clip checker (free, in the browser)](https://getunclipped.app/check/)
 - [About](https://getunclipped.app/about/)
 - [Changelog](https://getunclipped.app/changelog/)
 - [Discord notifications setup](https://getunclipped.app/guide/discord-notifications/)

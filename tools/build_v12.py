@@ -179,7 +179,7 @@ def home(b) -> str:
         <p>When everyone clips the biggest moment, the views get split between all the copies. A moment with no clips yet gives your clip a better start.</p>
       </div>
       {fig(b, "dup", "shot dup-shot", caption="Moment #12 already had 5 Twitch clips with 13,806 views in total. Moment #4, five minutes later, had none. " + VOD_NOTE)}
-      <p class="problem-close">Unclipped shows this for every moment it finds, and scans the whole VOD, including the last hours most clippers skip. <a href="/duplicate-clips/">Why duplicate clips get fewer views</a></p>
+      <p class="problem-close">Unclipped shows this for every moment it finds, and scans the whole VOD, including the last hours most clippers skip. <a href="/duplicate-clips/">Why duplicate clips get fewer views</a>. Want a quick look first? Try the <a href="/check/">free Twitch VOD clip checker</a>.</p>
       {cta_mini(b)}
     </div>
   </section>

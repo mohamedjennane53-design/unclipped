@@ -1,0 +1,13 @@
+# Cloudflare Worker for getunclipped.app/check. Deploy with: npx wrangler deploy   (see README_WORKER.md)
+# Secrets are NOT here: add them with  npx wrangler secret put TWITCH_CLIENT_ID  and  TWITCH_CLIENT_SECRET
+name = "unclipped-clip-checker"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+# Only these pages may call the Worker (comma-separated, exact origins).
+ALLOWED_ORIGINS = "https://getunclipped.app,https://www.getunclipped.app"
+
+[observability]
+enabled = false  # no request logs kept by Cloudflare for this Worker
