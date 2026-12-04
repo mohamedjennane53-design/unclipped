@@ -1,111 +1,93 @@
-# Mettre en ligne le « Twitch VOD clip checker » (/check)
+# Le « Twitch VOD clip checker » (/check) et son Worker
 
 La page `getunclipped.app/check/` est statique (GitHub Pages). Elle appelle un petit service, un **Cloudflare Worker**
-(dossier `worker/`), qui seul parle à l'API Twitch. Tant que l'adresse du Worker n'est pas collée dans la config du site,
-la page affiche « The clip checker isn't available right now ».
+(code dans `worker/src/index.js`), qui seul parle à l'API Twitch.
 
 Ce que le Worker renvoie, et rien d'autre : titre de la VOD, nom de la chaîne, durée, nombre de clips, histogramme
 (clips par tranche de 5 min). Pas de liste de clips, pas d'URL de clip, pas de timecode précis.
 
-Tout est gratuit (plan Workers Free : 100 000 requêtes par jour). Compte environ 20 minutes.
+Tout est gratuit (plan Workers Free : 100 000 requêtes par jour).
+
+## État actuel (décembre 2026)
+
+- Worker **déployé depuis le tableau de bord Cloudflare** (pas avec wrangler) :
+  `https://unclipped-clip-checker.unclippedsupport.workers.dev`
+- Secrets `TWITCH_CLIENT_ID` et `TWITCH_CLIENT_SECRET` ajoutés dans le tableau de bord ; journaux (logs) désactivés.
+- `WORKER_URL` rempli dans `tools/check_page.py`.
 
 ---
 
-## 1. Créer l'application Twitch (dev.twitch.tv)
+## 1. L'application Twitch (dev.twitch.tv)
 
-1. Va sur <https://dev.twitch.tv/console/apps> et connecte-toi avec ton compte Twitch
-   (Twitch exige l'authentification à deux facteurs pour la console développeur).
-2. **Register Your Application** :
-   - Name : `Unclipped Clip Checker` (le nom doit être unique sur Twitch ; ajoute un mot si refusé) ;
+1. <https://dev.twitch.tv/console/apps> (authentification à deux facteurs obligatoire), **Register Your Application** :
+   - Name : `Unclipped Clip Checker` (unique sur Twitch) ;
    - OAuth Redirect URLs : `http://localhost` (champ obligatoire, jamais utilisé ici) ;
    - Category : `Website Integration` ;
    - Client Type : **Confidential**.
-3. Clique sur **Create**, puis **Manage** sur l'application.
-4. Note le **Client ID** (public), puis clique sur **New Secret** et copie le **Client Secret**.
-   Ne le colle **nulle part** dans le code, le site, un commit ou un message : seulement dans la commande de l'étape 3.
+2. **Manage** : note le **Client ID**, puis **New Secret** pour le **Client Secret**. Ne colle le secret **nulle part**
+   ailleurs que dans les secrets du Worker (jamais dans le code, le site, un commit ou un message).
 
-> Ce n'est pas le Client ID de l'appli Windows : utilise une application Twitch à part, pour pouvoir changer
-> son secret sans toucher à l'appli.
+> Application Twitch séparée de celle de l'appli Windows : on peut changer son secret sans toucher à l'appli.
 
-## 2. Créer le compte Cloudflare
+## 2. Le Worker dans le tableau de bord Cloudflare
 
-1. Inscription gratuite sur <https://dash.cloudflare.com/sign-up>, puis valide l'e-mail.
-2. Dans le tableau de bord : **Workers & Pages**. Cloudflare te fait choisir un sous-domaine
-   `<quelque-chose>.workers.dev` : c'est là que vivra le Worker.
+1. <https://dash.cloudflare.com> > **Workers & Pages** > **Create** > Worker, nommé `unclipped-clip-checker`
+   (adresse `https://unclipped-clip-checker.<sous-domaine>.workers.dev`).
+2. **Edit code** : remplace tout le code par le contenu de `worker/src/index.js`, puis **Deploy**.
+3. **Settings** > **Variables and Secrets** : ajoute `TWITCH_CLIENT_ID` et `TWITCH_CLIENT_SECRET`, type **Secret**.
+4. **Settings** > **Observability** : journaux désactivés (rien n'est gardé sur les requêtes).
 
-## 3. Ajouter les deux secrets
-
-Dans un terminal PowerShell, depuis le dossier du Worker (Node.js est déjà installé sur ce PC) :
+Vérification (remplace l'id par une vraie VOD publique) :
 
 ```powershell
-cd C:\Users\admin2\Documents\unclipped-site\worker
+curl.exe -s -H "Origin: https://getunclipped.app" https://unclipped-clip-checker.unclippedsupport.workers.dev/vod/1234567890
+```
+
+Réponse attendue : `{"title":…,"channel":…,"duration":…,"clips":…,"histogram":[…]}`.
+`{"error":"not_configured"}` = un secret manque ; `{"error":"origin_not_allowed"}` sans l'en-tête `Origin` (normal).
+
+## 3. L'adresse du Worker dans le site
+
+`WORKER_URL` dans `tools/check_page.py` (sans barre finale), puis :
+
+```powershell
+cd C:\Users\admin2\Documents\unclipped-site
 ```
 
 ```powershell
-npx wrangler login
-```
-
-Le navigateur s'ouvre : autorise Wrangler sur ton compte Cloudflare.
-
-```powershell
-npx wrangler secret put TWITCH_CLIENT_ID
+python tools/build.py
 ```
 
 ```powershell
-npx wrangler secret put TWITCH_CLIENT_SECRET
+python tools/check.py
 ```
 
-Chaque commande demande la valeur : colle-la et valide (elle ne s'affiche pas). Si Wrangler demande de créer le Worker
-`unclipped-clip-checker`, réponds oui. Les secrets restent chez Cloudflare, chiffrés ; ils ne sont jamais dans le dépôt.
+Commit et push sur `main` (GitHub Pages publie en ~1 minute).
 
-## 4. Déployer
+## Mettre à jour le Worker
 
-```powershell
-npx wrangler deploy
-```
+Après un changement de `worker/src/index.js` (tests d'abord : `npm test` dans `worker/`), ouvre le Worker dans le tableau
+de bord > **Edit code**, colle le nouveau fichier en entier et **Deploy**. Les secrets ne bougent pas.
 
-À la fin, Wrangler affiche l'adresse, par exemple `https://unclipped-clip-checker.<sous-domaine>.workers.dev`.
-
-Vérification (remplace l'adresse et l'id par une vraie VOD publique) :
-
-```powershell
-curl.exe -s -H "Origin: https://getunclipped.app" https://unclipped-clip-checker.<sous-domaine>.workers.dev/vod/1234567890
-```
-
-Réponse attendue : `{"title":…,"channel":…,"duration":…,"clips":…,"histogram":[…]}`. Sans l'en-tête `Origin` du site,
-la réponse est `{"error":"origin_not_allowed"}` (normal : seul getunclipped.app peut l'appeler).
-
-## 5. Coller l'URL du Worker dans la config du site
-
-1. Ouvre `tools/check_page.py` et remplis la constante, **sans barre finale** :
-   ```python
-   WORKER_URL = "https://unclipped-clip-checker.<sous-domaine>.workers.dev"
-   ```
-2. Régénère et vérifie le site :
-   ```powershell
-   cd C:\Users\admin2\Documents\unclipped-site
-   ```
-   ```powershell
-   python tools/build.py
-   ```
-   ```powershell
-   python tools/check.py
-   ```
-3. Commit et push sur `main` (GitHub Pages publie en ~1 minute), puis teste `https://getunclipped.app/check/`.
+`worker/wrangler.toml` n'a pas servi au déploiement : il reste comme alternative en ligne de commande
+(`npx wrangler login` puis `npx wrangler deploy` dans `worker/`). Attention, un `wrangler deploy` appliquerait aussi
+ses réglages (`ALLOWED_ORIGINS`, logs désactivés) au Worker en ligne.
 
 ---
 
 ## Réglages et limites à connaître
 
-- **Origines autorisées** : `ALLOWED_ORIGINS` dans `worker/wrangler.toml` (getunclipped.app et www). Après un changement :
-  `npx wrangler deploy`.
+- **Origines autorisées** : sans variable `ALLOWED_ORIGINS` dans le tableau de bord, seul `https://getunclipped.app`
+  peut appeler le Worker (valeur par défaut du code). Pour en ajouter une (ex. `https://www.getunclipped.app`) :
+  **Settings** > **Variables and Secrets** > variable texte `ALLOWED_ORIGINS`, origines séparées par des virgules,
+  en remettant `https://getunclipped.app` dans la liste.
 - **Cache 15 min et limite ~20 requêtes/heure/IP** : gardés en mémoire du Worker et dans le cache Cloudflare du
   centre de données. Sur une adresse `*.workers.dev`, la documentation Cloudflare n'est pas claire sur le cache partagé :
   au pire, cache et limite ne valent que par instance du Worker (donc approximatifs). Pour qu'ils soient pleinement
   partagés, il faut brancher le Worker sur un domaine géré par Cloudflare (ex. `api.getunclipped.app`, seulement si le
   DNS du domaine est chez Cloudflare) — facultatif.
 - **IP** : jamais stockée en clair. La clé de limite est un HMAC (IP + heure) signé avec le secret Twitch, effacé
-  dans l'heure. Les journaux Cloudflare du Worker sont désactivés (`[observability] enabled = false`).
+  dans l'heure.
 - **50 requêtes sortantes par appel** (plan gratuit) : le Worker s'arrête à 48 appels Twitch et à 1 000 clips.
   Les clips sont demandés par fenêtres d'1 h pendant le stream (Helix en perd sur les longues plages), puis jusqu'à 7 jours
   après. Les comptes sont donc des **minimums** (doublons Helix retirés par id).
@@ -113,8 +95,9 @@ la réponse est `{"error":"origin_not_allowed"}` (normal : seul getunclipped.app
   une VOD réservée : dans ce cas les clips (publics) sont quand même comptés.
 - **Erreurs renvoyées** : `invalid_vod` (400), `vod_not_found` (404), `subscriber_only` (403), `rate_limited` (429),
   `twitch_quota` (503), `twitch_unavailable` (502), `not_configured` (500 : secrets absents), `origin_not_allowed` (403).
-- **Changer le secret Twitch** : « New Secret » sur dev.twitch.tv, puis `npx wrangler secret put TWITCH_CLIENT_SECRET`.
-- **Arrêter le service** : `npx wrangler delete` (et vider `WORKER_URL`).
+- **Changer le secret Twitch** : « New Secret » sur dev.twitch.tv, puis remplacer `TWITCH_CLIENT_SECRET` dans
+  **Settings** > **Variables and Secrets**.
+- **Arrêter le service** : supprimer le Worker dans le tableau de bord (**Settings** > **Delete**) et vider `WORKER_URL`.
 
 ## Tester en local (sans compte ni clé)
 

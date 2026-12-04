@@ -9,7 +9,7 @@ import html
 
 import build_v12
 
-WORKER_URL = ""  # e.g. "https://unclipped-clip-checker.<your-subdomain>.workers.dev"
+WORKER_URL = "https://unclipped-clip-checker.unclippedsupport.workers.dev"
 
 PATH = "/check/"
 TITLE = "Twitch VOD Clip Checker: Free Twitch Clip Finder"
