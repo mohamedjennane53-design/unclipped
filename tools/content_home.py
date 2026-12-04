@@ -193,6 +193,7 @@ PRICING_FAQ = [
     ("Can I use Pro on two PCs?", "Yes. One license works on 2 PCs at the same time."),
     ("How do I move my license to another PC?", "Open Settings on the PC you no longer use and click Deactivate this PC. Then activate the key on the new PC."),
     ("How do refunds work?", "You can ask for a full refund within 14 days of purchase, by email. The refund goes through Freemius to your original payment method, and the license key is deactivated."),
+    ("Where can I get help?", 'On our <a href="https://discord.gg/zjaJYnrc5" rel="noopener" target="_blank">Discord</a> (#support forum, quick answers) or by email at <a href="mailto:unclippedsupport@gmail.com">unclippedsupport@gmail.com</a>.'),
     ("Can I buy on my phone?", "Yes. Buy on your phone, then install Unclipped on your Windows PC later and paste your key."),
 ]
 

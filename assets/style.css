@@ -536,3 +536,12 @@ td { color: var(--muted); overflow-wrap: anywhere; }
 .feature-list h3 { margin: 0 0 4px; font: 600 1.0625rem/1.35 var(--body); display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
 /* below the first screen: let the browser skip layout and paint until needed */
 main > .section:not(.hero), main > .paper > .section, .site-footer { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+/* Discord community link */
+.icon-discord { display: inline-block; vertical-align: -3px; margin-right: 6px; }
+.footer-support { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+.footer-discord { display: inline-flex; align-items: center; min-height: 44px; }
+.community-link { margin: 14px 0 0; font-size: 0.9375rem; }
+.community-link a { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+.community-link a:hover { color: var(--text); }
+.callout { border: 1px solid var(--paper-line); border-left: 4px solid var(--paper-ink); border-radius: 6px; padding: 14px 18px; margin: 8px 0 24px; color: var(--paper-ink); }
+.footer-list a, .pricing-more a, .problem-close a, .feature-text p > a { display: inline-block; padding: 3px 0; }

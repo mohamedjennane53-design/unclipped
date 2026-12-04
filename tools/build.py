@@ -36,6 +36,8 @@ FULL_NAME = "Unclipped – Twitch clipping tool"
 DOWNLOAD_URL = "https://github.com/mohamedjennane53-design/unclipped/releases/latest/download/Unclipped-Setup.exe"
 CHECKOUT_URL = "https://checkout.freemius.com/product/45672/plan/80470/?pricing_id=121643"
 SUPPORT = "unclippedsupport@gmail.com"
+DISCORD_URL = "https://discord.gg/zjaJYnrc5"  # official community server (permanent invite)
+DISCORD_ICON = ('<svg class="icon-discord" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.11 13.11 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.011c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.099.246.198.373.292a.077.077 0 0 1-.006.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.041.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.332-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.332-.946 2.418-2.157 2.418z"/></svg>')
 GO_DOWNLOAD = "/go/download/"  # relay pages: counted by Cloudflare Web Analytics, then redirect (not in the sitemap)
 GO_PRO = "/go/pro/"
 CF_SNIPPET = ("<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
@@ -67,6 +69,7 @@ def go_page(target: str, title: str, heading: str) -> str:
   <div class="wrap">
     <h1>{heading}</h1>
     <p><a href="{target}">Click here if nothing happens</a></p>
+    <p><a href="{DISCORD_URL}" rel="noopener" target="_blank">Questions? Join the Unclipped Discord</a></p>
   </div>
 </main>
 {CF_SNIPPET}
@@ -263,13 +266,17 @@ def crumbs(trail):
 
 def faq_obj(faq):
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": strip_tags(a)}} for q, a in faq]}
 
 
 def faq_html(faq, lang, cls="doc-faq") -> str:
-    items = "".join(f"<details><summary>{esc(q)}</summary><div><p>{esc(a)}</p></div></details>" for q, a in faq)
+    items = "".join(f"<details><summary>{esc(q)}</summary><div><p>{a if '<a ' in a else esc(a)}</p></div></details>" for q, a in faq)
     return (f'<section class="{cls}" aria-labelledby="faq-title"><h2 id="faq-title">{T[lang]["questions"]}</h2>'
             f'<div class="faq">{items}</div></section>')
+
+
+def callout_html(p) -> str:
+    return f'<aside class="callout">{p["callout"]}</aside>' if p.get("callout") else ""
 
 
 def article_obj(p, lang):
@@ -319,6 +326,7 @@ def content_page(p) -> str:
     {crumb_html}
     <h1>{esc(p["h1"])}</h1>
     {byline(lang)}
+    {callout_html(p)}
     <p class="lead-answer">{esc(p["intro"])}</p>
     <figure class="doc-shot">{picture(p["image"], first=True)}</figure>
     {toc}
@@ -584,7 +592,7 @@ def footer(lang="en") -> str:
   <div class="wrap">
     <nav class="footer-cols" aria-label="Footer">{cols}</nav>
     <div class="footer-grid" lang="en">
-      <p><a href="mailto:{SUPPORT}">Support: {SUPPORT}</a></p>
+      <p class="footer-support"><a href="mailto:{SUPPORT}">Support: {SUPPORT}</a> <a class="footer-discord" href="{DISCORD_URL}" rel="noopener" target="_blank">{DISCORD_ICON}Discord</a></p>
       <p>© 2026 Unclipped</p>
       <p class="footer-small">{small}</p>
     </div>
@@ -629,7 +637,7 @@ def home_jsonld(index_html: str) -> list:
     org = {"@context": "https://schema.org", "@type": "Organization", "name": SITE_NAME, "url": SITE_URL,
            "logo": SITE_URL + "/assets/img/icon-512.png", "email": SUPPORT,
            "founder": {"@type": "Person", "name": AUTHOR, "url": SITE_URL + "/about/"},
-           "sameAs": []}  # TikTok, YouTube, GitHub profiles: add when available
+           "sameAs": [DISCORD_URL]}  # add TikTok, YouTube, GitHub profiles when available
     site = {"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME, "alternateName": FULL_NAME,
             "url": SITE_URL, "inLanguage": ["en", "fr"]}
     video = {"@context": "https://schema.org", "@type": "VideoObject", "name": "Unclipped demo (40 seconds)",
@@ -765,6 +773,7 @@ Clippers (including clippers on paid clipping campaigns) and streamers who clip 
 - Buy Pro: {CHECKOUT_URL}
 
 ## Contact
+Community & support: {DISCORD_URL}
 {SUPPORT} (made by {AUTHOR})
 """
     (ROOT / "llms.txt").write_text(llms, encoding="utf-8", newline="\n")

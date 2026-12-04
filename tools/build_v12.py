@@ -150,6 +150,7 @@ def home(b) -> str:
         <h1 id="hero-title">Find the stream moments with no Twitch clips yet.</h1>
         <p class="hero-sub">Paste a Twitch, Kick or YouTube VOD: Unclipped finds the moments with no clips yet and exports them to Premiere Pro, DaVinci Resolve or CapCut.</p>
         {cta_block(b)}
+        <p class="community-link"><a href="{b.DISCORD_URL}" rel="noopener" target="_blank">{b.DISCORD_ICON}Community &amp; support on Discord</a></p>
       </div>
       <figure class="hero-video">
         <video class="hero-loop" autoplay muted loop playsinline preload="metadata" width="1280" height="720"
@@ -292,7 +293,7 @@ def home_jsonld(b) -> list:
     org = {"@context": "https://schema.org", "@type": "Organization", "name": b.SITE_NAME, "url": b.SITE_URL,
            "logo": b.SITE_URL + "/assets/img/icon-512.png", "email": b.SUPPORT,
            "founder": {"@type": "Person", "name": b.AUTHOR, "url": b.SITE_URL + "/about/"},
-           "sameAs": []}  # TikTok, YouTube, GitHub profiles: add when available
+           "sameAs": [b.DISCORD_URL]}  # add TikTok, YouTube, GitHub profiles when available
     site = {"@context": "https://schema.org", "@type": "WebSite", "name": b.SITE_NAME, "alternateName": b.FULL_NAME,
             "url": b.SITE_URL, "inLanguage": ["en", "fr"]}
     video = {"@context": "https://schema.org", "@type": "VideoObject", "name": "Unclipped demo (40 seconds)",
@@ -405,6 +406,7 @@ def discord_page(b) -> dict:
             ]),
         ],
         faq=DISCORD_FAQ,
+        callout='Need help setting up the webhook? <a href="https://discord.gg/zjaJYnrc5" rel="noopener" target="_blank">Join the Unclipped Discord</a>',
         neighbours=["/features/", "/pricing/"],
     )
 
