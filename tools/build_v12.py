@@ -150,7 +150,7 @@ def home(b) -> str:
         <h1 id="hero-title">Find the stream moments with no Twitch clips yet.</h1>
         <p class="hero-sub">Paste a Twitch, Kick or YouTube VOD: Unclipped finds the moments with no clips yet and exports them to Premiere Pro, DaVinci Resolve or CapCut.</p>
         {cta_block(b)}
-        <p class="community-link"><a href="{b.DISCORD_URL}" rel="noopener" target="_blank">{b.DISCORD_ICON}Community &amp; support on Discord</a></p>
+        <p class="hero-links"><a class="hero-check-link" href="#check">Check a Twitch VOD for free, right here</a><a class="community-link" href="{b.DISCORD_URL}" rel="noopener" target="_blank">{b.DISCORD_ICON}Community &amp; support on Discord</a></p>
       </div>
       <figure class="hero-video">
         <video class="hero-loop" autoplay muted loop playsinline preload="metadata" width="1280" height="720"
@@ -164,6 +164,8 @@ def home(b) -> str:
       </figure>
     </div>
   </section>
+
+  {check_section(b)}
 
   <section class="works-with" aria-label="Works with">
     <div class="wrap">
@@ -260,6 +262,7 @@ def home(b) -> str:
   <button class="dialog-close" type="button" aria-label="Close the demo">×</button>
   <video controls playsinline preload="none" width="1280" height="720" poster="/assets/img/unclipped-demo-poster.webp" data-src="/assets/video/demo-40s.mp4"></video>
 </dialog>
+<script src="/assets/check.js" defer></script>
 <script src="/assets/site.js" defer></script>
 </body>
 </html>
@@ -303,6 +306,54 @@ def home_jsonld(b) -> list:
              "hasPart": [{"@type": "Clip", "name": n, "startOffset": s, "endOffset": e,
                           "url": f"{b.SITE_URL}/assets/video/demo-40s.mp4#t={s}"} for n, s, e in b.DEMO_CLIPS]}
     return [app, org, site, video, b.faq_obj(HOME_FAQ)]
+
+
+def check_section(b) -> str:
+    """The free Twitch VOD clip checker, on the home page (same form and script as /check/)."""
+    import check_page
+    return f'''<section class="section check-home" id="check" aria-labelledby="check-title">
+    <div class="wrap">
+      <div class="check-home-card">
+        <div class="check-home-head">
+          <p class="check-badge">Free tool · in your browser · works on your phone</p>
+          <h2 id="check-title">How clipped is that VOD already?</h2>
+          <p class="lead">Paste a Twitch VOD link. In a few seconds, see how many Twitch clips the stream already has and where they sit, 5 minutes at a time.</p>
+        </div>
+        <form class="check-form" id="check-form" data-api="{esc(check_page.WORKER_URL)}" novalidate>
+          <label class="check-label" for="vod-link">Twitch VOD link</label>
+          <div class="check-row">
+            <input id="vod-link" name="vod" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+                   placeholder="https://www.twitch.tv/videos/1234567890" aria-describedby="vod-hint vod-status">
+            <button class="btn btn-primary" type="submit">Check clips</button>
+          </div>
+          <p class="check-hint" id="vod-hint">A VOD link looks like twitch.tv/videos/ followed by numbers. No account, nothing stored.</p>
+          <p class="check-status" id="vod-status" role="status" aria-live="polite"></p>
+          <noscript><p class="check-status check-error">The checker needs JavaScript.</p></noscript>
+        </form>
+        <div class="check-result" id="result" hidden>
+          <p class="check-vod"><span id="r-title"></span><span class="check-sep" aria-hidden="true"> · </span><span id="r-channel"></span><span class="check-sep" aria-hidden="true"> · </span><span class="tc" id="r-duration"></span></p>
+          <h3 id="result-title" tabindex="-1"></h3>
+          <figure class="heatmap-figure">
+            <div class="heatmap" id="r-heatmap" role="img"></div>
+            <ol class="heatmap-axis" id="r-axis" aria-hidden="true"></ol>
+            <figcaption>
+              <ul class="heatmap-legend">
+                <li><span class="swatch h0" aria-hidden="true"></span>No Twitch clips yet</li>
+                <li><span class="swatch-scale" aria-hidden="true"><span class="swatch h1"></span><span class="swatch h2"></span><span class="swatch h3"></span><span class="swatch h4"></span></span>Fewer to more clips, per 5 minutes</li>
+              </ul>
+            </figcaption>
+          </figure>
+          <p class="check-quiet" id="r-quiet"></p>
+          <p class="check-note">{esc(check_page.HONEST)} Counts are minimums, up to 1,000 clips.</p>
+          <div class="check-next">
+            <p><strong>Want the moments inside those blue stretches?</strong> The Unclipped app finds the voice and chat spikes of the whole VOD and shows the Twitch or Kick clips on each moment, then exports them.</p>
+            {cta_mini(b)}
+          </div>
+        </div>
+      </div>
+      <p class="check-more"><a href="/check/">Open the clip checker on its own page</a></p>
+    </div>
+  </section>'''
 
 
 def simple_page(b, path, title, desc, h1, short, intro, body_html, faq=None, first_img=None, crumbs_trail=None):

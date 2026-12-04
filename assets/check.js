@@ -79,7 +79,9 @@
     for (let h = 0; h <= hours + 1e-9; h += step) {
       const li = document.createElement("li");
       li.textContent = clock(h * 3600);
-      li.style.setProperty("--x", `${(h * 3600 / data.duration) * 100}%`);
+      const x = (h * 3600 / data.duration) * 100;
+      li.style.setProperty("--x", `${x}%`);
+      if (x > 92) li.style.transform = "translateX(-100%)"; // keep the last label inside the map
       axis.appendChild(li);
     }
 

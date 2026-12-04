@@ -593,3 +593,39 @@ main > .section:not(.hero), main > .paper > .section, .site-footer { content-vis
 .check-quiet { margin: 28px 0 8px; font-size: var(--t-1); line-height: 1.45; color: var(--blue); max-width: 44rem; }
 .check-note { color: var(--dim); font-size: 0.9375rem; max-width: 44rem; margin: 0; }
 .check-promo .live-card h2 { font-size: var(--t-3); margin-bottom: 16px; }
+
+/* ---------- home: the free clip checker, right under the hero ---------- */
+.hero-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 14px 0 0; font-size: 0.9375rem; }
+.hero-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.hero-check-link { color: var(--blue); font-weight: 600; }
+.hero-links .community-link { color: var(--muted); }
+.hero-links .community-link:hover { color: var(--text); }
+.check-home { padding-top: 56px; }
+.check-home-card {
+  display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 28px 56px; align-items: end;
+  background: var(--panel); border: 1px solid var(--line-strong); border-top: 3px solid var(--blue);
+  border-radius: 8px; padding: 40px;
+}
+.check-badge { display: inline-block; margin: 0 0 16px; padding: 4px 10px; border-radius: 4px; background: var(--blue-bg); color: var(--blue); font: 600 0.875rem/1.4 var(--body); }
+.check-home h2 { font-size: var(--t-4); margin-bottom: 14px; }
+.check-home .lead { color: var(--muted); font-size: var(--t-1); line-height: 1.45; margin: 0; }
+.check-home .check-form { margin-top: 0; max-width: none; }
+.check-home .check-row input { background: var(--ink); min-height: 52px; }
+.check-home .check-row .btn { min-height: 52px; }
+.check-home .check-result { grid-column: 1 / -1; border-top: 1px solid var(--line-strong); padding-top: 28px; }
+.check-home .check-result h3 { font-size: var(--t-3); margin-bottom: 24px; }
+.check-home .check-result h3:focus { outline: none; }
+.check-home .heatmap { height: 72px; }
+.check-next { margin-top: 28px; padding: 20px 24px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--ink); }
+.check-next p { margin: 0; color: var(--muted); max-width: 52rem; }
+.check-next p strong { color: var(--text); }
+.check-next .cta-compact { margin-top: 16px; }
+.check-more { margin: 16px 0 0; font-size: 0.9375rem; }
+.check-more a { color: var(--muted); display: inline-block; padding: 3px 0; }
+@media (max-width: 899px) {
+  .check-home-card { grid-template-columns: 1fr; padding: 28px 22px; }
+  .check-home h2 { font-size: var(--t-3); }
+  .check-home .lead { font-size: var(--t-0); }
+}
+@media (max-width: 599px) { .check-home { padding-top: 40px; } .check-home-card { padding: 24px 16px; } }
+.hero-links .community-link { margin: 0; }
